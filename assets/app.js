@@ -4038,12 +4038,27 @@ async function openInJosm(georef) {
   const calls = [
     imagery('Survey of India (indianopenmaps)', SOI_TILES_PNG),
     imagery(`Allmaps gazette map ${georef.mapId}`, ALLMAPS_TILES(georef)),
-    `${rc}/zoom?${new URLSearchParams({ left: w - pad, right: e + pad, bottom: s - pad, top: n + pad })}`,
   ];
+  // New data layer with every boundary=* / protect_class=* object in view,
+  // pulled from Overpass (JOSM's import command loads a URL as an OSM file).
+  const bb = [s - pad, w - pad, n + pad, e + pad].map((v) => v.toFixed(5)).join(',');
+  const query = `[out:xml][timeout:90];(nwr["boundary"](${bb});nwr["protect_class"](${bb}););(._;>;);out meta;`;
+  const overpass = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`;
+  calls.push(`${rc}/import?${new URLSearchParams({ url: overpass, new_layer: 'true', layer_name: 'OSM boundary / protect_class' })}`);
+  const zoom = `${rc}/zoom?${new URLSearchParams({ left: w - pad, right: e + pad, bottom: s - pad, top: n + pad })}`;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   try {
     // Sequential, so the layers stack in order. JOSM sends no CORS header,
     // hence no-cors: an unreachable JOSM still rejects.
     for (const url of calls) await fetch(url, { mode: 'no-cors' });
+    // JOSM adds imagery layers asynchronously and the first one resets the
+    // view (to the whole world when nothing is loaded), which overrides a
+    // zoom sent right away. Zoom after they settle, and once more in case a
+    // layer was still loading.
+    await sleep(1000);
+    await fetch(zoom, { mode: 'no-cors' });
+    await sleep(1500);
+    await fetch(zoom, { mode: 'no-cors' });
   } catch {
     alert('Couldn\'t reach JOSM. Start JOSM and enable Remote Control (Preferences → Remote Control), then try again.');
   }
@@ -4072,7 +4087,7 @@ function openOsmMenu(btn, georef) {
     <div class="gazette-osm-menu-head">Edit OpenStreetMap</div>
     <a role="menuitem" href="${escapeHtml(idEditUrl(georef, ALLMAPS_TILES(georef)))}" target="_blank" rel="noopener">Edit using iD <small>over the georeferenced map</small></a>
     <a role="menuitem" href="${escapeHtml(idEditUrl(georef, SOI_TILES_URL))}" target="_blank" rel="noopener">Edit using iD <small>over the Survey of India map</small></a>
-    <button type="button" role="menuitem" data-josm>Edit using JOSM <small>both layers, via Remote Control</small></button>`;
+    <button type="button" role="menuitem" data-josm>Edit using JOSM <small>both layers + boundary/protect_class data, via Remote Control</small></button>`;
   menu.querySelector('[data-josm]').addEventListener('click', () => { openInJosm(georef); closeOsmMenu(); });
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setTimeout(closeOsmMenu)));
   document.body.appendChild(menu);
