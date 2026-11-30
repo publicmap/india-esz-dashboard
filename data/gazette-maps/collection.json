@@ -9,7 +9,7 @@
   },
   "summary": {
     "en": [
-      "Map images from 270 Gazette of India Eco-Sensitive Zone notifications, with Allmaps georeferencing where available (21 of 950 maps)."
+      "Map images from 346 Gazette of India Eco-Sensitive Zone notifications, with Allmaps georeferencing where available (28 of 1215 maps)."
     ]
   },
   "requiredStatement": {
@@ -37,6 +37,48 @@
     }
   ],
   "items": [
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-10-29.277652.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Badalkhol WLS Chhatisgarh – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "6 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "http://localhost:8000/manifest/277652/images/Image92/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-10-29.277645.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Bherjan-Borajan-Padumoni Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "18 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "http://localhost:8000/manifest/277645/images/Image103/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
     {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-09-02.276168.json",
       "type": "Manifest",
@@ -320,7 +362,7 @@
       },
       "summary": {
         "en": [
-          "2 map image(s), 0 georeferenced with Allmaps."
+          "3 map image(s), 1 georeferenced with Allmaps."
         ]
       },
       "thumbnail": [
@@ -584,6 +626,27 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2023-09-26.249010.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Dachigam National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2023-09-26/manifest/249010/images/Image103/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2023-09-20.248884.json",
       "type": "Manifest",
       "label": {
@@ -773,6 +836,69 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-10-21.230600.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Nagarjunsagar-Srisailam Tiger Reserve – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "6 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2021-10-21/manifest/230600/images/Image80/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-10-04.230146.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Borail Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "4 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2021-10-04/manifest/230146/images/Image83/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-09-29.230053.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Pani Dihing Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "4 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2021-09-29/manifest/230053/images/Image76/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-09-22.229958.json",
       "type": "Manifest",
       "label": {
@@ -815,6 +941,27 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-07-26.228463.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Nandini Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "8 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2021-07-26/manifest/228463/images/Image82/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-07-12.228254.json",
       "type": "Manifest",
       "label": {
@@ -830,6 +977,27 @@
       "thumbnail": [
         {
           "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2021-07-12/manifest/228254/images/Image75/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-06-20.227745.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Baghmara Pitcher Plant Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2021-06-20/manifest/227745/images/Image81/full/max/0/default.png",
           "type": "Image",
           "format": "image/png"
         }
@@ -1004,6 +1172,48 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-03-12.225886.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Veerangana Durgavati Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2021-03-12/manifest/225886/images/Image74/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-02-19.225318.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Sathyamangalam Tiger Reserve – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "10 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2021-02-19/manifest/225318/images/Image79/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-02-05.224999.json",
       "type": "Manifest",
       "label": {
@@ -1130,6 +1340,27 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-01-12.224377.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Kishtwar National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2021-01-12/manifest/224377/images/Image86/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-01-05.224211.json",
       "type": "Manifest",
       "label": {
@@ -1145,6 +1376,69 @@
       "thumbnail": [
         {
           "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2021-01-05/manifest/224211/images/Image80/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-12-24.223964.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Simbalbara National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "4 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-12-24/manifest/223964/images/Image74/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-12-24.223961.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Khokhan Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "4 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-12-24/manifest/223961/images/Image78/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-12-24.223957.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Dibang Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "6 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-12-24/manifest/223957/images/Image96/full/max/0/default.png",
           "type": "Image",
           "format": "image/png"
         }
@@ -1193,6 +1487,27 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-11-26.223407.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Chulannur Peafowl Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "4 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-11-26/manifest/223407/images/Image86/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-10-28.222839.json",
       "type": "Manifest",
       "label": {
@@ -1235,6 +1550,27 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-10-27.222812.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Silent Valley National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "9 map image(s), 1 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-10-27/manifest/222812/images/Image78/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-10-27.222810.json",
       "type": "Manifest",
       "label": {
@@ -1250,6 +1586,69 @@
       "thumbnail": [
         {
           "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-10-27/manifest/222810/images/Image98/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-10-13.222432.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Renuka Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "4 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-10-13/manifest/222432/images/Image76/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-09-30.222254.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Thattekad Bird Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-09-30/manifest/222254/images/Image83/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-09-07.221612.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Buxa Tiger Reserve – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "6 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-09-07/manifest/221612/images/Image65/full/max/0/default.png",
           "type": "Image",
           "format": "image/png"
         }
@@ -1340,6 +1739,27 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-27.221452.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Kottiyoor Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-08-27/manifest/221452/images/Image77/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-13.221167.json",
       "type": "Manifest",
       "label": {
@@ -1424,6 +1844,27 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-07-24.220695.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Sepahijala Wildlife Sanctuary, Clouded Leopard National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "4 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-07-24/manifest/220695/images/Image88/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-07-20.220613.json",
       "type": "Manifest",
       "label": {
@@ -1462,6 +1903,69 @@
           "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-07-02.220342%2F220342_jpg.zip%2F220342_jpg%2F220342_0042.jpg/full/400,/0/default.jpg",
           "type": "Image",
           "format": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-06-18.220082.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Rajparian Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-06-18/manifest/220082/images/Image86/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-06-11.219928.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Hirpora Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "4 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-06-11/manifest/219928/images/Image88/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-05-22.219544.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Dibang Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "5 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-05-22/manifest/219544/images/Image79/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
         }
       ]
     },
@@ -1529,6 +2033,48 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-02-21.216384.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Chambal Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-02-21/manifest/216384/images/Image72/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-02-21.216335.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Kanyakumari Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "4 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-02-21/manifest/216335/images/Image108/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-02-11.216135.json",
       "type": "Manifest",
       "label": {
@@ -1544,6 +2090,27 @@
       "thumbnail": [
         {
           "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-02-11/manifest/216135/images/Image88/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-02-11.216108.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Great Indian Bustard Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "14 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-02-11/manifest/216108/images/Image137/full/max/0/default.png",
           "type": "Image",
           "format": "image/png"
         }
@@ -1571,6 +2138,27 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-01-29.215934.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Dibru-Saikhowa National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-01-29/manifest/215934/images/Image101/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-01-28.215924.json",
       "type": "Manifest",
       "label": {
@@ -1588,6 +2176,27 @@
           "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-01-28/manifest/215924/images/Image97/full/max/0/default.png",
           "type": "Image",
           "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-01-28.215917.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Kodaikanal Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 1 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-01-28.215917%2F215917_jp2.zip%2F215917_jp2%2F215917_0037.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
         }
       ]
     },
@@ -2054,6 +2663,48 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2019-07-26.209425.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Lakhari Valley Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2019-07-26/manifest/209425/images/R576/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2019-07-04.206518.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Murlen National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2019-07-04/manifest/206518/images/R807/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2019-07-03.206503.json",
       "type": "Manifest",
       "label": {
@@ -2174,6 +2825,69 @@
       "thumbnail": [
         {
           "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2019-06-07/manifest/205357/images/R514/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2019-06-04.205189.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Jaisamand Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "5 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2019-06-04/manifest/205189/images/R828/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2019-06-04.205164.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Dehing Patkai National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "5 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2019-06-04/manifest/205164/images/R555/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2019-06-01.205111.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Karaivetti Bird Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "12 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2019-06-01/manifest/205111/images/R603/full/max/0/default.png",
           "type": "Image",
           "format": "image/png"
         }
@@ -2789,6 +3503,27 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2018-06-19.186625.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Koothankulam Bird Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "6 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2018-06-19/manifest/186625/images/R634/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2018-06-19.186612.json",
       "type": "Manifest",
       "label": {
@@ -2951,6 +3686,48 @@
       "thumbnail": [
         {
           "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2018-05-11/manifest/185308/images/R650/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2018-05-07.185217.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Porbandar Bird Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "8 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2018-05-07/manifest/185217/images/R675/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2018-04-17.184974.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Vijai Sagar Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2018-04-17/manifest/184974/images/R691/full/max/0/default.png",
           "type": "Image",
           "format": "image/png"
         }
@@ -3344,7 +4121,7 @@
       },
       "summary": {
         "en": [
-          "2 map image(s), 0 georeferenced with Allmaps."
+          "3 map image(s), 1 georeferenced with Allmaps."
         ]
       },
       "thumbnail": [
@@ -3518,6 +4295,27 @@
       "thumbnail": [
         {
           "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-05-15.176128%2F176128_jp2.zip%2F176128_jp2%2F176128_0024.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-05-15.176114.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Harike Wetland – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 1 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-05-15.176114%2F176114_jp2.zip%2F176114_jp2%2F176114_0020.jp2/full/400,/0/default.jpg",
           "type": "Image",
           "format": "image/jpeg"
         }
@@ -4973,6 +5771,384 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-03-04.168480.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Cauvery Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-03-04/manifest/168480/images/R590/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-03-04.168453.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Peechi-Vazhani Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-03-04/manifest/168453/images/R373/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-03-04.168423.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Dinosaur Fossils National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-03-04/manifest/168423/images/R317/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-03-04.168421.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Satpura National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-03-04/manifest/168421/images/R324/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-02-26.168383.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Nargu Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-02-26/manifest/168383/images/R79/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-02-26.168358.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Shikari Devi Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-02-26/manifest/168358/images/R79/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-02-24.168433.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Kuldiha Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-02-24/manifest/168433/images/R136/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-02-24.168378.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Gomardha Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-02-24/manifest/168378/images/R84/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-02-24.168361.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Khokhan Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "7 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-02-24/manifest/168361/images/R79/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-02-24.168334.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Mouling National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-02-24/manifest/168334/images/R79/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-02-24.168330.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Manali Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "3 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-02-24/manifest/168330/images/R79/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-01-27.167836.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Sandi Bird Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-01-27/manifest/167836/images/R79/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-01-27.167833.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Nawabganj Bird Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-01-27/manifest/167833/images/R475/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-01-15.167677.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Kesarbagh Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-01-15/manifest/167677/images/R407/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-01-08.167562.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Shendurney Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-01-08/manifest/167562/images/R422/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-01-08.167561.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Kambalakonda Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-01-08/manifest/167561/images/R80/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-01-08.167558.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Tipeshwar Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-01-08/manifest/167558/images/R120/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-01-08.167556.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Nandhaur Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2016-01-08/manifest/167556/images/R74/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-30.167419.json",
       "type": "Manifest",
       "label": {
@@ -5009,6 +6185,27 @@
       "thumbnail": [
         {
           "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-30/manifest/167414/images/R76/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-30.167393.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Ghataprabha Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-30/manifest/167393/images/R492/full/max/0/default.png",
           "type": "Image",
           "format": "image/png"
         }
@@ -5078,6 +6275,111 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-22.167282.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Kasu Brahmananda Reddy National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-22/manifest/167282/images/R72/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-22.167281.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Dhauladhar Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-22/manifest/167281/images/R428/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-10.167158.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Nal Sarovar Bird Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-10/manifest/167158/images/R347/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-10.167131.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Attiveri Bird Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-10/manifest/167131/images/R596/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-10.167111.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Shimla Water Catchment Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-10/manifest/167111/images/R412/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-10.167101.json",
       "type": "Manifest",
       "label": {
@@ -5093,6 +6395,174 @@
       "thumbnail": [
         {
           "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-10/manifest/167101/images/R70/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-10.167081.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Nameri National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-10/manifest/167081/images/R91/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-10.167080.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Gaga Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-10/manifest/167080/images/R689/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-10.167079.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Majthal Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-10/manifest/167079/images/R428/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-10.167078.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Sri Lankamalleswara Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-10/manifest/167078/images/R484/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-10.167072.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Namdapha National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-10/manifest/167072/images/R460/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-01.166976.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Gumti Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "3 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-01/manifest/166976/images/R461/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-01.166969.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Laokhowa Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-01/manifest/166969/images/R676/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-12-01.166944.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Sunabeda Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-12-01/manifest/166944/images/R410/full/max/0/default.png",
           "type": "Image",
           "format": "image/png"
         }
@@ -5177,6 +6647,27 @@
       "thumbnail": [
         {
           "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-11-20/manifest/166786/images/R415/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-11-17.166777.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Nangal Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "5 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-11-17/manifest/166777/images/R625/full/max/0/default.png",
           "type": "Image",
           "format": "image/png"
         }
@@ -5393,6 +6884,27 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-09-24.165798.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Daroji Sloth Bear Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-09-24/manifest/165798/images/R344/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-09-17.166382.json",
       "type": "Manifest",
       "label": {
@@ -5498,6 +7010,48 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-06-22.165161.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Karnala Bird Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 1 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2015-06-22.165161%2F165161_jp2.zip%2F165161_jp2%2F165161_0021.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-06-22.164932.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Kapilasa Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "2 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-06-22/manifest/164932/images/R333/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-06-09.164675.json",
       "type": "Manifest",
       "label": {
@@ -5534,6 +7088,27 @@
       "thumbnail": [
         {
           "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-06-01/manifest/165187/images/R519/full/max/0/default.png",
+          "type": "Image",
+          "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-06-01.164626.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Bir Shikargarh Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "3 map image(s), 0 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-06-01/manifest/164626/images/R404/full/max/0/default.png",
           "type": "Image",
           "format": "image/png"
         }
@@ -5599,6 +7174,27 @@
           "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2015-01-28/manifest/162706/images/R371/full/max/0/default.png",
           "type": "Image",
           "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2014-08-27.160796.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Khangchendzonga National Park – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 1 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2014-08-27.160796%2F160796_jp2.zip%2F160796_jp2%2F160796_0016.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
         }
       ]
     },

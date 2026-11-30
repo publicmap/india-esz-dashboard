@@ -1,4 +1,9 @@
 {
+ "in.gazette.central.e.2010-01-27.7035": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2011-06-01.009": {
   "maps": 0,
   "georeferenced": 0,
@@ -10,6 +15,26 @@
   "mapPages": []
  },
  "in.gazette.central.e.2012-03-29.015": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2012-05-31.34428": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2012-05-31.34441": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2012-05-31.34443": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2012-10-04.35583": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
@@ -109,9 +134,11 @@
   "mapPages": []
  },
  "in.gazette.central.e.2014-08-27.160796": {
-  "maps": 0,
-  "georeferenced": 0,
-  "mapPages": []
+  "maps": 1,
+  "georeferenced": 1,
+  "mapPages": [
+   17
+  ]
  },
  "in.gazette.central.e.2014-08-27.160860": {
   "maps": 0,
@@ -181,6 +208,11 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2015-02-24.163062": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2015-02-24.163111": {
   "maps": 3,
   "georeferenced": 1,
@@ -222,6 +254,14 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2015-06-01.164626": {
+  "maps": 3,
+  "georeferenced": 0,
+  "mapPages": [
+   8,
+   16
+  ]
+ },
  "in.gazette.central.e.2015-06-01.164862": {
   "maps": 0,
   "georeferenced": 0,
@@ -257,10 +297,25 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2015-06-22.164932": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   8,
+   17
+  ]
+ },
  "in.gazette.central.e.2015-06-22.165042": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
+ },
+ "in.gazette.central.e.2015-06-22.165161": {
+  "maps": 1,
+  "georeferenced": 1,
+  "mapPages": [
+   22
+  ]
  },
  "in.gazette.central.e.2015-06-26.164907": {
   "maps": 0,
@@ -363,6 +418,11 @@
    19
   ]
  },
+ "in.gazette.central.e.2015-09-17.166288": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2015-09-17.166325": {
   "maps": 2,
   "georeferenced": 0,
@@ -407,6 +467,19 @@
   "mapPages": []
  },
  "in.gazette.central.e.2015-09-22.166388": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2015-09-24.165798": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   11,
+   22
+  ]
+ },
+ "in.gazette.central.e.2015-09-24.165830": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
@@ -483,6 +556,11 @@
    18
   ]
  },
+ "in.gazette.central.e.2015-11-10.166671": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2015-11-10.166677": {
   "maps": 0,
   "georeferenced": 0,
@@ -535,6 +613,14 @@
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
+ },
+ "in.gazette.central.e.2015-11-17.166777": {
+  "maps": 5,
+  "georeferenced": 0,
+  "mapPages": [
+   9,
+   18
+  ]
  },
  "in.gazette.central.e.2015-11-20.166783": {
   "maps": 0,
@@ -593,6 +679,98 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2015-12-01.166908": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2015-12-01.166918": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2015-12-01.166927": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2015-12-01.166944": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   9,
+   20
+  ]
+ },
+ "in.gazette.central.e.2015-12-01.166948": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2015-12-01.166969": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   11,
+   22
+  ]
+ },
+ "in.gazette.central.e.2015-12-01.166976": {
+  "maps": 3,
+  "georeferenced": 0,
+  "mapPages": [
+   10,
+   24
+  ]
+ },
+ "in.gazette.central.e.2015-12-10.167072": {
+  "maps": 1,
+  "georeferenced": 0,
+  "mapPages": [
+   18
+  ]
+ },
+ "in.gazette.central.e.2015-12-10.167076": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2015-12-10.167078": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   11,
+   21
+  ]
+ },
+ "in.gazette.central.e.2015-12-10.167079": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   10,
+   19
+  ]
+ },
+ "in.gazette.central.e.2015-12-10.167080": {
+  "maps": 1,
+  "georeferenced": 0,
+  "mapPages": [
+   18
+  ]
+ },
+ "in.gazette.central.e.2015-12-10.167081": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   12,
+   21
+  ]
+ },
+ "in.gazette.central.e.2015-12-10.167098": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2015-12-10.167101": {
   "maps": 4,
   "georeferenced": 0,
@@ -600,6 +778,65 @@
    10,
    22
   ]
+ },
+ "in.gazette.central.e.2015-12-10.167103": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2015-12-10.167106": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2015-12-10.167111": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   10,
+   19
+  ]
+ },
+ "in.gazette.central.e.2015-12-10.167131": {
+  "maps": 1,
+  "georeferenced": 0,
+  "mapPages": [
+   24
+  ]
+ },
+ "in.gazette.central.e.2015-12-10.167158": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   9,
+   18
+  ]
+ },
+ "in.gazette.central.e.2015-12-22.167280": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2015-12-22.167281": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   11,
+   20
+  ]
+ },
+ "in.gazette.central.e.2015-12-22.167282": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   9,
+   16
+  ]
+ },
+ "in.gazette.central.e.2015-12-22.167283": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
  },
  "in.gazette.central.e.2015-12-22.167284": {
   "maps": 2,
@@ -630,6 +867,14 @@
    18
   ]
  },
+ "in.gazette.central.e.2015-12-30.167393": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   11,
+   21
+  ]
+ },
  "in.gazette.central.e.2015-12-30.167414": {
   "maps": 2,
   "georeferenced": 0,
@@ -656,10 +901,70 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2016-01-08.167543": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2016-01-08.167544": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2016-01-08.167556": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   10,
+   22
+  ]
+ },
+ "in.gazette.central.e.2016-01-08.167558": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   12,
+   34
+  ]
+ },
+ "in.gazette.central.e.2016-01-08.167561": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   11,
+   22
+  ]
+ },
+ "in.gazette.central.e.2016-01-08.167562": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   11,
+   23
+  ]
+ },
+ "in.gazette.central.e.2016-01-15.167646": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2016-01-15.167668": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2016-01-15.167675": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
+ },
+ "in.gazette.central.e.2016-01-15.167677": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   9,
+   20
+  ]
  },
  "in.gazette.central.e.2016-01-22.167705": {
   "maps": 0,
@@ -675,6 +980,116 @@
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
+ },
+ "in.gazette.central.e.2016-01-27.167833": {
+  "maps": 1,
+  "georeferenced": 0,
+  "mapPages": [
+   20
+  ]
+ },
+ "in.gazette.central.e.2016-01-27.167836": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   11,
+   21
+  ]
+ },
+ "in.gazette.central.e.2016-02-10.168102": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2016-02-24.168329": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2016-02-24.168330": {
+  "maps": 3,
+  "georeferenced": 0,
+  "mapPages": [
+   11,
+   19
+  ]
+ },
+ "in.gazette.central.e.2016-02-24.168334": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   11,
+   19
+  ]
+ },
+ "in.gazette.central.e.2016-02-24.168361": {
+  "maps": 7,
+  "georeferenced": 0,
+  "mapPages": [
+   11,
+   20
+  ]
+ },
+ "in.gazette.central.e.2016-02-24.168378": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   12,
+   21
+  ]
+ },
+ "in.gazette.central.e.2016-02-24.168433": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   19,
+   32
+  ]
+ },
+ "in.gazette.central.e.2016-02-26.168358": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   11,
+   21
+  ]
+ },
+ "in.gazette.central.e.2016-02-26.168383": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   10,
+   19
+  ]
+ },
+ "in.gazette.central.e.2016-03-04.168421": {
+  "maps": 1,
+  "georeferenced": 0,
+  "mapPages": [
+   9
+  ]
+ },
+ "in.gazette.central.e.2016-03-04.168423": {
+  "maps": 1,
+  "georeferenced": 0,
+  "mapPages": [
+   9
+  ]
+ },
+ "in.gazette.central.e.2016-03-04.168453": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   10,
+   20
+  ]
+ },
+ "in.gazette.central.e.2016-03-04.168480": {
+  "maps": 1,
+  "georeferenced": 0,
+  "mapPages": [
+   15
+  ]
  },
  "in.gazette.central.e.2016-03-11.168585": {
   "maps": 2,
@@ -1547,9 +1962,11 @@
   ]
  },
  "in.gazette.central.e.2017-05-15.176114": {
-  "maps": 0,
-  "georeferenced": 0,
-  "mapPages": []
+  "maps": 1,
+  "georeferenced": 1,
+  "mapPages": [
+   21
+  ]
  },
  "in.gazette.central.e.2017-05-15.176128": {
   "maps": 1,
@@ -1632,8 +2049,8 @@
   ]
  },
  "in.gazette.central.e.2017-06-07.176557": {
-  "maps": 2,
-  "georeferenced": 0,
+  "maps": 3,
+  "georeferenced": 1,
   "mapPages": [
    13,
    24
@@ -1967,6 +2384,11 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2017-09-27.179249": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2017-09-29.179350": {
   "maps": 0,
   "georeferenced": 0,
@@ -2073,6 +2495,11 @@
   "mapPages": []
  },
  "in.gazette.central.e.2017-11-29.180642": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2017-11-30.180644": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
@@ -2261,6 +2688,23 @@
    25
   ]
  },
+ "in.gazette.central.e.2018-04-17.184963": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2018-04-17.184974": {
+  "maps": 1,
+  "georeferenced": 0,
+  "mapPages": [
+   25
+  ]
+ },
+ "in.gazette.central.e.2018-04-17.184975": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2018-04-24.185004": {
   "maps": 0,
   "georeferenced": 0,
@@ -2270,6 +2714,18 @@
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
+ },
+ "in.gazette.central.e.2018-05-07.185217": {
+  "maps": 8,
+  "georeferenced": 0,
+  "mapPages": [
+   13,
+   14,
+   15,
+   26,
+   27,
+   28
+  ]
  },
  "in.gazette.central.e.2018-05-07.185296": {
   "maps": 0,
@@ -2399,6 +2855,18 @@
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
+ },
+ "in.gazette.central.e.2018-06-19.186625": {
+  "maps": 6,
+  "georeferenced": 0,
+  "mapPages": [
+   13,
+   14,
+   15,
+   29,
+   30,
+   31
+  ]
  },
  "in.gazette.central.e.2018-06-29.186972": {
   "maps": 10,
@@ -2867,6 +3335,69 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2019-06-01.204995": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2019-06-01.205111": {
+  "maps": 12,
+  "georeferenced": 0,
+  "mapPages": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36
+  ]
+ },
+ "in.gazette.central.e.2019-06-01.205113": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2019-06-04.205121": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2019-06-04.205164": {
+  "maps": 5,
+  "georeferenced": 0,
+  "mapPages": [
+   14,
+   15,
+   31,
+   32
+  ]
+ },
+ "in.gazette.central.e.2019-06-04.205165": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2019-06-04.205166": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2019-06-04.205189": {
+  "maps": 5,
+  "georeferenced": 0,
+  "mapPages": [
+   15,
+   16,
+   53,
+   54
+  ]
+ },
  "in.gazette.central.e.2019-06-07.205332": {
   "maps": 0,
   "georeferenced": 0,
@@ -2960,6 +3491,21 @@
    51
   ]
  },
+ "in.gazette.central.e.2019-06-14.205857": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2019-06-14.205946": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2019-06-27.206282": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2019-07-03.206503": {
   "maps": 10,
   "georeferenced": 0,
@@ -2976,6 +3522,19 @@
    36
   ]
  },
+ "in.gazette.central.e.2019-07-04.206497": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2019-07-04.206518": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   13,
+   24
+  ]
+ },
  "in.gazette.central.e.2019-07-10.206731": {
   "maps": 0,
   "georeferenced": 0,
@@ -2985,6 +3544,14 @@
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
+ },
+ "in.gazette.central.e.2019-07-26.209425": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   13,
+   14
+  ]
  },
  "in.gazette.central.e.2019-08-01.209982": {
   "maps": 0,
@@ -3378,6 +3945,16 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2019-12-24.214942": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-01-01.215191": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2020-01-01.215269": {
   "maps": 0,
   "georeferenced": 0,
@@ -3421,6 +3998,13 @@
    34
   ]
  },
+ "in.gazette.central.e.2020-01-28.215917": {
+  "maps": 1,
+  "georeferenced": 1,
+  "mapPages": [
+   38
+  ]
+ },
  "in.gazette.central.e.2020-01-28.215924": {
   "maps": 4,
   "georeferenced": 0,
@@ -3429,6 +4013,14 @@
    18,
    32,
    36
+  ]
+ },
+ "in.gazette.central.e.2020-01-29.215934": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   15,
+   39
   ]
  },
  "in.gazette.central.e.2020-01-30.215925": {
@@ -3450,6 +4042,24 @@
    39
   ]
  },
+ "in.gazette.central.e.2020-02-11.216108": {
+  "maps": 14,
+  "georeferenced": 0,
+  "mapPages": [
+   42,
+   43,
+   93,
+   380,
+   381,
+   382,
+   383,
+   384,
+   385,
+   386,
+   387,
+   388
+  ]
+ },
  "in.gazette.central.e.2020-02-11.216135": {
   "maps": 2,
   "georeferenced": 0,
@@ -3462,6 +4072,24 @@
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
+ },
+ "in.gazette.central.e.2020-02-21.216335": {
+  "maps": 4,
+  "georeferenced": 0,
+  "mapPages": [
+   16,
+   19,
+   47,
+   50
+  ]
+ },
+ "in.gazette.central.e.2020-02-21.216384": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   12,
+   31
+  ]
  },
  "in.gazette.central.e.2020-02-21.216387": {
   "maps": 4,
@@ -3482,12 +4110,27 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2020-03-06.218617": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-03-06.218624": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2020-03-11.218606": {
   "maps": 1,
   "georeferenced": 1,
   "mapPages": [
    35
   ]
+ },
+ "in.gazette.central.e.2020-03-20.218968": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
  },
  "in.gazette.central.e.2020-03-20.218986": {
   "maps": 0,
@@ -3504,6 +4147,16 @@
    34
   ]
  },
+ "in.gazette.central.e.2020-05-22.219544": {
+  "maps": 5,
+  "georeferenced": 0,
+  "mapPages": [
+   14,
+   15,
+   28,
+   29
+  ]
+ },
  "in.gazette.central.e.2020-05-22.219551": {
   "maps": 0,
   "georeferenced": 0,
@@ -3514,12 +4167,37 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2020-06-04.219739": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2020-06-04.219768": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2020-06-11.219923": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-06-11.219928": {
+  "maps": 4,
+  "georeferenced": 0,
+  "mapPages": [
+   16,
+   17,
+   32,
+   33
+  ]
+ },
  "in.gazette.central.e.2020-06-11.219929": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-06-11.219930": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
@@ -3528,6 +4206,19 @@
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
+ },
+ "in.gazette.central.e.2020-06-17.220090": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-06-18.220082": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   14,
+   29
+  ]
  },
  "in.gazette.central.e.2020-06-18.220085": {
   "maps": 0,
@@ -3553,6 +4244,21 @@
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
+ },
+ "in.gazette.central.e.2020-07-24.220684": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-07-24.220695": {
+  "maps": 4,
+  "georeferenced": 0,
+  "mapPages": [
+   14,
+   15,
+   31,
+   32
+  ]
  },
  "in.gazette.central.e.2020-08-05.221005": {
   "maps": 5,
@@ -3599,6 +4305,29 @@
    30,
    31
   ]
+ },
+ "in.gazette.central.e.2020-08-13.221176": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-08-27.221451": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-08-27.221452": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   14,
+   30
+  ]
+ },
+ "in.gazette.central.e.2020-08-28.221434": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
  },
  "in.gazette.central.e.2020-08-28.221435": {
   "maps": 2,
@@ -3660,6 +4389,16 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2020-09-07.221612": {
+  "maps": 6,
+  "georeferenced": 0,
+  "mapPages": [
+   11,
+   12,
+   24,
+   25
+  ]
+ },
  "in.gazette.central.e.2020-09-07.221632": {
   "maps": 0,
   "georeferenced": 0,
@@ -3675,12 +4414,35 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2020-09-30.222254": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   15,
+   29
+  ]
+ },
  "in.gazette.central.e.2020-10-08.222333": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
  },
  "in.gazette.central.e.2020-10-08.222336": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-10-13.222432": {
+  "maps": 4,
+  "georeferenced": 0,
+  "mapPages": [
+   13,
+   14,
+   26,
+   27
+  ]
+ },
+ "in.gazette.central.e.2020-10-15.222500": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
@@ -3708,6 +4470,20 @@
    17,
    30,
    31
+  ]
+ },
+ "in.gazette.central.e.2020-10-27.222812": {
+  "maps": 9,
+  "georeferenced": 1,
+  "mapPages": [
+   14,
+   15,
+   16,
+   17,
+   30,
+   31,
+   32,
+   33
   ]
  },
  "in.gazette.central.e.2020-10-27.222819": {
@@ -3755,6 +4531,31 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2020-11-26.223407": {
+  "maps": 4,
+  "georeferenced": 0,
+  "mapPages": [
+   15,
+   16,
+   30,
+   31
+  ]
+ },
+ "in.gazette.central.e.2020-11-26.223409": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-11-26.223417": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-11-27.223406": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2020-11-27.223415": {
   "maps": 2,
   "georeferenced": 0,
@@ -3776,7 +4577,54 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2020-12-24.223936": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-12-24.223937": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-12-24.223957": {
+  "maps": 6,
+  "georeferenced": 0,
+  "mapPages": [
+   13,
+   14,
+   15,
+   27,
+   28,
+   29
+  ]
+ },
+ "in.gazette.central.e.2020-12-24.223961": {
+  "maps": 4,
+  "georeferenced": 0,
+  "mapPages": [
+   14,
+   15,
+   28,
+   29
+  ]
+ },
+ "in.gazette.central.e.2020-12-24.223964": {
+  "maps": 4,
+  "georeferenced": 0,
+  "mapPages": [
+   13,
+   14,
+   26,
+   27
+  ]
+ },
  "in.gazette.central.e.2020-12-28.223996": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2020-12-30.224208": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
@@ -3787,6 +4635,14 @@
   "mapPages": [
    15,
    35
+  ]
+ },
+ "in.gazette.central.e.2021-01-12.224377": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   17,
+   31
   ]
  },
  "in.gazette.central.e.2021-01-12.224378": {
@@ -3811,6 +4667,11 @@
    28,
    30
   ]
+ },
+ "in.gazette.central.e.2021-01-28.224825": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
  },
  "in.gazette.central.e.2021-01-28.224827": {
   "maps": 1,
@@ -3853,10 +4714,54 @@
    27
   ]
  },
+ "in.gazette.central.e.2021-02-05.225000": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2021-02-17.225228": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2021-02-19.225309": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
+ },
+ "in.gazette.central.e.2021-02-19.225317": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2021-02-19.225318": {
+  "maps": 10,
+  "georeferenced": 0,
+  "mapPages": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   32,
+   33,
+   34,
+   35,
+   36
+  ]
+ },
+ "in.gazette.central.e.2021-02-25.225530": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2021-03-12.225886": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   13,
+   26
+  ]
  },
  "in.gazette.central.e.2021-03-12.225894": {
   "maps": 0,
@@ -3967,6 +4872,14 @@
    34
   ]
  },
+ "in.gazette.central.e.2021-06-20.227745": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   16,
+   35
+  ]
+ },
  "in.gazette.central.e.2021-07-09.228199": {
   "maps": 0,
   "georeferenced": 0,
@@ -3992,7 +4905,31 @@
    28
   ]
  },
+ "in.gazette.central.e.2021-07-26.228463": {
+  "maps": 8,
+  "georeferenced": 0,
+  "mapPages": [
+   14,
+   15,
+   16,
+   17,
+   29,
+   30,
+   31,
+   32
+  ]
+ },
  "in.gazette.central.e.2021-09-09.229514": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2021-09-13.229601": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2021-09-13.229602": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
@@ -4011,6 +4948,38 @@
   "mapPages": [
    15,
    28
+  ]
+ },
+ "in.gazette.central.e.2021-09-29.230053": {
+  "maps": 4,
+  "georeferenced": 0,
+  "mapPages": [
+   13,
+   14,
+   29,
+   30
+  ]
+ },
+ "in.gazette.central.e.2021-10-04.230146": {
+  "maps": 4,
+  "georeferenced": 0,
+  "mapPages": [
+   14,
+   15,
+   32,
+   33
+  ]
+ },
+ "in.gazette.central.e.2021-10-21.230600": {
+  "maps": 6,
+  "georeferenced": 0,
+  "mapPages": [
+   15,
+   16,
+   17,
+   35,
+   36,
+   37
   ]
  },
  "in.gazette.central.e.2022-05-02.235523": {
@@ -4074,6 +5043,11 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2022-12-07.240869": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2022-12-07.240872": {
   "maps": 0,
   "georeferenced": 0,
@@ -4107,6 +5081,11 @@
   "mapPages": []
  },
  "in.gazette.central.e.2023-07-14.247346": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2023-07-14.247347": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
@@ -4180,6 +5159,19 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2023-09-26.249010": {
+  "maps": 2,
+  "georeferenced": 0,
+  "mapPages": [
+   18,
+   38
+  ]
+ },
+ "in.gazette.central.e.2023-09-27.249049": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2023-09-27.249094": {
   "maps": 0,
   "georeferenced": 0,
@@ -4210,6 +5202,16 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2023-10-31.249811": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2023-10-31.249812": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2023-11-02.249864": {
   "maps": 2,
   "georeferenced": 0,
@@ -4229,6 +5231,11 @@
   ]
  },
  "in.gazette.central.e.2023-11-08.249962": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2023-11-10.250025": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
@@ -4260,6 +5267,11 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2024-07-29.255939": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2024-07-30.255920": {
   "maps": 0,
   "georeferenced": 0,
@@ -4283,6 +5295,11 @@
   "mapPages": []
  },
  "in.gazette.central.e.2024-08-14.256414": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2024-08-22.256579": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
@@ -4365,6 +5382,11 @@
   "georeferenced": 0,
   "mapPages": []
  },
+ "in.gazette.central.e.2024-10-03.257701": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
  "in.gazette.central.e.2024-10-03.257705": {
   "maps": 6,
   "georeferenced": 0,
@@ -4408,6 +5430,11 @@
   "mapPages": []
  },
  "in.gazette.central.e.2024-10-15.257980": {
+  "maps": 0,
+  "georeferenced": 0,
+  "mapPages": []
+ },
+ "in.gazette.central.e.2024-10-16.257979": {
   "maps": 0,
   "georeferenced": 0,
   "mapPages": []
@@ -4555,8 +5582,8 @@
   ]
  },
  "in.gazette.central.e.2026-01-28.269649": {
-  "maps": 2,
-  "georeferenced": 0,
+  "maps": 3,
+  "georeferenced": 1,
   "mapPages": [
    28,
    66
@@ -4689,6 +5716,36 @@
   "georeferenced": 0,
   "mapPages": [
    20,
+   44
+  ]
+ },
+ "in.gazette.central.e.2026-10-29.277645": {
+  "maps": 18,
+  "georeferenced": 0,
+  "mapPages": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57
+  ]
+ },
+ "in.gazette.central.e.2026-10-29.277652": {
+  "maps": 6,
+  "georeferenced": 0,
+  "mapPages": [
+   15,
+   16,
+   17,
+   42,
+   43,
    44
   ]
  }

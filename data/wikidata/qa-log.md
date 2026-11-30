@@ -1,6 +1,6 @@
 # Protected-area QA log
 
-Generated 2026-11-24T05:28:03.431Z by `scripts/enrich-wikidata.js`.
+Generated 2026-11-30T12:46:13.172Z by `scripts/enrich-wikidata.js`.
 
 ## Wikidata ↔ Wikipedia joins
 
@@ -12,7 +12,7 @@ Cross-referenced against 745 records from `data/wikipedia/{national-parks,wildli
 - **Wikipedia list entry type disagrees with final master-list type**: 61
 - **Wikidata item matched by multiple Wikipedia entries**: 67
 - **Fuzzy Wikidata<->Wikipedia matches**: 37
-- **Wikipedia entries with no Wikidata match (added to master list)**: 156
+- **Wikipedia entries with no Wikidata match (added to master list)**: 155
 - **Wikidata items with no Wikipedia match**: 45
 
 ### Wikidata protectedAreaType corrected from Wikipedia
@@ -28,7 +28,6 @@ Wikidata's P31-derived type disagreed with the matched Wikipedia entry's -- corr
 | Q2989176 | Orang National Park | National Park | Tiger Reserve | tiger-reserves | https://en.wikipedia.org/wiki/Orang_National_Park | exact |
 | Q2428291 | Valmiki National Park | National Park | Tiger Reserve | tiger-reserves | https://en.wikipedia.org/wiki/Valmiki_National_Park | exact |
 | Q1427976 | Indravati National Park | National Park | Tiger Reserve | tiger-reserves | https://en.wikipedia.org/wiki/Indravati_National_Park | exact |
-| Q60398704 | Marine Sanctuary (Gulf of Kutch) | Wildlife Sanctuary | National Park | national-parks | https://en.wikipedia.org/wiki/Marine_National_Park,_Gulf_of_Kutch | exact |
 | Q111181101 | Limber Wildlife Sanctuary | Wildlife Sanctuary | National Park | national-parks | https://en.wikipedia.org/wiki/Kazinag_National_Park | exact |
 | Q665110 | Bandipur National Park | National Park | Tiger Reserve | tiger-reserves | https://en.wikipedia.org/wiki/Bandipur_National_Park | exact |
 | Q1520200 | Nagarhole National Park | National Park | Tiger Reserve | tiger-reserves | https://en.wikipedia.org/wiki/Nagarhole_National_Park | exact |
@@ -59,6 +58,7 @@ Wikidata's P31-derived type disagreed with the matched Wikipedia entry's -- corr
 | Q3523324 | Karimpuzha National Park | National Park | Wildlife Sanctuary | wildlife-sanctuaries | https://en.wikipedia.org/wiki/Karimpuzha_Wildlife_Sanctuary | exact |
 | Q48731965 | Veerangana Durgavati Wildlife Sanctuary | Wildlife Sanctuary | Tiger Reserve | tiger-reserves | https://en.wikipedia.org/wiki/Veerangana_Durgavati_Wildlife_Sanctuary | exact |
 | Q4944241 | Bor Wildlife Sanctuary | Wildlife Sanctuary | Tiger Reserve | tiger-reserves | https://en.wikipedia.org/wiki/Bor_Wildlife_Sanctuary | exact |
+| Q5657472 | Harike Wetland | (none) | Wildlife Sanctuary | wildlife-sanctuaries | https://en.wikipedia.org/wiki/Harike_Lake_Wildlife_Sanctuary?action=edit&redlink=1 | exact |
 | Q123399066 | Bandh Baretha | (none) | Wildlife Sanctuary | wildlife-sanctuaries | https://en.wikipedia.org/wiki/Bandh_Baretha | exact |
 | Q121754153 | Ramgarh Vishdhari Wildlife Sanctuary | Wildlife Sanctuary | Tiger Reserve | tiger-reserves | https://en.wikipedia.org/wiki/Ramgarh_Vishdhari_Wildlife_Sanctuary | exact |
 | Q6379588 | Kawal Wildlife Sanctuary | Wildlife Sanctuary | Tiger Reserve | tiger-reserves | https://en.wikipedia.org/wiki/Kawal_Wildlife_Sanctuary | exact |
@@ -83,7 +83,6 @@ Q2989157	P31	Q5533772	S143	Q328	S854	"https://en.wikipedia.org/wiki/Nameri_Natio
 Q2989176	P31	Q5533772	S143	Q328	S854	"https://en.wikipedia.org/wiki/Orang_National_Park"
 Q2428291	P31	Q5533772	S143	Q328	S854	"https://en.wikipedia.org/wiki/Valmiki_National_Park"
 Q1427976	P31	Q5533772	S143	Q328	S854	"https://en.wikipedia.org/wiki/Indravati_National_Park"
-Q60398704	P31	Q46169	S143	Q328	S854	"https://en.wikipedia.org/wiki/Marine_National_Park,_Gulf_of_Kutch"
 Q111181101	P31	Q46169	S143	Q328	S854	"https://en.wikipedia.org/wiki/Kazinag_National_Park"
 Q665110	P31	Q5533772	S143	Q328	S854	"https://en.wikipedia.org/wiki/Bandipur_National_Park"
 Q1520200	P31	Q5533772	S143	Q328	S854	"https://en.wikipedia.org/wiki/Nagarhole_National_Park"
@@ -114,6 +113,7 @@ Q4900541	P31	Q5533772	S143	Q328	S854	"https://en.wikipedia.org/wiki/Bhadra_Wildl
 Q3523324	P31	Q1377575	S143	Q328	S854	"https://en.wikipedia.org/wiki/Karimpuzha_Wildlife_Sanctuary"
 Q48731965	P31	Q5533772	S143	Q328	S854	"https://en.wikipedia.org/wiki/Veerangana_Durgavati_Wildlife_Sanctuary"
 Q4944241	P31	Q5533772	S143	Q328	S854	"https://en.wikipedia.org/wiki/Bor_Wildlife_Sanctuary"
+Q5657472	P31	Q1377575	S143	Q328	S854	"https://en.wikipedia.org/wiki/Harike_Lake_Wildlife_Sanctuary?action=edit&redlink=1"
 Q123399066	P31	Q1377575	S143	Q328	S854	"https://en.wikipedia.org/wiki/Bandh_Baretha"
 Q121754153	P31	Q5533772	S143	Q328	S854	"https://en.wikipedia.org/wiki/Ramgarh_Vishdhari_Wildlife_Sanctuary"
 Q6379588	P31	Q5533772	S143	Q328	S854	"https://en.wikipedia.org/wiki/Kawal_Wildlife_Sanctuary"
@@ -219,7 +219,7 @@ More than one Wikipedia entry (possibly from different lists) matched the same W
 | Q1427976 | Indravati National Park | Indravati National Park [national-parks] (National Park); Indravati National Park Tiger Reserve [tiger-reserves] (Tiger Reserve) | More than one Wikipedia entry matched the same Wikidata item -- either a genuine reclassification (fine) or a wrong fuzzy match on one of them (review). |
 | Q2397554 | Bhagwan Mahaveer Sanctuary and Mollem National Park | Mollem National Park [national-parks] (National Park); Bhagwan Mahavir Sanctuary [wildlife-sanctuaries] (Wildlife Sanctuary) | More than one Wikipedia entry matched the same Wikidata item -- either a genuine reclassification (fine) or a wrong fuzzy match on one of them (review). |
 | Q337028 | Gir National Park | Gir Forest National Park [national-parks] (National Park); Gir Wildlife Sanctuary [wildlife-sanctuaries] (Wildlife Sanctuary) | More than one Wikipedia entry matched the same Wikidata item -- either a genuine reclassification (fine) or a wrong fuzzy match on one of them (review). |
-| Q60398704 | Marine Sanctuary (Gulf of Kutch) | Marine National Park, Gulf of Kutch [national-parks] (National Park); Marine National Park, Gulf of Kutch [wildlife-sanctuaries] (National Park) | More than one Wikipedia entry matched the same Wikidata item -- either a genuine reclassification (fine) or a wrong fuzzy match on one of them (review). |
+| Q2724481 | Marine National Park, Gulf of Kutch | Marine National Park, Gulf of Kutch [national-parks] (National Park); Marine National Park, Gulf of Kutch [wildlife-sanctuaries] (National Park) | More than one Wikipedia entry matched the same Wikidata item -- either a genuine reclassification (fine) or a wrong fuzzy match on one of them (review). |
 | Q2985156 | Kalesar National Park | Kalesar National Park [national-parks] (National Park); Kalesar National Park [wildlife-sanctuaries] (National Park) | More than one Wikipedia entry matched the same Wikidata item -- either a genuine reclassification (fine) or a wrong fuzzy match on one of them (review). |
 | Q111181101 | Limber Wildlife Sanctuary | Kazinag National Park [national-parks] (National Park); Limber Wildlife Sanctuary [wildlife-sanctuaries] (Wildlife Sanctuary) | More than one Wikipedia entry matched the same Wikidata item -- either a genuine reclassification (fine) or a wrong fuzzy match on one of them (review). |
 | Q5215675 | Anshi National Park | Anshi National Park [national-parks] (National Park); Dandeli Wildlife Sanctuary [wildlife-sanctuaries] (Wildlife Sanctuary) | More than one Wikipedia entry matched the same Wikidata item -- either a genuine reclassification (fine) or a wrong fuzzy match on one of them (review). |
@@ -480,7 +480,6 @@ No Wikidata item matched this Wikipedia entry by name/state -- added to the mast
 | Zeilad Wildlife Sanctuary | Wildlife Sanctuary | Manipur | wildlife-sanctuaries | https://en.wikipedia.org/wiki/Zeilad_Wildlife_Sanctuary?action=edit&redlink=1 |
 | Siju Wildlife Sanctuary | Wildlife Sanctuary | Meghalaya | wildlife-sanctuaries | https://en.wikipedia.org/wiki/Siju_Wildlife_Sanctuary |
 | Sunabeda Wildlife Sanctuary | Wildlife Sanctuary | Odisha | wildlife-sanctuaries | https://en.wikipedia.org/wiki/Sunabeda_Wildlife_Sanctuary |
-| Harike Lake Wildlife Sanctuary | Wildlife Sanctuary | Punjab | wildlife-sanctuaries | https://en.wikipedia.org/wiki/Harike_Lake_Wildlife_Sanctuary?action=edit&redlink=1 |
 | National Chambal Wildlife Sanctuary | National Park | Rajasthan | wildlife-sanctuaries | https://en.wikipedia.org/wiki/National_Chambal_Wildlife_Sanctuary |
 | Sawai Madhopur Wildlife Sanctuary | Wildlife Sanctuary | Rajasthan | wildlife-sanctuaries | https://en.wikipedia.org/wiki/Sawai_Madhopur_Wildlife_Sanctuary |
 | Megamalai Wildlife Sanctuary | Wildlife Sanctuary | Tamil Nadu | wildlife-sanctuaries | https://en.wikipedia.org/wiki/Megamalai_Wildlife_Sanctuary |
@@ -1359,12 +1358,6 @@ LAST	P17	Q668
 LAST	P131	Q22048	S143	Q328	S854	"https://en.wikipedia.org/wiki/Sunabeda_Wildlife_Sanctuary"
 LAST	Senwiki	"Sunabeda Wildlife Sanctuary"
 CREATE
-LAST	Len	"Harike Lake Wildlife Sanctuary"
-LAST	P31	Q1377575	S143	Q328	S854	"https://en.wikipedia.org/wiki/Harike_Lake_Wildlife_Sanctuary?action=edit&redlink=1"
-LAST	P17	Q668
-LAST	P131	Q22424	S143	Q328	S854	"https://en.wikipedia.org/wiki/Harike_Lake_Wildlife_Sanctuary?action=edit&redlink=1"
-LAST	Senwiki	"Harike Lake Wildlife Sanctuary"
-CREATE
 LAST	Len	"National Chambal Wildlife Sanctuary"
 LAST	P31	Q46169	S143	Q328	S854	"https://en.wikipedia.org/wiki/National_Chambal_Wildlife_Sanctuary"
 LAST	P17	Q668
@@ -1449,22 +1442,23 @@ Wikidata item is typed as National Park / Wildlife Sanctuary / Tiger Reserve (ca
 | Q106684744 | Biligiri Rangaswamy Temple Wildlife Sanctuary | Wildlife Sanctuary | Karnataka |  |  |
 | Q109974038 | Siju Wildlife Sanctuary | Wildlife Sanctuary | Manipur | Meghalaya | https://en.wikipedia.org/wiki/Siju_Wildlife_Sanctuary |
 | Q113133799 | Garbhanga Wildlife Sanctuary | Wildlife Sanctuary | Assam |  |  |
-| Q880724 | Blackbuck National Park | National Park | Gujarat |  |  |
-| Q2724481 | Marine National Park, Gulf of Kutch | National Park | Gujarat |  |  |
 | Q3174886 | Govind Pashu Vihar Wildlife Sanctuary | Wildlife Sanctuary | Uttar Pradesh | Uttarakhand | https://en.wikipedia.org/wiki/Govind_Pashu_Vihar_National_Park |
 | Q3364416 | Mandla Plant Fossils National Park | National Park | Madhya Pradesh |  |  |
 | Q3364473 | Pench Tiger Reserve | Tiger Reserve | Madhya Pradesh | Maharashtra | https://en.wikipedia.org/wiki/Pench_Tiger_Reserve |
-| Q4208325 | Qazinag National Park | National Park | Jammu and Kashmir |  |  |
 | Q4783879 | Aralam Wildlife Sanctuary | Wildlife Sanctuary | Kerala |  |  |
 | Q5215676 | Dandeli Wildlife Sanctuary | Wildlife Sanctuary | Karnataka |  |  |
 | Q5311756 | Dudhwa Tiger Reserve | Tiger Reserve | Uttar Pradesh |  |  |
 | Q5405090 | Eturnagaram Wildlife Sanctuary | Wildlife Sanctuary | Andhra Pradesh | Telangana | https://en.wikipedia.org/wiki/Eturnagaram_Wildlife_Sanctuary |
 | Q5517624 | Gajner Wildlife Sanctuary | Wildlife Sanctuary | Rajasthan |  |  |
 | Q5527862 | Gautala Autramghat Sanctuary | Wildlife Sanctuary | Maharashtra |  |  |
+| Q4208325 | Qazinag National Park | National Park | Jammu and Kashmir |  |  |
 | Q5597433 | Grass Hills National Park | National Park | Tamil Nadu |  |  |
 | Q6368141 | Karakoram Wildlife Sanctuary | Wildlife Sanctuary | Jammu and Kashmir | Ladakh | https://en.wikipedia.org/wiki/Karakoram_Wildlife_Sanctuary |
 | Q6750402 | Manjira Wildlife Sanctuary | Wildlife Sanctuary | Andhra Pradesh | Telangana | https://en.wikipedia.org/wiki/Manjira_Wildlife_Sanctuary |
 | Q6965807 | Narendrapur Wildlife Sanctuary | Wildlife Sanctuary | West Bengal |  |  |
+| Q7786672 | Thol Wildlife Sanctuary | Wildlife Sanctuary | Gujarat |  |  |
+| Q13116281 | Karian Shola National Park | National Park | Tamil Nadu |  |  |
+| Q14205920 | Begur Wildlife Sanctuary | Wildlife Sanctuary | Kerala |  |  |
 | Q15839097 | Nanda Devi and Valley of Flowers National Parks | National Park | Uttarakhand |  |  |
 | Q16253187 | Bankapur Peacock Sanctuary | Wildlife Sanctuary | Karnataka |  |  |
 | Q17002953 | Saraswati Wildlife Sanctuary | Wildlife Sanctuary | Haryana |  |  |
@@ -1472,9 +1466,9 @@ Wikidata item is typed as National Park / Wildlife Sanctuary / Tiger Reserve (ca
 | Q18110132 | Balimela Wildlife Sanctuary | Wildlife Sanctuary | Odisha |  |  |
 | Q18126911 | Kondakameru Wildlife Sanctuary | Wildlife Sanctuary | Odisha |  |  |
 | Q19881905 | Amangarh Tiger Reserve | Tiger Reserve | Uttar Pradesh |  |  |
-| Q7786672 | Thol Wildlife Sanctuary | Wildlife Sanctuary | Gujarat |  |  |
-| Q13116281 | Karian Shola National Park | National Park | Tamil Nadu |  |  |
-| Q14205920 | Begur Wildlife Sanctuary | Wildlife Sanctuary | Kerala |  |  |
+| Q880724 | Blackbuck National Park | National Park | Gujarat |  |  |
+| Q60398704 | Marine Sanctuary (Gulf of Kutch) | Wildlife Sanctuary | Gujarat |  |  |
+| Q2979712 | Balpakram National Park | National Park | Meghalaya |  |  |
 | Q65321737 | Karimpuzha Wildlife Sanctuary | Wildlife Sanctuary | Kerala |  |  |
 | Q105581798 | Benog Wildlife Sanctuary | Wildlife Sanctuary | Uttarakhand |  |  |
 | Q105806882 | Kottur Elephant Sanctuary and Rehabilitation Centre | Wildlife Sanctuary | Kerala |  |  |
@@ -1485,7 +1479,6 @@ Wikidata item is typed as National Park / Wildlife Sanctuary / Tiger Reserve (ca
 | Q106674990 | Bhitarkanika Wildlife Sanctuary | Wildlife Sanctuary | Odisha |  |  |
 | Q106675711 | Udanti-Sitanadi Tiger Reserve | Tiger Reserve | Chhattisgarh |  |  |
 | Q107324541 | Mehao Wildlife Sanctuary | Wildlife Sanctuary | Arunachal Pradesh |  |  |
-| Q2979712 | Balpakram National Park | National Park | Meghalaya |  |  |
 | Q26794303 | Changthang Wildlife Sanctuary | Wildlife Sanctuary | Ladakh |  |  |
 | Q26794312 | Shendurney Wildlife Reserve | Wildlife Sanctuary | Kerala |  |  |
 | Q28173945 | Khonoma Nature Conservation and Tragopan Sanctuary | Wildlife Sanctuary | Nagaland |  |  |
@@ -1514,11 +1507,11 @@ Q6750402	P131	Q677037	S143	Q328	S854	"https://en.wikipedia.org/wiki/Manjira_Wild
 
 ## Wikidata ↔ OSM joins
 
-Cross-referenced against `data/osm/protected-areas.csv` (370 issues flagged).
+Cross-referenced against `data/osm/protected-areas.csv` (349 issues flagged).
 
 ### Summary
 
-- **Wikidata items with no OSM match**: 307
+- **Wikidata items with no OSM match**: 286
 - **OSM wikidata tag outdated**: 39
 - **Wikidata P402 (OSM relation) outdated**: 3
 - **Wikidata coordinate outside OSM polygon**: 0
@@ -1532,29 +1525,29 @@ No OSM object references this wikidata id via P402, and no OSM object tags this 
 
 | wikidataId | wikidataLabel |
 | --- | --- |
-| Q5215675 | Anshi National Park |
-| Q6375178 | Katarniaghat Wildlife Sanctuary |
 | Q3595683 | Hazaribagh Wildlife Sanctuary |
 | Q3471776 | Hoollongapar Gibbon Sanctuary |
+| Q17126760 | Daroji Sloth Bear Sanctuary |
+| Q28419233 | Pakshipathalam Bird Sanctuary |
+| Q16137059 | Munderikadavu Bird Sanctuary |
+| Q16895017 | Mehao Wildlife Sanctuary |
 | Q7050184 | Noradehi Wildlife Sanctuary |
 | Q7206203 | Pobitora Wildlife Sanctuary |
 | Q7285897 | Rajbari National Park |
+| Q5215675 | Anshi National Park |
+| Q7786671 | Thol Lake |
+| Q2720864 | Pench National Park |
+| Q134457402 | Lachipora Wildlife Sanctuary |
+| Q140306443 | Arial Island Wildlife Sanctuary |
+| Q2429161 | Melghat Tiger Reserve |
+| Q5657472 | Harike Wetland |
+| Q6375178 | Katarniaghat Wildlife Sanctuary |
 | Q102047437 | Gulmarg Wildlife Sanctuary |
 | Q106675739 | Udanti Wildlife Sanctuary |
 | Q106684744 | Biligiri Rangaswamy Temple Wildlife Sanctuary |
 | Q109974038 | Siju Wildlife Sanctuary |
 | Q110460281 | Yangoupokpi-Lokchao Wildlife Sanctuary |
 | Q113133799 | Garbhanga Wildlife Sanctuary |
-| Q134457402 | Lachipora Wildlife Sanctuary |
-| Q16137059 | Munderikadavu Bird Sanctuary |
-| Q16895017 | Mehao Wildlife Sanctuary |
-| Q17126760 | Daroji Sloth Bear Sanctuary |
-| Q28419233 | Pakshipathalam Bird Sanctuary |
-| Q60398704 | Marine Sanctuary (Gulf of Kutch) |
-| Q2720864 | Pench National Park |
-| Q7786671 | Thol Lake |
-| Q7461605 | Shahgarh Landscape |
-| Q2429161 | Melghat Tiger Reserve |
 | Q253455 | Dudhwa National Park |
 | Q1785732 | Koyna Wildlife Sanctuary |
 | Q1815612 | Namdapha National Park |
@@ -1567,8 +1560,6 @@ No OSM object references this wikidata id via P402, and no OSM object tags this 
 | Q3457187 | Dampa Tiger Reserve |
 | Q3523324 | Karimpuzha National Park |
 | Q3696259 | Chandoli National Park |
-| Q4208325 | Qazinag National Park |
-| Q4682873 | Adina Deer Park |
 | Q4807575 | Asola Bhatti Wildlife Sanctuary |
 | Q4941109 | Bonal Bird Sanctuary |
 | Q5118284 | Churdhar Sanctuary |
@@ -1576,6 +1567,7 @@ No OSM object references this wikidata id via P402, and no OSM object tags this 
 | Q5215676 | Dandeli Wildlife Sanctuary |
 | Q5311756 | Dudhwa Tiger Reserve |
 | Q5517624 | Gajner Wildlife Sanctuary |
+| Q4208325 | Qazinag National Park |
 | Q5597433 | Grass Hills National Park |
 | Q6368141 | Karakoram Wildlife Sanctuary |
 | Q6443537 | Kumarakom Bird Sanctuary |
@@ -1584,6 +1576,13 @@ No OSM object references this wikidata id via P402, and no OSM object tags this 
 | Q6796837 | Mayani Bird Sanctuary |
 | Q6963221 | Nandhaur Wildlife Sanctuary |
 | Q6965807 | Narendrapur Wildlife Sanctuary |
+| Q7461463 | Shahayadri Tiger reserve |
+| Q7697281 | Telineelapuram and Telukunchi Bird Sanctuaries |
+| Q7786672 | Thol Wildlife Sanctuary |
+| Q13116281 | Karian Shola National Park |
+| Q14205920 | Begur Wildlife Sanctuary |
+| Q14618939 | Nambor Wildlife Sanctuary |
+| Q14623369 | Bherjan-Borajan-Padumoni Wildlife Sanctuary |
 | Q15839097 | Nanda Devi and Valley of Flowers National Parks |
 | Q16155392 | Bhindawas Wildlife Sanctuary |
 | Q16253187 | Bankapur Peacock Sanctuary |
@@ -1594,33 +1593,17 @@ No OSM object references this wikidata id via P402, and no OSM object tags this 
 | Q17002774 | Abubshahar Wildlife Sanctuary |
 | Q17002953 | Saraswati Wildlife Sanctuary |
 | Q17010836 | Achabal Wildlife Sanctuary |
-| Q17052151 | Dumna Nature Reserve Park |
 | Q17564493 | Bordoibam Bilmukh Bird Sanctuary |
 | Q18110132 | Balimela Wildlife Sanctuary |
 | Q18126911 | Kondakameru Wildlife Sanctuary |
 | Q18357307 | Uppalapadu Bird Sanctuary |
 | Q19881905 | Amangarh Tiger Reserve |
 | Q19894392 | Naina Devi Himalayan Bird Conservation Reserve |
-| Q22948452 | Ervadi Dargah Sharif |
-| Q7426133 | Sathanur fossilized tree trunks |
-| Q7461463 | Shahayadri Tiger reserve |
-| Q7697281 | Telineelapuram and Telukunchi Bird Sanctuaries |
-| Q7786672 | Thol Wildlife Sanctuary |
-| Q7809473 | Tiruvidaimarudur Conservation Reserve |
-| Q13116281 | Karian Shola National Park |
-| Q14205920 | Begur Wildlife Sanctuary |
-| Q14618939 | Nambor Wildlife Sanctuary |
-| Q14623369 | Bherjan-Borajan-Padumoni Wildlife Sanctuary |
-| Q111169695 | Tirthan Wildlife Sanctuary |
-| Q111181702 | Singphan Wildlife Sanctuary |
-| Q111181960 | Talra Wildlife Sanctuary |
-| Q116739635 | Cauvery south Wildlife Sanctuary |
-| Q117057454 | Shalboni Forest Range |
-| Q97379507 | Tirunelveli (North) Forest (part) |
-| Q97628002 | Dr KK Mohammed Koya Sea Cucumber Conservation Reserve |
+| Q60398704 | Marine Sanctuary (Gulf of Kutch) |
+| Q2979712 | Balpakram National Park |
+| Q15203562 | Bornadi Wildlife Sanctuary |
 | Q97657172 | PM Sayeed Marine Birds Conservation Reserve |
 | Q99342657 | Chaprala Wildlife Sanctuary |
-| Q101311408 | Agra Bear Rescue Facility |
 | Q104879966 | Barnawapara Wildlife sanctuary |
 | Q105581798 | Benog Wildlife Sanctuary |
 | Q105806882 | Kottur Elephant Sanctuary and Rehabilitation Centre |
@@ -1639,7 +1622,9 @@ No OSM object references this wikidata id via P402, and no OSM object tags this 
 | Q107112206 | Raimona National Park |
 | Q107203235 | Srivilliputhur-Megamalai Tiger Reserve |
 | Q107224583 | Lonar Wildlife Sanctuary |
-| Q137368881 | Selbagre Hoolock Gibbon Reserve |
+| Q111169695 | Tirthan Wildlife Sanctuary |
+| Q111181702 | Singphan Wildlife Sanctuary |
+| Q111181960 | Talra Wildlife Sanctuary |
 | Q137596744 | Kanhargaon Wildlife Sanctuary |
 | Q137596748 | Wan Wildlife Sanctuary |
 | Q137801052 | Pranhita Wildlife Sanctuary |
@@ -1650,14 +1635,11 @@ No OSM object references this wikidata id via P402, and no OSM object tags this 
 | Q140886120 | Bir Dosanjh Wildlife Sanctuary |
 | Q140886121 | Bir Bhadson Wildlife Sanctuary |
 | Q140886124 | Jhajjar-Bachauli Wildlife Sanctuary |
-| Q141019678 | Oran lands |
 | Q37564 | Kadalundi Bird Sanctuary |
+| Q116739635 | Cauvery south Wildlife Sanctuary |
 | Q122332955 | Thanthai Periyar Wildlife Sanctuary |
-| Q122363297 | Coimbatore Elephant Reserve |
 | Q122363300 | Kadavur Wildlife Sanctuary |
 | Q123532242 | Tral Wildlife Sanctuary |
-| Q124249813 | Tanba Forest |
-| Q124393199 | Anandanagar Forest |
 | Q127499823 | Amrabad Tiger Reserve |
 | Q130974183 | Yordi Rabe Supse Wildlife Sanctuary |
 | Q130974358 | Bhairamgarh Wildlife Sanctuary |
@@ -1668,21 +1650,12 @@ No OSM object references this wikidata id via P402, and no OSM object tags this 
 | Q134984377 | Sikhna Jwhwlao National Park |
 | Q135350399 | Bhoramdev Wildlife Sanctuary |
 | Q135419116 | Kappatagudda Wildlife Sanctuary |
-| Q135650177 | Rajauli Wildlife Sanctuary |
-| Q135838331 | Chandratal Wildlife Sanctuary |
-| Q134992507 | Taj Trapezium Zone |
-| Q140306443 | Arial Island Wildlife Sanctuary |
-| Q141370278 | Western Ghats Ecologically Sensitive Area |
-| Q2979712 | Balpakram National Park |
 | Q26794312 | Shendurney Wildlife Reserve |
 | Q28173945 | Khonoma Nature Conservation and Tragopan Sanctuary |
-| Q38251694 | Sumin Reserve Forest |
-| Q39057492 | Nilambur Elephant Reserve |
 | Q55074851 | Ghodazari Wildlife Sanctuary |
 | Q55633284 | Sitabani Wildlife Reserve |
-| Q56277554 | Sarsai Nawar Wetland |
-| Q15203562 | Bornadi Wildlife Sanctuary |
-| Q15234037 | Kas Plateau Reserved Forest |
+| Q135650177 | Rajauli Wildlife Sanctuary |
+| Q135838331 | Chandratal Wildlife Sanctuary |
 | WIKIPEDIA:gujarat:blackbuck-national-park-velavadar | Blackbuck National Park, Velavadar |
 | WIKIPEDIA:maharashtra:pench-national-park-jawaharlal-nehru | Pench National Park(Jawaharlal Nehru) |
 | WIKIPEDIA:meghalaya:ak-national-park | AK National Park |
@@ -1826,7 +1799,6 @@ No OSM object references this wikidata id via P402, and no OSM object tags this 
 | WIKIPEDIA:manipur:zeilad-wildlife-sanctuary | Zeilad Wildlife Sanctuary |
 | WIKIPEDIA:meghalaya:siju-wildlife-sanctuary | Siju Wildlife Sanctuary |
 | WIKIPEDIA:odisha:sunabeda-wildlife-sanctuary | Sunabeda Wildlife Sanctuary |
-| WIKIPEDIA:punjab:harike-lake-wildlife-sanctuary | Harike Lake Wildlife Sanctuary |
 | WIKIPEDIA:rajasthan:national-chambal-wildlife-sanctuary | National Chambal Wildlife Sanctuary |
 | WIKIPEDIA:rajasthan:sawai-madhopur-wildlife-sanctuary | Sawai Madhopur Wildlife Sanctuary |
 | WIKIPEDIA:tamil-nadu:megamalai-wildlife-sanctuary | Megamalai Wildlife Sanctuary |
@@ -1937,17 +1909,18 @@ Matched pair (by id) whose names score below 0.5 similarity -- the id link may i
 
 | wikidataId | wikidataLabel | osmUrl | osmName | matchSource | nameScore |
 | --- | --- | --- | --- | --- | --- |
-| Q880724 | Blackbuck National Park | https://www.openstreetmap.org/way/143357444 | Blackbuck National Park Velavadar | osm-wikidata-tag | 0.47 |
 | Q7499351 | Shivaram Wildlife Sanctuary | https://www.openstreetmap.org/way/670977220 | Lanja Madugu Siwaram WLS | osm-wikidata-tag | 0.25 |
 | Q2731635 | Gaga Wildlife Sanctuary | https://www.openstreetmap.org/relation/9282949 | Gaga (Great Indian Bustard) WLS | osm-wikidata-tag | 0.16 |
 | Q5070917 | Chandaka Elephant Sanctuary | https://www.openstreetmap.org/way/669747799 |  | osm-wikidata-tag | 0.00 |
 | Q6750402 | Manjira Wildlife Sanctuary | https://www.openstreetmap.org/way/670962706 | Manjeera Crocodile WLS | osm-wikidata-tag | 0.33 |
-| Q19361617 | Amchang Wildlife Sanctuary | https://www.openstreetmap.org/relation/9447819 |  | osm-wikidata-tag | 0.00 |
 | Q7531584 | Sita Mata Wildlife Sanctuary | https://www.openstreetmap.org/way/667134094 |  | osm-wikidata-tag | 0.00 |
 | Q7901902 | Ushakothi Wildlife Sanctuary | https://www.openstreetmap.org/way/669809270 | Badrama WLS | osm-wikidata-tag | 0.11 |
 | Q12988826 | Vallanadu Wildlife Sanctuary | https://www.openstreetmap.org/way/671212129 | Vallanadu Blackbuck WLS | osm-wikidata-tag | 0.47 |
-| Q112252433 | Rangayyanadurga Four–horned antelope Wildlife Sanctuary | https://www.openstreetmap.org/relation/9447282 | Rangayyanadurga WLS | osm-wikidata-tag | 0.42 |
+| Q19361617 | Amchang Wildlife Sanctuary | https://www.openstreetmap.org/relation/9447819 |  | osm-wikidata-tag | 0.00 |
+| Q880724 | Blackbuck National Park | https://www.openstreetmap.org/way/143357444 | Blackbuck National Park Velavadar | osm-wikidata-tag | 0.47 |
+| Q15650265 | Nalbana Bird Sanctuary | https://www.openstreetmap.org/way/86140211 | Chilikha (Nalabana) WLS | osm-wikidata-tag | 0.41 |
 | Q85846882 | Pant Wildlife Sanctuary | https://www.openstreetmap.org/way/668763979 | Pant (Rajgir) WLS | osm-wikidata-tag | 0.36 |
+| Q112252433 | Rangayyanadurga Four–horned antelope Wildlife Sanctuary | https://www.openstreetmap.org/relation/9447282 | Rangayyanadurga WLS | osm-wikidata-tag | 0.42 |
 | Q137254449 | Baltal Thajwas Wildlife Sanctuary | https://www.openstreetmap.org/way/676588330 | Thajwas - Baltal Wildlife Sanctuary | osm-wikidata-tag | 0.29 |
 | Q137699192 | Surha Tal Bird Sanctuary | https://www.openstreetmap.org/way/668732919 | Jai Prakash Narayan (Surhatal) Bird WLS | osm-wikidata-tag | 0.21 |
 | Q125881460 | Mansar-Surinsar Wildlife sanctuary | https://www.openstreetmap.org/way/668486755 | Surinsar Mansar WLS | osm-wikidata-tag | 0.47 |
@@ -1956,7 +1929,6 @@ Matched pair (by id) whose names score below 0.5 similarity -- the id link may i
 | Q130974386 | Pamed Wildlife Sanctuary | https://www.openstreetmap.org/way/669572140 | Pamed Wild Buffalo WLS | osm-wikidata-tag | 0.28 |
 | Q130974396 | Semarsot Wildlife Sanctuary | https://www.openstreetmap.org/way/669578162 |  | osm-wikidata-tag | 0.00 |
 | Q135483626 | Panpatha Wildlife Sanctuary | https://www.openstreetmap.org/relation/15695895 |  | osm-wikidata-tag | 0.00 |
-| Q15650265 | Nalbana Bird Sanctuary | https://www.openstreetmap.org/way/86140211 | Chilikha (Nalabana) WLS | osm-wikidata-tag | 0.41 |
 
 <details>
 <summary>QuickStatements: how to fix this on Wikidata</summary>
@@ -2218,7 +2190,7 @@ The notification's name+state matched more than one distinct Wikidata item exact
 | moefName | pickedWikidataId | pickedWikidataLabel | tiedWikidataId | tiedWikidataLabel |
 | --- | --- | --- | --- | --- |
 | Mehao Wildlife Sanctuary; Mehao WLS | Q16895017 | Mehao Wildlife Sanctuary | Q107324541 | Mehao Wildlife Sanctuary |
-| Marine National Park; Marine Sanctuary | Q60398704 | Marine Sanctuary (Gulf of Kutch) | Q2724481 | Marine National Park, Gulf of Kutch |
+| Marine National Park; Marine Sanctuary | Q2724481 | Marine National Park, Gulf of Kutch | Q60398704 | Marine Sanctuary (Gulf of Kutch) |
 | Thol Wildlife Sanctuary | Q7786671 | Thol Lake | Q7786672 | Thol Wildlife Sanctuary |
 | Khijadia Wildlife Sanctuary | Q2730580 | Khijadiya Bird Sanctuary | Q105944439 | Khijadia Bird Sanctuary |
 | Dandeli Wildlife Sanctuary | Q5215675 | Anshi National Park | Q5215676 | Dandeli Wildlife Sanctuary |

@@ -12,7 +12,7 @@
   },
   "summary": {
     "en": [
-      "2 map image(s), 0 georeferenced with Allmaps."
+      "3 map image(s), 1 georeferenced with Allmaps."
     ]
   },
   "metadata": [
@@ -317,6 +317,239 @@
                 "format": "image/png"
               },
               "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-01-28.269649/sok-66-1/canvas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-01-28.269649/archive-65-2/canvas",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "Page 66 (page scan)"
+        ]
+      },
+      "width": 2481,
+      "height": 3508,
+      "metadata": [
+        {
+          "label": {
+            "en": [
+              "Page"
+            ]
+          },
+          "value": {
+            "en": [
+              "66"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Image source"
+            ]
+          },
+          "value": {
+            "en": [
+              "Page scan (archive.org)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Georeferenced"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://annotations.allmaps.org/maps/6c48c1ed1c03a906\">Allmaps</a>"
+            ]
+          }
+        }
+      ],
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2026-01-28.269649%2F269649_jp2.zip%2F269649_jp2%2F269649_0065.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "partOf": [
+        {
+          "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2026-01-28.269649/manifest.json",
+          "type": "Manifest"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-01-28.269649/archive-65-2/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-01-28.269649/archive-65-2/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "format": "image/jpeg",
+                "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2026-01-28.269649%2F269649_jp2.zip%2F269649_jp2%2F269649_0065.jp2/full/max/0/default.jpg",
+                "service": [
+                  {
+                    "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2026-01-28.269649%2F269649_jp2.zip%2F269649_jp2%2F269649_0065.jp2",
+                    "profile": "level2",
+                    "type": "ImageService3"
+                  }
+                ],
+                "type": "Image"
+              },
+              "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-01-28.269649/archive-65-2/canvas"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-01-28.269649/archive-65-2/georeferencing",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://annotations.allmaps.org/maps/6c48c1ed1c03a906",
+              "type": "Annotation",
+              "created": "2026-11-27T03:37:02.256Z",
+              "modified": "2026-11-27T03:37:02.256Z",
+              "motivation": "georeferencing",
+              "target": {
+                "type": "SpecificResource",
+                "source": {
+                  "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2026-01-28.269649%2F269649_jp2.zip%2F269649_jp2%2F269649_0065.jp2",
+                  "type": "ImageService3",
+                  "height": 3508,
+                  "width": 2481,
+                  "partOf": [
+                    {
+                      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-01-28.269649/archive-65-2/canvas",
+                      "type": "Canvas",
+                      "label": {
+                        "en": [
+                          "Jaldapara National Park – Page 66 (page scan)"
+                        ]
+                      },
+                      "partOf": [
+                        {
+                          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-01-28.269649.json",
+                          "type": "Manifest",
+                          "label": {
+                            "en": [
+                              "Jaldapara National Park – ESZ notification"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "selector": {
+                  "type": "SvgSelector",
+                  "value": "<svg width=\"2481\" height=\"3508\"><polygon points=\"0,0 0,3508 2481,3508 2481,0\" /></svg>"
+                }
+              },
+              "body": {
+                "type": "FeatureCollection",
+                "transformation": {
+                  "type": "polynomial",
+                  "options": {
+                    "order": 1
+                  }
+                },
+                "features": [
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1217,
+                        1111
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        89.2884730716977,
+                        26.83466389178723
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        645,
+                        2149
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        89.1437772056193,
+                        26.607658960575904
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        653,
+                        1224
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        89.14962960538986,
+                        26.811567977564753
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1748,
+                        2646
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        89.41217713144499,
+                        26.494108905387375
+                      ]
+                    }
+                  }
+                ],
+                "_allmaps": {
+                  "id": "https://annotations.allmaps.org/maps/6c48c1ed1c03a906",
+                  "version": "https://annotations.allmaps.org/maps/6c48c1ed1c03a906@91ba69ef38df6cf9",
+                  "image": {
+                    "id": "https://annotations.allmaps.org/images/28af9d6732532d46",
+                    "version": "https://annotations.allmaps.org/images/28af9d6732532d46@05090cd66ef6867e",
+                    "canvases": [
+                      {
+                        "id": "https://annotations.allmaps.org/canvases/077552fb477f15c4",
+                        "manifests": [
+                          {
+                            "id": "https://annotations.allmaps.org/manifests/cbc34cee1c0bc7be"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "scale": 0.040935,
+                  "area": 5194021117.74
+                }
+              }
             }
           ]
         }

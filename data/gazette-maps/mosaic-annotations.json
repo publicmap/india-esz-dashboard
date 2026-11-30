@@ -407,6 +407,131 @@
         "http://iiif.io/api/extension/georef/1/context.json",
         "http://iiif.io/api/presentation/3/context.json"
       ],
+      "id": "https://annotations.allmaps.org/maps/bbcd89a6afb01262",
+      "type": "Annotation",
+      "created": "2026-11-25T19:53:45.570Z",
+      "modified": "2026-11-25T19:53:45.570Z",
+      "motivation": "georeferencing",
+      "target": {
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2014-08-27.160796%2F160796_jp2.zip%2F160796_jp2%2F160796_0016.jp2",
+          "type": "ImageService3",
+          "height": 3509,
+          "width": 2480,
+          "partOf": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2014-08-27.160796/archive-16-0/canvas",
+              "type": "Canvas",
+              "label": {
+                "en": [
+                  "Khangchendzonga National Park – Page 17 (page scan)"
+                ]
+              },
+              "partOf": [
+                {
+                  "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2014-08-27.160796.json",
+                  "type": "Manifest",
+                  "label": {
+                    "en": [
+                      "Khangchendzonga National Park – ESZ notification"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg width=\"2480\" height=\"3509\"><polygon points=\"0,0 0,3509 2480,3509 2480,0\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "polynomial",
+          "options": {
+            "order": 1
+          }
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                444,
+                2533
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                88.067698224526,
+                27.43861121432532
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1872,
+                2102
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                88.6486793784834,
+                27.601442291571914
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                597,
+                1398
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                88.13507049500532,
+                27.881729780318825
+              ]
+            }
+          }
+        ],
+        "_allmaps": {
+          "id": "https://annotations.allmaps.org/maps/bbcd89a6afb01262",
+          "version": "https://annotations.allmaps.org/maps/bbcd89a6afb01262@c31c460ace9a6fea",
+          "image": {
+            "id": "https://annotations.allmaps.org/images/a435cff12a2c399a",
+            "version": "https://annotations.allmaps.org/images/a435cff12a2c399a@b9be0d45d53f1b0c",
+            "canvases": [
+              {
+                "id": "https://annotations.allmaps.org/canvases/5ce0ff21794cf4fd",
+                "manifests": [
+                  {
+                    "id": "https://annotations.allmaps.org/manifests/70d315dfefb0cfe2"
+                  }
+                ]
+              }
+            ]
+          },
+          "scale": 0.024037,
+          "area": 15062155958.86
+        }
+      }
+    },
+    {
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
       "id": "https://annotations.allmaps.org/maps/6e6bb75dfe7bd0fb",
       "type": "Annotation",
       "created": "2026-09-20T02:11:46.245Z",
@@ -1209,6 +1334,131 @@
         "http://iiif.io/api/extension/georef/1/context.json",
         "http://iiif.io/api/presentation/3/context.json"
       ],
+      "id": "https://annotations.allmaps.org/maps/dfe65c8b2a1c5f9d",
+      "type": "Annotation",
+      "created": "2026-07-21T18:56:30.221Z",
+      "modified": "2026-07-21T18:56:30.221Z",
+      "motivation": "georeferencing",
+      "target": {
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-01-28.215917%2F215917_jp2.zip%2F215917_jp2%2F215917_0037.jp2",
+          "type": "ImageService3",
+          "height": 3508,
+          "width": 2481,
+          "partOf": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-01-28.215917/archive-37-0/canvas",
+              "type": "Canvas",
+              "label": {
+                "en": [
+                  "Kodaikanal Wildlife Sanctuary – Page 38 (page scan)"
+                ]
+              },
+              "partOf": [
+                {
+                  "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-01-28.215917.json",
+                  "type": "Manifest",
+                  "label": {
+                    "en": [
+                      "Kodaikanal Wildlife Sanctuary – ESZ notification"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg width=\"2481\" height=\"3508\"><polygon points=\"0,0 0,3508 2481,3508 2481,0\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "polynomial",
+          "options": {
+            "order": 1
+          }
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1873,
+                1391
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                77.7084880433631,
+                10.242286470596014
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                640,
+                686
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                77.32226493150506,
+                10.42446333764697
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                510,
+                1876
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                77.28303608414808,
+                10.117794184670288
+              ]
+            }
+          }
+        ],
+        "_allmaps": {
+          "id": "https://annotations.allmaps.org/maps/dfe65c8b2a1c5f9d",
+          "version": "https://annotations.allmaps.org/maps/dfe65c8b2a1c5f9d@58ee7c601163f7bf",
+          "image": {
+            "id": "https://annotations.allmaps.org/images/c17794e27e1596ec",
+            "version": "https://annotations.allmaps.org/images/c17794e27e1596ec@993a24a5c713f9d1",
+            "canvases": [
+              {
+                "id": "https://annotations.allmaps.org/canvases/8b5e805f7854e2bb",
+                "manifests": [
+                  {
+                    "id": "https://annotations.allmaps.org/manifests/61f1584dcb72c328"
+                  }
+                ]
+              }
+            ]
+          },
+          "scale": 0.031994,
+          "area": 8502405471.08
+        }
+      }
+    },
+    {
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
       "id": "https://annotations.allmaps.org/maps/49b8bb239b56b4b0",
       "type": "Annotation",
       "created": "2026-08-25T05:43:06.342Z",
@@ -1701,6 +1951,147 @@
           },
           "scale": 0.078379,
           "area": 5665806927.28
+        }
+      }
+    },
+    {
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "id": "https://annotations.allmaps.org/maps/6c48c1ed1c03a906",
+      "type": "Annotation",
+      "created": "2026-11-27T03:37:02.256Z",
+      "modified": "2026-11-27T03:37:02.256Z",
+      "motivation": "georeferencing",
+      "target": {
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2026-01-28.269649%2F269649_jp2.zip%2F269649_jp2%2F269649_0065.jp2",
+          "type": "ImageService3",
+          "height": 3508,
+          "width": 2481,
+          "partOf": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-01-28.269649/archive-65-2/canvas",
+              "type": "Canvas",
+              "label": {
+                "en": [
+                  "Jaldapara National Park – Page 66 (page scan)"
+                ]
+              },
+              "partOf": [
+                {
+                  "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-01-28.269649.json",
+                  "type": "Manifest",
+                  "label": {
+                    "en": [
+                      "Jaldapara National Park – ESZ notification"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg width=\"2481\" height=\"3508\"><polygon points=\"0,0 0,3508 2481,3508 2481,0\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "polynomial",
+          "options": {
+            "order": 1
+          }
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1217,
+                1111
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                89.2884730716977,
+                26.83466389178723
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                645,
+                2149
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                89.1437772056193,
+                26.607658960575904
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                653,
+                1224
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                89.14962960538986,
+                26.811567977564753
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1748,
+                2646
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                89.41217713144499,
+                26.494108905387375
+              ]
+            }
+          }
+        ],
+        "_allmaps": {
+          "id": "https://annotations.allmaps.org/maps/6c48c1ed1c03a906",
+          "version": "https://annotations.allmaps.org/maps/6c48c1ed1c03a906@91ba69ef38df6cf9",
+          "image": {
+            "id": "https://annotations.allmaps.org/images/28af9d6732532d46",
+            "version": "https://annotations.allmaps.org/images/28af9d6732532d46@05090cd66ef6867e",
+            "canvases": [
+              {
+                "id": "https://annotations.allmaps.org/canvases/077552fb477f15c4",
+                "manifests": [
+                  {
+                    "id": "https://annotations.allmaps.org/manifests/cbc34cee1c0bc7be"
+                  }
+                ]
+              }
+            ]
+          },
+          "scale": 0.040935,
+          "area": 5194021117.74
         }
       }
     },
@@ -2281,6 +2672,131 @@
         "http://iiif.io/api/extension/georef/1/context.json",
         "http://iiif.io/api/presentation/3/context.json"
       ],
+      "id": "https://annotations.allmaps.org/maps/56826b4f4e765cd3",
+      "type": "Annotation",
+      "created": "2026-07-22T16:32:30.170Z",
+      "modified": "2026-07-22T16:32:30.170Z",
+      "motivation": "georeferencing",
+      "target": {
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-10-27.222812%2F222812_jpg.zip%2F222812_jpg%2F222812_0032.jpg",
+          "type": "ImageService3",
+          "height": 3507,
+          "width": 2481,
+          "partOf": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-10-27.222812/archive-32-8/canvas",
+              "type": "Canvas",
+              "label": {
+                "en": [
+                  "Silent Valley National Park – Page 33 (page scan)"
+                ]
+              },
+              "partOf": [
+                {
+                  "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-10-27.222812.json",
+                  "type": "Manifest",
+                  "label": {
+                    "en": [
+                      "Silent Valley National Park – ESZ notification"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg width=\"2481\" height=\"3507\"><polygon points=\"0,0 0,3507 2481,3507 2481,0\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "polynomial",
+          "options": {
+            "order": 1
+          }
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1769,
+                1033
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                76.53378582161804,
+                11.196767691431148
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                742,
+                825
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                76.32921022431583,
+                11.225901370812636
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1249,
+                1858
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                76.43021356029391,
+                11.079598376724235
+              ]
+            }
+          }
+        ],
+        "_allmaps": {
+          "id": "https://annotations.allmaps.org/maps/56826b4f4e765cd3",
+          "version": "https://annotations.allmaps.org/maps/56826b4f4e765cd3@c144d28eeeec10c5",
+          "image": {
+            "id": "https://annotations.allmaps.org/images/beddd80f9d32168d",
+            "version": "https://annotations.allmaps.org/images/beddd80f9d32168d@6d2a5a4e69d46005",
+            "canvases": [
+              {
+                "id": "https://annotations.allmaps.org/canvases/3762953c3739ea14",
+                "manifests": [
+                  {
+                    "id": "https://annotations.allmaps.org/manifests/0b039d2424887db2"
+                  }
+                ]
+              }
+            ]
+          },
+          "scale": 0.05412,
+          "area": 2970624326.88
+        }
+      }
+    },
+    {
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
       "id": "https://annotations.allmaps.org/maps/ccbb0e7cc0468358",
       "type": "Annotation",
       "created": "2026-07-23T12:32:14.120Z",
@@ -2535,6 +3051,131 @@
         "http://iiif.io/api/extension/georef/1/context.json",
         "http://iiif.io/api/presentation/3/context.json"
       ],
+      "id": "https://annotations.allmaps.org/maps/46b9c28274405bc9",
+      "type": "Annotation",
+      "created": "2026-11-25T18:45:53.007Z",
+      "modified": "2026-11-25T18:45:53.007Z",
+      "motivation": "georeferencing",
+      "target": {
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-05-15.176114%2F176114_jp2.zip%2F176114_jp2%2F176114_0020.jp2",
+          "type": "ImageService3",
+          "height": 3301,
+          "width": 2550,
+          "partOf": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-05-15.176114/archive-20-0/canvas",
+              "type": "Canvas",
+              "label": {
+                "en": [
+                  "Harike Wetland – Page 21 (page scan)"
+                ]
+              },
+              "partOf": [
+                {
+                  "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-05-15.176114.json",
+                  "type": "Manifest",
+                  "label": {
+                    "en": [
+                      "Harike Wetland – ESZ notification"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg width=\"2550\" height=\"3301\"><polygon points=\"0,0 0,3301 2550,3301 2550,0\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "polynomial",
+          "options": {
+            "order": 1
+          }
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                755,
+                2215
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                74.92495094940259,
+                31.14918153937242
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1550,
+                1527
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                75.03308840651422,
+                31.24222009591608
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1466,
+                2489
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                75.02160467843021,
+                31.112126451071816
+              ]
+            }
+          }
+        ],
+        "_allmaps": {
+          "id": "https://annotations.allmaps.org/maps/46b9c28274405bc9",
+          "version": "https://annotations.allmaps.org/maps/46b9c28274405bc9@aa36ed41991c289e",
+          "image": {
+            "id": "https://annotations.allmaps.org/images/455cc14a94f7617a",
+            "version": "https://annotations.allmaps.org/images/455cc14a94f7617a@72acdeb551289cb3",
+            "canvases": [
+              {
+                "id": "https://annotations.allmaps.org/canvases/443c55646d2f7b77",
+                "manifests": [
+                  {
+                    "id": "https://annotations.allmaps.org/manifests/b189f8478a42c95e"
+                  }
+                ]
+              }
+            ]
+          },
+          "scale": 0.071771,
+          "area": 1634144790.49
+        }
+      }
+    },
+    {
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
       "id": "https://annotations.allmaps.org/maps/58ee7fa2b95445ff",
       "type": "Annotation",
       "created": "2026-07-24T06:38:24.551Z",
@@ -2777,6 +3418,256 @@
           },
           "scale": 0.124989,
           "area": 557110183.24
+        }
+      }
+    },
+    {
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "id": "https://annotations.allmaps.org/maps/98341b8518ea0c31",
+      "type": "Annotation",
+      "created": "2026-07-05T08:25:13.629Z",
+      "modified": "2026-07-05T08:25:13.629Z",
+      "motivation": "georeferencing",
+      "target": {
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2015-06-22.165161%2F165161_jp2.zip%2F165161_jp2%2F165161_0021.jp2",
+          "type": "ImageService3",
+          "height": 3509,
+          "width": 2480,
+          "partOf": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-06-22.165161/archive-21-0/canvas",
+              "type": "Canvas",
+              "label": {
+                "en": [
+                  "Karnala Bird Sanctuary – Page 22 (page scan)"
+                ]
+              },
+              "partOf": [
+                {
+                  "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-06-22.165161.json",
+                  "type": "Manifest",
+                  "label": {
+                    "en": [
+                      "Karnala Bird Sanctuary – ESZ notification"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg width=\"2480\" height=\"3509\"><polygon points=\"0,0 0,3509 2480,3509 2480,0\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "polynomial",
+          "options": {
+            "order": 1
+          }
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1975,
+                2445
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                73.15004722413016,
+                18.893115755535504
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1158,
+                800
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                73.06554689388634,
+                18.95563868656008
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1225,
+                1777
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                73.09361147418335,
+                18.908309789773014
+              ]
+            }
+          }
+        ],
+        "_allmaps": {
+          "id": "https://annotations.allmaps.org/maps/98341b8518ea0c31",
+          "version": "https://annotations.allmaps.org/maps/98341b8518ea0c31@209e0260214c8b01",
+          "image": {
+            "id": "https://annotations.allmaps.org/images/183ed24c54157393",
+            "version": "https://annotations.allmaps.org/images/183ed24c54157393@1b29cf9f994acf45",
+            "canvases": [
+              {
+                "id": "https://annotations.allmaps.org/canvases/49a4ab0c1bf76925",
+                "manifests": [
+                  {
+                    "id": "https://annotations.allmaps.org/manifests/ab34a1213d27855d"
+                  }
+                ]
+              }
+            ]
+          },
+          "scale": 0.162111,
+          "area": 331137790.84
+        }
+      }
+    },
+    {
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "id": "https://annotations.allmaps.org/maps/7895974d35154b25",
+      "type": "Annotation",
+      "created": "2026-11-26T20:16:04.501Z",
+      "modified": "2026-11-26T20:16:04.501Z",
+      "motivation": "georeferencing",
+      "target": {
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-06-07.176557%2F176557_jp2.zip%2F176557_jp2%2F176557_0023.jp2",
+          "type": "ImageService3",
+          "height": 3509,
+          "width": 2480,
+          "partOf": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-06-07.176557/archive-23-2/canvas",
+              "type": "Canvas",
+              "label": {
+                "en": [
+                  "Attiveri Bird Sanctuary – Page 24 (page scan)"
+                ]
+              },
+              "partOf": [
+                {
+                  "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-06-07.176557.json",
+                  "type": "Manifest",
+                  "label": {
+                    "en": [
+                      "Attiveri Bird Sanctuary – ESZ notification"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg width=\"2480\" height=\"3509\"><polygon points=\"0,0 0,3509 2480,3509 2480,0\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "polynomial",
+          "options": {
+            "order": 1
+          }
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1946,
+                1190
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                75.05952248669152,
+                15.088857436165995
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1067,
+                1709
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                75.03578339001803,
+                15.071822246704954
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1496,
+                1213
+              ]
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                75.04732751630596,
+                15.087939400904759
+              ]
+            }
+          }
+        ],
+        "_allmaps": {
+          "id": "https://annotations.allmaps.org/maps/7895974d35154b25",
+          "version": "https://annotations.allmaps.org/maps/7895974d35154b25@0a458c990f316387",
+          "image": {
+            "id": "https://annotations.allmaps.org/images/bbccaadf38285a2e",
+            "version": "https://annotations.allmaps.org/images/bbccaadf38285a2e@a604e0ebb9712408",
+            "canvases": [
+              {
+                "id": "https://annotations.allmaps.org/canvases/44083f2d68b1faae",
+                "manifests": [
+                  {
+                    "id": "https://annotations.allmaps.org/manifests/aadadcd1d784c6ed"
+                  }
+                ]
+              }
+            ]
+          },
+          "scale": 0.310536,
+          "area": 90242477.38
         }
       }
     }
