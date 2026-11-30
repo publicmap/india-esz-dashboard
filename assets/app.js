@@ -2393,6 +2393,45 @@ function setSelectedOsmPa(paKey) {
   map.setFilter('osm-pa-selected', filter);
 }
 
+// Hovering a search result fades every other PA on the map (markers,
+// labels and OSM polygons) to SEARCH_HOVER_DIM_OPACITY, so the hovered one
+// stands out. Each property's own value is kept for the hovered PA and put
+// back when the hover ends.
+const SEARCH_HOVER_DIM_OPACITY = 0.1;
+const SEARCH_HOVER_DIM_PROPS = [
+  ['protected-areas-markers', 'circle-opacity'],
+  ['protected-areas-markers', 'circle-stroke-opacity'],
+  ['protected-areas-labels', 'text-opacity'],
+  ['osm-pa-hatch', 'fill-opacity'],
+  ['osm-pa-buffer', 'fill-opacity'],
+  ['osm-pa-fill', 'fill-opacity'],
+  ['osm-pa-core-zone', 'fill-opacity'],
+  ['osm-pa-line', 'line-opacity'],
+  ['osm-pa-source-tag', 'text-opacity'],
+  ['osm-pa-label', 'text-opacity'],
+];
+const searchHoverBaseOpacity = new Map(); // "layer|prop" -> original value
+function setSearchHoverFocus(entry) {
+  if (!map) return;
+  const osmIds = entry ? [...new Set([
+    ...(entry.osmFeatureIds || []),
+    ...(entry.osmRelationIds || []).map((id) => `relation/${id}`),
+    ...(entry.osmEszIds || []),
+    ...(spatialOsmIdsByPaKey.has(entry.paKey) ? [spatialOsmIdsByPaKey.get(entry.paKey)] : []),
+  ])] : [];
+  for (const [layer, prop] of SEARCH_HOVER_DIM_PROPS) {
+    if (!map.getLayer(layer)) continue;
+    const key = `${layer}|${prop}`;
+    if (!searchHoverBaseOpacity.has(key)) searchHoverBaseOpacity.set(key, map.getPaintProperty(layer, prop) ?? 1);
+    const base = searchHoverBaseOpacity.get(key);
+    if (!entry) { map.setPaintProperty(layer, prop, base); continue; }
+    const isActive = layer.startsWith('protected-areas')
+      ? ['==', ['get', 'wikidataId'], entry.wikidataId || '']
+      : ['in', ['get', '@id'], ['literal', osmIds]];
+    map.setPaintProperty(layer, prop, ['case', isActive, base, SEARCH_HOVER_DIM_OPACITY]);
+  }
+}
+
 function setOsmPaHover(osmId) {
   if (map.getLayer('osm-pa-hover')) map.setFilter('osm-pa-hover', ['==', ['get', '@id'], osmId || '']);
 }
@@ -3024,17 +3063,22 @@ const archivePageThumb = (archiveId, page, width = 160) => `https://archive.org/
 // The gazette thumbnail on a timeline item. Until Allmaps reports a
 // georeferenced page (see attachTimelineThumb), it shows the first likely map
 // page (else page 1) and opens the row's "Find maps" panel.
+// Gazette front pages all look alike and are unreadable at this size, so a
+// gazette with no likely map page shows one generic front page instead of
+// fetching its own.
+const GENERIC_GAZETTE_THUMB = archivePageThumb('in.gazette.central.e.2019-11-07.213850', 1);
+
 function timelineThumbHtml(n, archiveId) {
-  const page = (n.gazetteMapPages || [])[0] || 1;
+  const page = (n.gazetteMapPages || [])[0];
   const title = 'Find the boundary map in this gazette and georeference it in Allmaps';
   return `<button type="button" class="pa-tl-thumb gazette-maps-trigger" aria-expanded="false" title="${title}" aria-label="${title}">
-      <img src="${escapeHtml(archivePageThumb(archiveId, page))}" alt="" loading="lazy" />
+      <img src="${escapeHtml(page ? archivePageThumb(archiveId, page) : GENERIC_GAZETTE_THUMB)}" alt="" loading="lazy" />
       <span class="pa-tl-thumb-label">Georeference</span>
     </button>`;
 }
 
-// Calendar time between two notifications as "1y 2m 4 days", shown on the
-// rail joining them. Zero parts are left out.
+// Calendar time between two notifications as "1y 2m" (whole months; zero
+// parts left out), or "less than a month".
 function timeBetweenLabel(laterDate, earlierDate) {
   const parse = (d) => { const [y, m, day] = (d || '').split('-').map(Number); return y && m && day ? { y, m: m - 1, d: day } : null; };
   const a = parse(laterDate);
@@ -3050,56 +3094,70 @@ function timeBetweenLabel(laterDate, earlierDate) {
   if (later < Date.UTC(b.y, b.m, b.d)) return null;
   let months = (a.y - b.y) * 12 + (a.m - b.m);
   if (addMonths(months) > later) months -= 1;
-  const days = Math.round((later - addMonths(months)) / 86400000);
   const parts = [];
   if (months >= 12) parts.push(`${Math.floor(months / 12)}y`);
   if (months % 12) parts.push(`${months % 12}m`);
-  if (days || !parts.length) parts.push(`${days} day${days === 1 ? '' : 's'}`);
-  return parts.join(' ');
+  return parts.length ? parts.join(' ') : 'less than a month';
 }
 
-function timelineGapHtml(n, older) {
-  if (!older) return '';
-  const label = timeBetweenLabel(n.notificationDate, older.notificationDate);
-  if (!label) return '';
-  return `<span class="pa-tl-gap" title="${label} after the previous notification">${label}</span>`;
+const ALERT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.4v.1"/></svg>';
+const CHEVRON_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+const NOTIFICATION_SHORT_LABEL = { Final: 'Final', Draft: 'Draft', Amendment: 'Amendment' };
+
+// Status icons beside a notification's date: the number of georeferenced
+// maps in its gazette (filled in by syncTimelineSwitch once Allmaps answers)
+// or, when no Gazette of India copy is linked, an alert that searches
+// archive.org for MoEF notices of that date.
+function timelineBadgesHtml(n, archiveId) {
+  if (archiveId) return '<span class="pa-tl-badge pa-tl-badge--georef" hidden></span>';
+  const search = archivePdfDoc(n);
+  const title = `No Gazette of India copy found on archive.org${search.href ? ': search for MoEF notices of this date' : ''}`;
+  const inner = `${ALERT_ICON}<span class="pa-tl-badge-text">No gazette copy</span>`;
+  return search.href
+    ? `<a class="pa-tl-badge pa-tl-badge--alert" href="${escapeHtml(search.href)}" target="_blank" rel="noopener" title="${title}" aria-label="${title}">${inner}</a>`
+    : `<span class="pa-tl-badge pa-tl-badge--alert" title="${title}" aria-label="${title}">${inner}</span>`;
 }
 
-function timelineItemHtml(n, entry, older) {
+// One notification. The newest in each tab is "featured" (thumbnail,
+// details and actions shown); older ones are a single compact line that
+// expands to the same layout.
+function timelineItemHtml(n, entry, older, featured) {
   const archiveId = archiveIdFromLink(n.notificationArchiveLink);
   const dotClass = NOTIFICATION_DOT_CLASS[n.notificationStatus] || 'dot-none';
   const actions = [];
   actions.push(n.notificationPdfLink
-    ? `<a class="pa-tl-action" href="${escapeHtml(n.notificationPdfLink)}" target="_blank" rel="noopener" title="The notification PDF on the MoEF website">${DOC_ICON.pdf}View Notification</a>`
-    : `<span class="pa-tl-action is-disabled" title="No MoEF PDF on record for this notification">${DOC_ICON.pdf}View Notification</span>`);
+    ? `<a class="pa-tl-action" href="${escapeHtml(n.notificationPdfLink)}" target="_blank" rel="noopener" title="The notification PDF on the MoEF website">${DOC_ICON.pdf}Notification</a>`
+    : `<span class="pa-tl-action is-disabled" title="No MoEF PDF on record for this notification">${DOC_ICON.pdf}Notification</span>`);
   if (archiveId) {
     actions.push(`<a class="pa-tl-action" href="${escapeHtml(n.notificationArchiveLink)}" target="_blank" rel="noopener" title="The Gazette of India scan on archive.org">${DOC_ICON.archive}Gazette</a>`);
     const mapCount = (n.gazetteMapPages || []).length;
     const label = mapCount ? `Find maps in this gazette (${mapCount} likely map page${mapCount === 1 ? '' : 's'})` : 'Find maps in this gazette';
     actions.push(`<button type="button" class="pa-tl-action gazette-maps-trigger" aria-expanded="false" title="${label}">${DOC_ICON.findMaps}Find maps</button>`);
-    actions.push(coordTableButtonHtml(n));
-  } else {
-    const search = archivePdfDoc(n);
-    if (search.href) actions.push(`<a class="pa-tl-action pa-tl-action--search" href="${escapeHtml(search.href)}" target="_blank" rel="noopener" title="No gazette scan is linked yet: search archive.org for MoEF notices of this date">${DOC_ICON.archive}Search Archive</a>`);
+    if (n.gazetteCoordinates) actions.push(coordTableButtonHtml(n));
   }
+  const gapLabel = older ? timeBetweenLabel(n.notificationDate, older.notificationDate) : null;
+  const gap = older?.notificationDate === n.notificationDate ? null : gapLabel;
   return `
-    <li class="pa-notification-row pa-tl-item"${archiveId ? ` data-archive-id="${escapeHtml(archiveId)}" data-map-pages="${(n.gazetteMapPages || []).join(',')}"` : ''}>
-      <i class="pa-tl-dot ${dotClass}" aria-hidden="true"></i>
+    <li class="pa-notification-row pa-tl-item ${featured ? 'is-featured' : 'is-compact'}"${archiveId ? ` data-archive-id="${escapeHtml(archiveId)}" data-map-pages="${(n.gazetteMapPages || []).join(',')}"` : ''}>
       <div class="pa-tl-card">
+        ${archiveId ? timelineThumbHtml(n, archiveId) : `<span class="pa-tl-thumb pa-tl-thumb--none" aria-hidden="true">${ALERT_ICON}</span>`}
         <div class="pa-tl-head">
-          <span class="pa-tl-date">${escapeHtml(formatNotificationDate(n.notificationDate))}</span>
+          <i class="pa-tl-dot ${dotClass}" aria-hidden="true"></i>
+          <span class="pa-tl-date"${gap ? ` title="${gap} after the previous notification"` : ''}>${escapeHtml(formatNotificationDate(n.notificationDate))}</span>
+          <span class="pa-tl-type-short">${escapeHtml(NOTIFICATION_SHORT_LABEL[n.notificationStatus] || notificationTypeLabel(n.notificationStatus))}</span>
+          ${timelineBadgesHtml(n, archiveId)}
+          ${archiveId ? `<button type="button" class="pa-tl-switch" role="switch" aria-checked="false" disabled title="No georeferenced map in this gazette yet" aria-label="Show this notification's georeferenced maps on the map"><span class="pa-tl-switch-knob"></span></button>` : ''}
+          ${featured ? '' : `<button type="button" class="pa-tl-expand" aria-expanded="false" aria-label="Show details">${CHEVRON_ICON}</button>`}
+        </div>
+        <div class="pa-tl-meta">
           <span class="pa-tl-type">${escapeHtml(notificationTypeLabel(n.notificationStatus))}</span>
           ${n.orderNumber ? `<span class="pa-tl-order">${escapeHtml(n.orderNumber)}</span>` : ''}
-          ${archiveId ? `<button type="button" class="pa-tl-switch" role="switch" aria-checked="false" disabled title="No georeferenced map in this gazette yet" aria-label="Show this notification's georeferenced maps on the map"><span class="pa-tl-switch-knob"></span></button>` : ''}
+          ${gap ? `<span class="pa-tl-gap">${gap} after the previous one</span>` : ''}
         </div>
-        <div class="pa-tl-body">
-          ${archiveId ? timelineThumbHtml(n, archiveId) : ''}
-          <div class="pa-tl-actions">${actions.join('')}</div>
-        </div>
+        <div class="pa-tl-actions">${actions.join('')}</div>
         ${gazetteMapsPanelHtml(n, entry)}
         ${archiveId && n.gazetteCoordinates ? `<div class="coord-table" hidden data-archive-id="${escapeHtml(archiveId)}" data-traced="${n.gazetteCoordinates.tracedZones ? 'true' : ''}" data-trace-rejected="${n.gazetteCoordinates.tracedLowConfidence ? 'true' : ''}"></div>` : ''}
       </div>
-      ${timelineGapHtml(n, older)}
     </li>`;
 }
 
@@ -3107,10 +3165,69 @@ function sortedNotifications(entry) {
   return [...entry.notifications].sort((a, b) => (b.notificationDate || '').localeCompare(a.notificationDate || ''));
 }
 
+// Final (final notifications and their amendments) and Draft tabs, each
+// labelled with its status dot and the year of its latest notification.
+// The Final tab opens first when there is one.
+const TIMELINE_TABS = [
+  { key: 'final', label: 'Final', dot: 'dot-final', match: (n) => n.notificationStatus !== 'Draft' },
+  { key: 'draft', label: 'Draft', dot: 'dot-draft', match: (n) => n.notificationStatus === 'Draft' },
+];
+
 function notificationTimelineHtml(entry) {
   const sorted = sortedNotifications(entry);
   if (!sorted.length) return `<p class="pa-detail-empty">No ESZ notification on record yet.</p>`;
-  return `<ol class="pa-timeline">${sorted.map((n, i) => timelineItemHtml(n, entry, sorted[i + 1])).join('')}</ol>`;
+  const olderOf = (n) => sorted[sorted.indexOf(n) + 1];
+  const tabs = TIMELINE_TABS.map((t) => ({ ...t, items: sorted.filter(t.match) })).filter((t) => t.items.length);
+  const year = (n) => (n.notificationDate || '').slice(0, 4) || '–';
+  const tabsHtml = tabs.map((t, i) => `<button type="button" class="pa-tl-tab" role="tab" data-tab="${t.key}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" title="${t.items.length} ${t.label.toLowerCase()} notification${t.items.length === 1 ? '' : 's'}, latest in ${year(t.items[0])}">
+      <i class="pa-tl-dot ${t.dot}" aria-hidden="true"></i><span class="pa-tl-tab-label">${t.label}</span><span class="pa-tl-tab-year">${year(t.items[0])}</span><span class="pa-tl-tab-count">(${t.items.length})</span>
+    </button>`).join('');
+  const panelsHtml = tabs.map((t, i) => {
+    const [latest, ...rest] = t.items;
+    return `<div class="pa-tl-panel" role="tabpanel" data-tab="${t.key}"${i === 0 ? '' : ' hidden'}>
+        <ol class="pa-timeline">${timelineItemHtml(latest, entry, olderOf(latest), true)}</ol>
+        ${rest.length ? `<p class="pa-tl-earlier">Earlier ${t.label.toLowerCase()} notifications</p>
+        <ol class="pa-timeline pa-timeline--compact">${rest.map((n) => timelineItemHtml(n, entry, olderOf(n), false)).join('')}</ol>` : ''}
+      </div>`;
+  }).join('');
+  return `<div class="pa-tl"><div class="pa-tl-tabs" role="tablist" aria-label="Notification status">${tabsHtml}</div>${panelsHtml}</div>`;
+}
+
+function selectTimelineTab(tl, key) {
+  tl.querySelectorAll('.pa-tl-tab').forEach((t) => {
+    const on = t.dataset.tab === key;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+  });
+  tl.querySelectorAll('.pa-tl-panel').forEach((p) => { p.hidden = p.dataset.tab !== key; });
+  applyDefaultTimelineToggle(tl.closest('.pa-detail-content'));
+}
+
+// Tab clicks, and expanding a compact row (its chevron, or a click on its
+// header line outside links and buttons).
+function handleTimelineTabsClick(e) {
+  const tab = e.target.closest('.pa-tl-tab');
+  if (tab) { selectTimelineTab(tab.closest('.pa-tl'), tab.dataset.tab); return true; }
+  const expand = e.target.closest('.pa-tl-expand')
+    || (!e.target.closest('a, button') && e.target.closest('.pa-tl-item.is-compact:not(.is-expanded) .pa-tl-card, .pa-tl-item.is-compact .pa-tl-head'));
+  if (!expand) return false;
+  const item = expand.closest('.pa-tl-item');
+  const open = !item.classList.contains('is-expanded');
+  item.classList.toggle('is-expanded', open);
+  const btn = item.querySelector('.pa-tl-expand');
+  btn?.setAttribute('aria-expanded', String(open));
+  btn?.setAttribute('aria-label', open ? 'Hide details' : 'Show details');
+  return true;
+}
+
+function handleTimelineTabsKey(e) {
+  const tab = e.target.closest?.('.pa-tl-tab');
+  if (!tab || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const tabs = [...tab.parentElement.querySelectorAll('.pa-tl-tab')];
+  const next = tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+  selectTimelineTab(tab.closest('.pa-tl'), next.dataset.tab);
+  next.focus();
+  e.preventDefault();
 }
 
 // ---------------------------------------------------------------------------
@@ -3175,6 +3292,14 @@ function syncTimelineSwitch(itemEl, state) {
   const count = warpableGeorefs(state).length;
   const sw = itemEl.querySelector('.pa-tl-switch');
   if (!sw || !count) return;
+  const badge = itemEl.querySelector('.pa-tl-badge--georef');
+  if (badge) {
+    const title = `${count} georeferenced map${count === 1 ? '' : 's'} in this gazette`;
+    badge.hidden = false;
+    badge.title = title;
+    badge.setAttribute('aria-label', title);
+    badge.innerHTML = `${DOC_ICON.map}<span>${count}</span>`;
+  }
   const wasWarpable = itemEl.dataset.warpable === 'true';
   itemEl.dataset.warpable = 'true';
   sw.disabled = false;
@@ -3186,7 +3311,7 @@ function syncTimelineSwitch(itemEl, state) {
 function applyDefaultTimelineToggle(contentEl) {
   if (!contentEl || contentEl.dataset.timelineTouched) return;
   const items = [...contentEl.querySelectorAll('.pa-tl-item')];
-  const first = items.find((it) => it.dataset.warpable === 'true');
+  const first = [...contentEl.querySelectorAll('.pa-tl-panel:not([hidden]) .pa-tl-item')].find((it) => it.dataset.warpable === 'true');
   items.forEach((it) => { if (it.classList.contains('is-on') !== (it === first)) setTimelineItemOn(it, it === first); });
 }
 
@@ -3195,7 +3320,8 @@ function handleTimelineToggleClick(e) {
   const item = e.target.closest('.pa-tl-item');
   if (!item?.querySelector('.pa-tl-switch')) return false;
   const sw = e.target.closest('.pa-tl-switch');
-  if (!sw && e.target.closest('a, button, .gazette-maps, .coord-table, .pa-tl-gap')) return false;
+  if (!sw && e.target.closest('a, button, .gazette-maps, .coord-table')) return false;
+  if (!sw && item.classList.contains('is-compact') && !item.classList.contains('is-expanded')) return false;
   if (item.dataset.warpable !== 'true') return Boolean(sw);
   item.closest('.pa-detail-content').dataset.timelineTouched = 'true';
   setTimelineItemOn(item, !item.classList.contains('is-on'));
@@ -4304,8 +4430,14 @@ function groupBodyHtml(group) {
   return `<div class="pa-card-list">${sortEntriesByAreaDesc(group.entries).map(cardOuterHtml).join('')}</div>`;
 }
 
+// While a search is active every group is expanded, so all matches show;
+// groups collapsed by hand during that search stay collapsed until the
+// search text changes.
+const collapsedWhileSearching = new Set();
+const isGroupOpen = (key) => (searchTerm ? !collapsedWhileSearching.has(key) : openGroups[groupBy].has(key));
+
 function groupRowHtml(group) {
-  const isOpen = openGroups[groupBy].has(group.key);
+  const isOpen = isGroupOpen(group.key);
   return `
     <div class="state-row${isOpen ? ' is-open' : ''}" data-group-row="${escapeHtml(group.key)}"${group.stateName ? ` data-state-row="${escapeHtml(group.stateName)}"` : ''}>
       ${groupHeaderHtml(group, isOpen)}
@@ -4457,7 +4589,14 @@ function toggleCard(cardEl) {
   else openPaDetail(paKey);
 }
 
+function toggleSearchCollapse(key) {
+  if (collapsedWhileSearching.has(key)) collapsedWhileSearching.delete(key);
+  else collapsedWhileSearching.add(key);
+  renderAccordion();
+}
+
 function toggleGroup(key) {
+  if (searchTerm) { toggleSearchCollapse(key); return; }
   const open = openGroups[groupBy];
   if (open.has(key)) open.delete(key);
   else open.add(key);
@@ -4465,6 +4604,7 @@ function toggleGroup(key) {
 }
 
 function toggleState(stateName) {
+  if (searchTerm) { toggleSearchCollapse(stateName); return; }
   if (openStates.has(stateName)) {
     openStates.delete(stateName);
     if (stateName === selectedState) deselectState();
@@ -4485,6 +4625,7 @@ function revealCard(paKey) {
   let changed = false;
   for (const key of groupKeysForEntry(entry)) {
     if (!openGroups[groupBy].has(key)) { openGroups[groupBy].add(key); changed = true; }
+    if (collapsedWhileSearching.delete(key)) changed = true;
   }
   if (changed) renderAccordion();
   openPaDetail(paKey, { syncMap: false });
@@ -4519,6 +4660,7 @@ function onCardHoverEnter(cardEl) {
     if (token !== cardHoverToken) return;
     if (entry.coordinateLatitude != null) setActivePaMarker(entry.wikidataId);
     setOsmPaHover(entryOsmFeatureId(entry));
+    if (searchTerm) setSearchHoverFocus(entry);
   };
   if (stateName) {
     clearTimeout(stateHoverTimer); // a header hover's pending fit is superseded
@@ -4533,6 +4675,7 @@ function onCardHoverLeave() {
   cardHoverToken += 1;
   setActivePaMarker(null); // falls back to the selected PA's marker, if any
   setOsmPaHover(null);
+  setSearchHoverFocus(null);
   setActiveStateOutline(selectedState);
 }
 
@@ -4798,7 +4941,8 @@ function initAccordionEvents() {
       toggleCard(row.closest('.pa-card'));
     }
   });
-  detailPaneEl.addEventListener('click', (e) => { if (!handleLinkHelpClick(e) && !handleTimelineToggleClick(e) && !handleCoordTableClick(e)) handleGazetteMapsClick(e); });
+  detailPaneEl.addEventListener('keydown', handleTimelineTabsKey);
+  detailPaneEl.addEventListener('click', (e) => { if (!handleLinkHelpClick(e) && !handleTimelineTabsClick(e) && !handleTimelineToggleClick(e) && !handleCoordTableClick(e)) handleGazetteMapsClick(e); });
   document.getElementById('pa-detail-pane-close').addEventListener('click', closePaDetail);
   // mouseenter/mouseleave don't bubble, so delegation uses mouseover/mouseout
   // with a relatedTarget check to only fire once per card boundary crossing.
@@ -5075,6 +5219,7 @@ function initFilterEvents() {
   const searchInput = document.getElementById('filter-search');
   searchInput.addEventListener('input', () => {
     searchTerm = searchInput.value.trim().toLowerCase();
+    collapsedWhileSearching.clear();
     applyFilters();
   });
   document.getElementById('reset-filters').addEventListener('click', () => {
