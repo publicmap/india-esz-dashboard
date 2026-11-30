@@ -133,7 +133,9 @@ const OCEAN_TILES_URL = 'https://vector.openstreetmap.org/shortbread_v1/{z}/{x}/
 const NATURAL_EARTH_PMTILES_URL = new URL('data/natural-earth/countries-ind.pmtiles', document.baseURI).href;
 const COUNTRY_MASK_COLOR = '#e5e7eb'; // countries other than India: a subtle grey
 const COUNTRY_MASK_OPACITY = 1;
-const OCEAN_COLOR = '#f2f8fc'; // sea: a very faint blue, opaque
+const OCEAN_COLOR = '#f2f8fc'; // sea: a very faint blue
+// Nearly opaque up to z14, fading to nothing by z18 so the maps below show.
+const OCEAN_FILL_OPACITY = ['interpolate', ['linear'], ['zoom'], 14, 0.99, 18, 0];
 
 const OSM_PA_PMTILES_URL = new URL('data/osm/india-protected-areas-all.pmtiles', document.baseURI).href;
 const OSM_PA_SOURCE_LAYER = 'protected_areas';
@@ -261,6 +263,13 @@ async function loadData() {
     fetch('data/full-join.json').then((res) => res.json()),
     loadStateBboxes(),
   ]);
+  // A PA mapped in OSM uses that polygon's area as its area (first choice);
+  // Wikidata's value is kept as wikidataArea for the comparison tooltip.
+  for (const e of entries) {
+    e.wikidataArea = e.area;
+    e.areaSource = e.osmAreaKm2 > 0 ? 'osm' : e.area > 0 ? 'wikidata' : null;
+    if (e.areaSource === 'osm') e.area = e.osmAreaKm2;
+  }
   paEntries = entries;
   entryByPaKey = new Map(paEntries.map((e) => [e.paKey, e]));
 }
@@ -882,6 +891,56 @@ function initHeroStatModals() {
   });
 }
 
+// "How to map" guide modal (markup in index.html).
+function setHowtoOpen(open) {
+  const overlay = document.getElementById('howto-modal-overlay');
+  if (open === !overlay.hidden) return;
+  if (open) {
+    overlay.hidden = false;
+    document.body.classList.add('modal-open');
+    requestAnimationFrame(() => overlay.classList.add('is-open'));
+    document.getElementById('howto-modal-close').focus();
+  } else {
+    overlay.classList.remove('is-open');
+    document.body.classList.remove('modal-open');
+    setTimeout(() => { overlay.hidden = true; }, 180);
+  }
+}
+
+// Tag buttons work in the modal and in every PA detail, so they're delegated.
+function initHowToTagButtons() {
+  const flash = (btn, msg) => {
+    const old = btn.dataset.label ??= btn.textContent;
+    btn.textContent = msg;
+    setTimeout(() => { btn.textContent = old; }, 1600);
+  };
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-copy], [data-josm-tags]');
+    if (!btn) return;
+    const text = btn.closest('.howto-tagset').querySelector('pre').textContent.trim();
+    if (btn.matches('[data-copy]')) {
+      try { await navigator.clipboard.writeText(text); flash(btn, 'Copied'); } catch { flash(btn, 'Copy failed'); }
+      return;
+    }
+    // JOSM remote control: add_tags applies to the currently selected objects.
+    try {
+      await fetch(`http://127.0.0.1:8111/add_tags?addtags=${encodeURIComponent(text.split('\n').join('|'))}`, { mode: 'no-cors' });
+      flash(btn, 'Sent: select an object first');
+    } catch { flash(btn, 'JOSM not reachable'); }
+  });
+}
+
+function initHowToModal() {
+  initHowToTagButtons();
+  document.getElementById('howto-modal-body').innerHTML = howToMapHtml(null);
+  document.querySelectorAll('[data-open-howto]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); setHowtoOpen(true); }));
+  document.getElementById('howto-modal-close').addEventListener('click', () => setHowtoOpen(false));
+  document.getElementById('howto-modal-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'howto-modal-overlay') setHowtoOpen(false);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setHowtoOpen(false); });
+}
+
 // PA entries with no wikidataId -- the MoEF-side of the full join that
 // Wikidata doesn't know about yet.
 function computeUnmatchedMoefPAs() {
@@ -1351,13 +1410,14 @@ function initMap() {
   });
   window.__debugMap = map; // TEMP-DEBUG-HOOK: remove before commit
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+  map.addControl(new OsmDigitizeControl(), 'top-right');
   addCollapsedAttribution();
 
   map.on('load', () => {
     addSoiLayer(); // first, so it sits directly on the OSM basemap
-    addOceanLayers();
     addCountryLayers();
     addNotificationMapsLayer();
+    addOceanLayers(); // above the gazette maps, which show through as it fades out
     addBoundaryCorrectionLayers();
     addEszLayer();
     addWildlifeReserveLayer();
@@ -1381,6 +1441,8 @@ function initMap() {
       if (id === hoveredMarkerId) return;
       hoveredMarkerId = id;
       map.getCanvas().style.cursor = id ? 'pointer' : '';
+      // The marker and its OSM features are one thing: outline them together.
+      setOsmPaHover(id ? paOsmIds(id) : hoveredOsm.osmId ? paOsmIds(hoveredOsm.paKey, hoveredOsm.osmId) : null);
       if (selectedWikidataId) return;
       setActivePaMarker(id);
     };
@@ -1401,7 +1463,7 @@ function initMap() {
     let hoveredOsm = { osmId: null, paKey: null };
     const onOsmPaHover = (point) => {
       const hit = (point && !hoveredMarkerId && osmPaHitAt(point)) || { osmId: null, paKey: null };
-      if (hit.osmId !== hoveredOsm.osmId) setOsmPaHover(hit.osmId);
+      if (hit.osmId !== hoveredOsm.osmId && !hoveredMarkerId) setOsmPaHover(hit.paKey ? paOsmIds(hit.paKey, hit.osmId) : hit.osmId);
       if (hit.paKey !== hoveredOsm.paKey && !hoveredMarkerId && !selectedWikidataId) setActivePaMarker(hit.paKey);
       hoveredOsm = hit;
       if (!hoveredMarkerId) map.getCanvas().style.cursor = hit.paKey ? 'pointer' : '';
@@ -1410,11 +1472,15 @@ function initMap() {
       onMarkerHover(paMarkerAt(e.point));
       onMapStateHover(e.point);
       onOsmPaHover(e.point);
+      const paKey = hoveredMarkerId || hoveredOsm.paKey;
+      showMapTip(e.point, paKey ? { paKey }
+        : hoveredMapLgdName ? { stateName: dashboardStateName(hoveredMapLgdName) || hoveredMapLgdName } : null);
     });
     map.getCanvas().addEventListener('mouseleave', () => {
       onMarkerHover(null);
       onMapStateHover(null);
       onOsmPaHover(null);
+      showMapTip(null, null);
     });
     // A click on a PA marker, or on an OSM polygon linked to a PA (its own
     // boundary or its ESZ), toggles that PA's selection: selecting it (and
@@ -1448,21 +1514,22 @@ function initMap() {
   });
 }
 
-// PA markers: a circle coloured by ESZ status -- green when the final ESZ is
+// PA markers: a white circle ringed by ESZ status -- green when the final ESZ is
 // notified, yellow for a draft, red when no notification has been found --
 // with the PA's name as a text label beside it.
+// Outline / text halo marking the active state and PA on the map.
+const HIGHLIGHT_YELLOW = '#facc15';
 const PA_MARKER_STATUSES = ['final', 'draft', 'none'];
 // Draft is a deeper amber than STATUS_COLOR.draft's yellow: on the grey
 // state mask a light yellow washes out, while this matches the green and
 // red in weight.
 const PA_MARKER_STATUS_COLOR = { final: STATUS_COLOR.final, draft: '#d97706', none: '#dc2626' };
 // Marker size by area, in the Finder's "Group by size" buckets (see
-// sizeGroupKey); PAs with no known area are drawn as small, with a grey ring.
+// sizeGroupKey); PAs with no known area are drawn as small.
 const PA_MARKER_SIZE_SCALES = { 'very-small': 1, small: 1.4, medium: 1.8, large: 2.3 };
 // Ring width (px) per size bucket.
-const PA_MARKER_STROKE_WIDTHS = { 'very-small': 0.6, small: 1, medium: 1.4, large: 1.8 };
-const PA_MARKER_STROKE_COLOR = '#000000';
-const PA_MARKER_UNKNOWN_STROKE_COLOR = '#9ca3af';
+const PA_MARKER_STROKE_WIDTHS = { 'very-small': 1.2, small: 1.6, medium: 2, large: 2.5 };
+const PA_MARKER_FILL_COLOR = '#ffffff';
 // Circle radius (px) of a small-bucket marker by zoom; the others scale up.
 const PA_MARKER_RADIUS_STOPS = [3, 2, 7, 3, 10, 4, 14, 5];
 // Below this zoom the label abbreviates the PA type (see abbreviatePaName).
@@ -1509,7 +1576,7 @@ const PA_LABEL_LAYOUT = {
 // halo is mostly noise; only the activated (hovered/selected) label gets one
 // to lift it off the map.
 const PA_LABEL_PAINT = { 'text-color': '#111827' };
-const PA_ACTIVE_LABEL_PAINT = { ...PA_LABEL_PAINT, 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 };
+const PA_ACTIVE_LABEL_PAINT = { ...PA_LABEL_PAINT, 'text-halo-color': HIGHLIGHT_YELLOW, 'text-halo-width': 2 };
 
 // Base circles + labels for every PA, plus an "active" circle + label pair
 // for one PA (hovered on the map or in the list, else the selected one),
@@ -1522,8 +1589,8 @@ function addPaMarkerLayers() {
     source: 'protected-areas',
     paint: {
       'circle-radius': paMarkerRadius(),
-      'circle-color': PA_MARKER_COLOR_EXPR,
-      'circle-stroke-color': ['case', ['get', 'sizeUnknown'], PA_MARKER_UNKNOWN_STROKE_COLOR, PA_MARKER_STROKE_COLOR],
+      'circle-color': PA_MARKER_FILL_COLOR,
+      'circle-stroke-color': PA_MARKER_COLOR_EXPR,
       'circle-stroke-width': ['get', 'markerStroke'],
     },
     // Bigger PAs are painted first (lowest sort key), so smaller circles
@@ -1552,9 +1619,9 @@ function addPaMarkerLayers() {
     filter: ['==', ['get', 'wikidataId'], ''],
     paint: {
       'circle-radius': paMarkerRadius(1),
-      'circle-color': PA_MARKER_COLOR_EXPR,
-      'circle-stroke-color': '#000000',
-      'circle-stroke-width': ['+', ['get', 'markerStroke'], 1],
+      'circle-color': PA_MARKER_FILL_COLOR,
+      'circle-stroke-color': PA_MARKER_COLOR_EXPR,
+      'circle-stroke-width': ['+', ['get', 'markerStroke'], 1.5],
     },
   });
   map.addLayer({
@@ -1582,7 +1649,22 @@ function setActivePaMarker(wikidataId) {
   map.setFilter('protected-areas-active', ['==', ['get', 'wikidataId'], active]);
   map.setFilter('protected-areas-active-label', ['==', ['get', 'wikidataId'], active]);
   // Drop its base label so the active full-name label isn't doubled.
-  map.setFilter('protected-areas-labels', active ? ['!=', ['get', 'wikidataId'], active] : null);
+  activePaLabelId = active;
+  updatePaLabelFilter();
+}
+
+// Base PA labels normally appear from PA_LABEL_MIN_ZOOM; while a state is
+// active, that state's PA labels show at every zoom (others stay hidden).
+let activePaLabelId = '';
+let labelStateName = '';
+function updatePaLabelFilter() {
+  if (!map || !map.getLayer('protected-areas-labels')) return;
+  const conds = [];
+  // Drop the active PA's base label so its full-name label isn't doubled.
+  if (activePaLabelId) conds.push(['!=', ['get', 'wikidataId'], activePaLabelId]);
+  if (labelStateName) conds.push(['in', `|${labelStateName}|`, ['get', 'statesKey']]);
+  map.setFilter('protected-areas-labels', conds.length ? ['all', ...conds] : null);
+  map.setLayerZoomRange('protected-areas-labels', labelStateName ? 0 : PA_LABEL_MIN_ZOOM, 24);
 }
 
 function boundaryWidthExpression(multiplier) {
@@ -1610,7 +1692,7 @@ function addOceanLayers() {
     type: 'fill',
     source: 'ocean',
     'source-layer': 'ocean',
-    paint: { 'fill-color': OCEAN_COLOR, 'fill-opacity': 1 },
+    paint: { 'fill-color': OCEAN_COLOR, 'fill-opacity': OCEAN_FILL_OPACITY },
   });
   map.addLayer({
     id: 'ocean-line',
@@ -1740,14 +1822,27 @@ const STATE_PROGRESS_COLORS = { none: '#fca5a5', partial: '#fde68a', complete: '
 const STATE_NO_DATA_COLOR = '#d1d5db'; // states with no PAs in the dataset
 const STATE_ACTIVE_FILL_COLOR = '#ffffff';
 const STATE_MASK_OPACITY = 0.9;
-// The active (white) state fades out as you zoom in, revealing the basemap.
-function stateMaskOpacityExpr(name) {
+const STATE_ACTIVE_OPACITY = 0.6;
+// Active state's mask opacity while a PA is activated (the PA stands alone).
+const STATE_ACTIVE_PA_OPACITY = 0;
+let maskStateName = '';
+let maskSelectedName = '';
+let paActiveOnMap = false;
+// The active state is nearly transparent, revealing the basemap; the rest are
+// whited out (see setActiveStateOutline).
+const STATE_HOVER_OPACITY = 0.8;
+// `name` is the shown (hovered, else selected) state; `selected` the selected
+// one, which keeps its own opacity while another state is hovered.
+function stateMaskOpacityExpr(name, selected = name) {
+  maskStateName = name;
+  maskSelectedName = selected;
   if (!name) return STATE_MASK_OPACITY;
-  const isActive = ['==', STATE_NAME_EXPR, name];
-  return ['interpolate', ['linear'], ['zoom'],
-    8, STATE_MASK_OPACITY,
-    12, ['case', isActive, 0.4, STATE_MASK_OPACITY],
-    16, ['case', isActive, 0, STATE_MASK_OPACITY]];
+  const own = paActiveOnMap ? STATE_ACTIVE_PA_OPACITY : STATE_ACTIVE_OPACITY;
+  if (selected && selected !== name) {
+    return ['case', ['==', STATE_NAME_EXPR, selected], own,
+      ['==', STATE_NAME_EXPR, name], STATE_HOVER_OPACITY, STATE_MASK_OPACITY];
+  }
+  return ['case', ['==', STATE_NAME_EXPR, name], own, STATE_MASK_OPACITY];
 }
 // Dashboard state names (from Wikidata) whose LGD STNAME is spelled differently.
 const LGD_STATE_NAME_OVERRIDES = {
@@ -1827,6 +1922,19 @@ function addStateBoundaryLayers() {
       'text-halo-width': 1,
     },
   });
+  // Yellow highlight under the black outline of the active state.
+  map.addLayer({
+    id: 'state-boundaries-active-halo',
+    type: 'line',
+    source: 'state-boundaries',
+    'source-layer': 'LGD_States',
+    filter: ['==', STATE_NAME_EXPR, ''],
+    layout: { 'line-join': 'round' },
+    paint: {
+      'line-color': HIGHLIGHT_YELLOW,
+      'line-width': 5,
+    },
+  });
   map.addLayer({
     id: 'state-boundaries-active',
     type: 'line',
@@ -1880,29 +1988,75 @@ function stateBoundaryBounds(stateName) {
   return stateBoundsCache.get(name) || null;
 }
 
-// Outlines one state (by dashboard name) and fills it white (other states keep
-// their progress colour), or clears both with null.
-function setActiveStateOutline(stateName) {
+// Outlines one state (by dashboard name) and washes every other state out in
+// white (the active one keeps its faint progress colour), or clears both with
+// null, restoring the all-India progress choropleth.
+function setActiveStateOutline(stateName, { hover = false } = {}) {
   if (!map || !map.getLayer('state-boundaries-active')) return;
   const name = stateName ? lgdStateName(stateName) : '';
-  map.setFilter('state-boundaries-active', ['==', STATE_NAME_EXPR, name]);
+  labelStateName = stateName || '';
+  updatePaLabelFilter();
+  // The black outline stays on the selected state while another is hovered;
+  // only the yellow halo follows the hover.
+  const outlineName = selectedState ? lgdStateName(selectedState) : name;
+  map.setFilter('state-boundaries-active', ['==', STATE_NAME_EXPR, outlineName]);
+  map.setFilter('state-boundaries-active-halo', ['==', STATE_NAME_EXPR, name]);
   const isActive = ['==', STATE_NAME_EXPR, name];
   const progressColor = stateProgressColorExpr();
   map.setPaintProperty('state-boundaries-mask', 'fill-color',
-    stateName ? ['case', isActive, STATE_ACTIVE_FILL_COLOR, progressColor] : progressColor);
-  map.setPaintProperty('state-boundaries-mask', 'fill-opacity', stateMaskOpacityExpr(stateName ? name : ''));
+    stateName ? ['case', ['any', isActive, ['==', STATE_NAME_EXPR, outlineName]], progressColor, STATE_ACTIVE_FILL_COLOR] : progressColor);
+  map.setPaintProperty('state-boundaries-mask', 'fill-opacity',
+    stateMaskOpacityExpr(stateName ? name : '', stateName ? outlineName : ''));
   // Hovered state's label: full opacity and placed first in collision
   // detection, so a neighbour's label can't knock it out.
+  map.setPaintProperty('state-boundaries-label', 'text-halo-color',
+    stateName ? ['case', isActive, HIGHLIGHT_YELLOW, '#ffffff'] : '#ffffff');
+  map.setPaintProperty('state-boundaries-label', 'text-halo-width',
+    stateName ? ['case', isActive, 2, 1] : 1);
   map.setPaintProperty('state-boundaries-label', 'text-opacity',
     stateName ? ['case', ['==', STATE_NAME_EXPR, name], 1, 0.8] : 0.8);
   map.setLayoutProperty('state-boundaries-label', 'symbol-sort-key',
     stateName ? ['case', ['==', STATE_NAME_EXPR, name], 0, 1] : 1);
-  // Markers for PAs outside the active state fade back.
+  // Markers for PAs outside the active state are hidden outright.
   if (map.getLayer('protected-areas-markers')) {
-    const opacity = stateName ? ['case', ['in', `|${stateName}|`, ['get', 'statesKey']], 1, 0.5] : 1;
+    const opacity = stateName ? ['case', ['in', `|${stateName}|`, ['get', 'statesKey']], 1, 0] : 1;
     map.setPaintProperty('protected-areas-markers', 'circle-opacity', opacity);
     map.setPaintProperty('protected-areas-markers', 'circle-stroke-opacity', opacity);
     map.setPaintProperty('protected-areas-labels', 'text-opacity', opacity);
+  }
+  setStateHoverOsmFilter(hover ? stateName : null);
+}
+
+// While a state is hover-previewed, OSM features not linked to one of its PAs
+// are hidden, matching the hidden markers. Each property's own opacity is
+// kept and put back afterwards.
+const stateHoverOsmBaseOpacity = new Map(); // "layer|prop" -> original value
+function setStateHoverOsmFilter(stateName) {
+  if (!map) return;
+  let osmIds = null;
+  if (stateName) {
+    osmIds = new Set();
+    for (const entry of paEntries) {
+      if (!entry.state.includes(stateName)) continue;
+      for (const id of entry.osmFeatureIds || []) osmIds.add(id);
+      for (const id of entry.osmRelationIds || []) osmIds.add(`relation/${id}`);
+      for (const id of entry.osmEszIds || []) osmIds.add(id);
+      if (spatialOsmIdsByPaKey.has(entry.paKey)) osmIds.add(spatialOsmIdsByPaKey.get(entry.paKey));
+    }
+    osmIds = [...osmIds];
+  }
+  for (const [layer, prop] of SEARCH_HOVER_DIM_PROPS) {
+    if (!layer.startsWith('osm-pa') || !map.getLayer(layer)) continue;
+    const key = `${layer}|${prop}`;
+    if (!osmIds) {
+      if (stateHoverOsmBaseOpacity.has(key)) {
+        map.setPaintProperty(layer, prop, stateHoverOsmBaseOpacity.get(key));
+        stateHoverOsmBaseOpacity.delete(key);
+      }
+      continue;
+    }
+    if (!stateHoverOsmBaseOpacity.has(key)) stateHoverOsmBaseOpacity.set(key, map.getPaintProperty(layer, prop) ?? 1);
+    map.setPaintProperty(layer, prop, ['case', ['in', ['get', '@id'], ['literal', osmIds]], stateHoverOsmBaseOpacity.get(key), 0]);
   }
 }
 
@@ -2109,6 +2263,18 @@ function addOsmProtectedAreaLayer() {
         ...OSM_PA_CORE_ZONE_DOTS.slice(1).flatMap((d) => [d.minzoom, d.image])],
     },
   });
+  // The selected PA's features filled as in its static map (FIGURE_COLORS);
+  // transparent while hovered (see setSelectedOsmPa / setOsmPaHover).
+  map.addLayer({
+    ...base,
+    id: 'osm-pa-selected-fill',
+    type: 'fill',
+    filter: ['==', ['get', '@id'], ''],
+    paint: {
+      'fill-color': ['match', zone, ['esz', 'esa', 'buffer'], FIGURE_COLORS.esz, 'core', FIGURE_COLORS.pa, FIGURE_COLORS.core],
+      'fill-opacity': SELECTED_FILL_OPACITY,
+    },
+  });
   map.addLayer({
     ...base,
     id: 'osm-pa-line',
@@ -2171,7 +2337,7 @@ function addOsmProtectedAreaLayer() {
 
 // 'esz' | 'esa' | 'buffer' | 'core' for an OSM protected-area feature, from
 // its name and protection_title (OSM has no dedicated zone tag): e.g. "Kali
-// TR ESZ", protection_title=Eco-Sensitive Zone; "Western Ghats Eco-Sensitive
+// TR ESZ", protection_title=Eco-sensitive Zone; "Western Ghats Eco-Sensitive
 // Area"; "Anamalai Tiger Reserve Buffer Area", "50m Wetland Buffer Zone",
 // "Wetland Zone of Influence". protect_class=1 features are 'core-zone' (the
 // strictly protected core inside a PA). Everything else is a core area.
@@ -2375,7 +2541,25 @@ function pointInPolygon([x, y], rings) {
   return inside;
 }
 
-// Bold outline on the hovered OSM polygon ('' / null clears it).
+// Fill opacity by zone, as in the static map (initFigureMap).
+const SELECTED_FILL_OPACITY = ['match', osmPaZoneExpr(), ['esz', 'esa', 'buffer'], 0.4, 'core', 0.6, 0.9];
+let selectedFillIds = [];
+let hoveredOsmIds = [];
+function updateSelectedFillOpacity() {
+  if (!map?.getLayer('osm-pa-selected-fill')) return;
+  map.setPaintProperty('osm-pa-selected-fill', 'fill-opacity', hoveredOsmIds.length
+    ? ['case', ['in', ['get', '@id'], ['literal', hoveredOsmIds]], 0, SELECTED_FILL_OPACITY]
+    : SELECTED_FILL_OPACITY);
+  // Yellow highlight under the hovered outline, in both maps.
+  map.setPaintProperty('osm-pa-selected-casing', 'line-color', hoveredOsmIds.length
+    ? ['case', ['in', ['get', '@id'], ['literal', hoveredOsmIds]], HIGHLIGHT_YELLOW, '#ffffff']
+    : '#ffffff');
+  const f = ['in', ['get', '@id'], ['literal', hoveredOsmIds]];
+  for (const id of ['hover-casing', 'hover-line', 'latest-hover-casing', 'latest-hover-line']) {
+    if (figureMap?.getLayer(id)) figureMap.setFilter(id, f);
+  }
+}
+
 // Outlines the OSM features linked to a PA (its boundary and ESZ, plus a
 // polygon clicked on the map that was matched to it by location).
 const spatialOsmIdsByPaKey = new Map();
@@ -2389,6 +2573,17 @@ function setSelectedOsmPa(paKey) {
     ...(spatialOsmIdsByPaKey.has(paKey) ? [spatialOsmIdsByPaKey.get(paKey)] : []),
   ] : [];
   const filter = ['in', ['get', '@id'], ['literal', [...new Set(ids)]]];
+  // The activated PA's own fills go transparent (its outline stays), and the
+  // active state's mask drops to 0.
+  for (const [layer, base] of [['osm-pa-buffer', OSM_PA_BUFFER_OPACITY], ['osm-pa-fill', OSM_PA_CORE_OPACITY], ['osm-pa-hatch', 1], ['osm-pa-core-zone', 1]]) {
+    if (map.getLayer(layer)) map.setPaintProperty(layer, 'fill-opacity', ids.length ? ['case', filter, 0, base] : base);
+  }
+  selectedFillIds = [...new Set([...ids, ...(entry?.osmCoreIds || [])])];
+  map.setFilter('osm-pa-selected-fill', ['in', ['get', '@id'], ['literal', selectedFillIds]]);
+  paActiveOnMap = !!entry;
+  if (map.getLayer('state-boundaries-mask')) {
+    map.setPaintProperty('state-boundaries-mask', 'fill-opacity', stateMaskOpacityExpr(maskStateName, maskSelectedName));
+  }
   map.setFilter('osm-pa-selected-casing', filter);
   map.setFilter('osm-pa-selected', filter);
 }
@@ -2432,8 +2627,110 @@ function setSearchHoverFocus(entry) {
   }
 }
 
-function setOsmPaHover(osmId) {
-  if (map.getLayer('osm-pa-hover')) map.setFilter('osm-pa-hover', ['==', ['get', '@id'], osmId || '']);
+function setOsmPaHover(osmIds) {
+  if (!map.getLayer('osm-pa-hover')) return;
+  const ids = [].concat(osmIds || []).filter(Boolean);
+  map.setFilter('osm-pa-hover', ['in', ['get', '@id'], ['literal', ids]]);
+  hoveredOsmIds = ids;
+  updateSelectedFillOpacity();
+}
+
+// Every OSM feature connected to a PA (boundary, ESZ, a location-matched
+// polygon), so hovering the marker or any one polygon lights up all of them.
+function paOsmIds(paKey, extraId) {
+  const entry = entryByPaKey.get(paKey);
+  return [...new Set([
+    ...(entry ? [...(entry.osmFeatureIds || []), ...(entry.osmRelationIds || []).map((id) => `relation/${id}`), ...(entry.osmEszIds || [])] : []),
+    ...(spatialOsmIdsByPaKey.has(paKey) ? [spatialOsmIdsByPaKey.get(paKey)] : []),
+    ...(extraId ? [extraId] : []),
+  ])];
+}
+
+// Map progress of a PA: 'none' without a linked OSM object; 'complete' when
+// the OSM boundary's area is within MAP_COMPLETE_TOLERANCE of a reported
+// reference area (Wikipedia or Wikidata; no gazette area is recorded yet);
+// otherwise 'partial'. It also needs at least one gazette map georeferenced
+// (`georeferenced`, from the notifications' georeferencedMaps counts).
+const MAP_COMPLETE_TOLERANCE = 0.1;
+function paMapStatus(entry) {
+  if (!entryHasBoundaryData(entry)) return { status: 'none' };
+  const osm = entry.osmAreaKm2 > 0 ? entry.osmAreaKm2 : 0;
+  const refs = [['Wikipedia', entry.wikipediaAreaKm2], ['Wikidata', entry.wikidataArea]].filter(([, v]) => v > 0);
+  const match = osm ? refs.find(([, v]) => Math.abs(osm / v - 1) <= MAP_COMPLETE_TOLERANCE) : null;
+  const georeferenced = (entry.notifications || []).some((n) => n.georeferencedMaps > 0);
+  return { status: match && georeferenced ? 'complete' : 'partial', osm, refs, match, georeferenced };
+}
+
+const stateTipCache = new Map();
+function stateTipStats(stateName) {
+  if (!stateTipCache.size) {
+    const by = new Map();
+    for (const e of paEntries) {
+      const complete = paMapStatus(e).status === 'complete';
+      const notified = e.eszStatus === 'final' || e.eszStatus === 'draft';
+      for (const st of e.state) {
+        const r = by.get(st) || { total: 0, notified: 0, complete: 0 };
+        r.total += 1;
+        if (notified) r.notified += 1;
+        if (complete) r.complete += 1;
+        by.set(st, r);
+      }
+    }
+    for (const [k, v] of by) stateTipCache.set(k, v);
+    stateTipCache.set('', null);
+  }
+  return stateTipCache.get(stateName) || null;
+}
+
+const MAP_TIP_ESZ_LABEL = { final: 'Final', draft: 'Draft', none: 'None' };
+function mapTipHtml({ stateName, paKey }) {
+  const row = (k, v) => `<div class="map-tip-row"><span>${k}</span><strong>${v}</strong></div>`;
+  if (paKey) {
+    const e = entryByPaKey.get(paKey);
+    if (!e) return '';
+    const m = paMapStatus(e);
+    let digitized = { none: 'Not mapped', partial: 'Partial', complete: 'Complete' }[m.status];
+    let foot = '';
+    if (m.status !== 'none') {
+      foot = `OSM ${formatAreaNumber(m.osm)} km²`
+        + (m.refs.length ? ` vs ${m.refs.map(([n, v]) => `${n} ${formatAreaNumber(v)} km²`).join(', ')}` : ' (no reference area)');
+    }
+    if (m.status !== 'none') foot += m.georeferenced ? ' · gazette map georeferenced' : ' · no georeferenced gazette map';
+    return `<div class="map-tip-title">${escapeHtml(e.name)}</div>`
+      + row('ESZ', MAP_TIP_ESZ_LABEL[e.eszStatus] || 'None')
+      + row('Map Digitized', digitized)
+      + (foot ? `<div class="map-tip-foot">${escapeHtml(foot)}</div>` : '');
+  }
+  const st = stateTipStats(stateName);
+  const pct = (n) => (st && st.total ? `${Math.round((n / st.total) * 100)}%` : '–');
+  return `<div class="map-tip-title">${escapeHtml(stateName)}</div>`
+    + row('ESZ', pct(st?.notified))
+    + row('Map Digitized', pct(st?.complete));
+}
+
+// Tooltip following the pointer over the map: the PA under it (marker or any
+// connected OSM polygon), else the state alone.
+let mapTipEl = null;
+function showMapTip(point, target) {
+  if (!mapTipEl) {
+    mapTipEl = document.createElement('div');
+    mapTipEl.className = 'map-tip';
+    mapTipEl.setAttribute('role', 'tooltip');
+    map.getContainer().appendChild(mapTipEl);
+  }
+  const html = target ? mapTipHtml(target) : '';
+  if (!html) { mapTipEl.hidden = true; return; }
+  mapTipEl.innerHTML = html;
+  mapTipEl.hidden = false;
+  const box = map.getContainer().getBoundingClientRect();
+  const w = mapTipEl.offsetWidth;
+  const h = mapTipEl.offsetHeight;
+  let left = point.x + 14;
+  let top = point.y + 14;
+  if (left + w > box.width - 6) left = point.x - w - 14;
+  if (top + h > box.height - 6) top = point.y - h - 14;
+  mapTipEl.style.left = `${Math.max(6, left)}px`;
+  mapTipEl.style.top = `${Math.max(6, top)}px`;
 }
 
 // Ends a PA's selection from the map: clears it and closes its detail pane.
@@ -2471,7 +2768,7 @@ function paMarkerAt(point) {
 
 function setOsmPaLayerVisibility(visible) {
   const visibility = visible ? 'visible' : 'none';
-  for (const id of ['osm-pa-hatch', 'osm-pa-buffer', 'osm-pa-fill', 'osm-pa-core-zone', 'osm-pa-line', 'osm-pa-hover', 'osm-pa-selected-casing', 'osm-pa-selected', 'osm-pa-source-tag', 'osm-pa-label']) {
+  for (const id of ['osm-pa-hatch', 'osm-pa-buffer', 'osm-pa-fill', 'osm-pa-core-zone', 'osm-pa-selected-fill', 'osm-pa-line', 'osm-pa-hover', 'osm-pa-selected-casing', 'osm-pa-selected', 'osm-pa-source-tag', 'osm-pa-label']) {
     if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', visibility);
   }
 }
@@ -2837,10 +3134,13 @@ function typeIconHtml(type, extraClass = '') {
   return `<span class="pa-type-icon pa-type--${meta.modifier}${extraClass ? ` ${extraClass}` : ''}" aria-hidden="true">${meta.icon}</span>`;
 }
 
+// Group names longer than this wrap onto two smaller lines.
+const STATE_ROW_LONG_NAME = 22;
+
 function groupHeaderHtml(group, isOpen) {
   const n = group.entries.length;
   return `
-    <button type="button" class="state-row-header" data-group="${escapeHtml(group.key)}"${group.stateName ? ` data-state="${escapeHtml(group.stateName)}"` : ''} aria-expanded="${isOpen}">
+    <button type="button" class="state-row-header${group.name.length > STATE_ROW_LONG_NAME ? ' is-long' : ''}" data-group="${escapeHtml(group.key)}"${group.stateName ? ` data-state="${escapeHtml(group.stateName)}"` : ''} aria-expanded="${isOpen}">
       <span class="state-row-chevron" aria-hidden="true">&#9656;</span>
       ${group.type ? typeIconHtml(group.type) : ''}
       ${group.status ? `<i class="dot dot-${group.status}" aria-hidden="true"></i>` : ''}
@@ -2940,15 +3240,55 @@ function eszStatusLabel(status) {
   return status === 'final' ? 'Final' : status === 'draft' ? 'Draft' : 'Not notified';
 }
 
+// Names longer than this wrap onto two smaller lines instead of truncating.
+const PA_CARD_LONG_NAME = 30;
+
+function formatAreaNumber(n) {
+  return n < 10 ? n.toFixed(1) : Math.round(n).toLocaleString();
+}
+
+// "A km²" or, with a mapped ESZ polygon, "A+B km²"; green when the area comes
+// from OSM, with a tooltip comparing it to the other known values.
+function areaHtml(entry, cls) {
+  if (!(entry.area > 0)) return '';
+  const esz = entry.osmEszAreaKm2 > 0 ? `+${formatAreaNumber(entry.osmEszAreaKm2)}` : '';
+  return `<span class="${cls}${entry.areaSource === 'osm' ? ' is-osm-area' : ''}" title="${escapeHtml(areaTooltip(entry))}">${formatAreaNumber(entry.area)}${esz} km&sup2;</span>`;
+}
+
+// Plain-text help for the area: where it comes from, and how the other known
+// values compare (Wikidata, Wikipedia; the gazette notifications give no
+// structured area) with their difference from the shown one.
+function areaTooltip(entry) {
+  const lines = [];
+  if (entry.areaSource === 'osm') lines.push(`Area from the OpenStreetMap boundary polygon (${formatAreaNumber(entry.osmAreaKm2)} km², largest linked feature).`);
+  else lines.push('No OpenStreetMap boundary is linked, so the Wikidata area is shown.');
+  if (entry.osmEszAreaKm2 > 0) lines.push(`+${formatAreaNumber(entry.osmEszAreaKm2)} km² is the area of the ESZ polygon(s) mapped in OpenStreetMap (as mapped; may overlap the PA).`);
+  const others = [['Wikidata', entry.wikidataArea], ['Wikipedia', entry.wikipediaAreaKm2]].filter(([, v]) => v > 0);
+  if (others.length) {
+    lines.push('Other sources:');
+    for (const [name, v] of others) {
+      if (entry.areaSource !== 'osm' && name === 'Wikidata') continue;
+      const diff = ((v - entry.area) / entry.area) * 100;
+      const cmp = Math.abs(diff) < 5 ? 'matches' : `${diff > 0 ? '+' : ''}${Math.round(diff)}%`;
+      lines.push(`  ${name}: ${formatAreaNumber(v)} km² (${cmp})`);
+    }
+    if (entry.wikidataArea > 0 && entry.wikipediaAreaKm2 > 0 && Math.abs(entry.wikidataArea - entry.wikipediaAreaKm2) / entry.wikipediaAreaKm2 >= 0.05) {
+      lines.push('Wikidata and Wikipedia disagree with each other.');
+    }
+  }
+  lines.push('Gazette notification areas are not yet captured.');
+  return lines.join('\n');
+}
+
 // One compact line per PA: type icon, name, area, ESZ status badge.
 function cardCompactInnerHtml(entry) {
   const type = entry.protectedAreaType || 'Unspecified type';
   const status = entry.eszStatus === 'final' || entry.eszStatus === 'draft' ? entry.eszStatus : 'none';
-  const area = entry.area > 0 ? `${entry.area < 10 ? entry.area.toFixed(1) : Math.round(entry.area).toLocaleString()} km&sup2;` : '';
+  const area = areaHtml(entry, 'pa-card-area');
   return `
     <span title="${escapeHtml(type)}">${typeIconHtml(type)}</span>
-    <span class="pa-card-name">${escapeHtml(entry.name || '')}</span>
-    <span class="pa-card-area">${area}</span>
+    <span class="pa-card-name${(entry.name || '').length > PA_CARD_LONG_NAME ? ' is-long' : ''}">${escapeHtml(entry.name || '')}</span>
+    ${area || '<span class="pa-card-area"></span>'}
     <span class="status-badge status-badge--${status}">${status === 'none' ? 'None' : eszStatusLabel(status)}</span>`;
 }
 
@@ -3053,7 +3393,7 @@ function archivePdfDoc(n) {
 function gazetteMapsPanelHtml(n, entry) {
   const archiveId = archiveIdFromLink(n.notificationArchiveLink);
   if (!archiveId) return '';
-  return `<div class="gazette-maps" hidden data-archive-id="${escapeHtml(archiveId)}" data-map-pages="${(n.gazetteMapPages || []).join(',')}" data-bbox="${(entry.allmapsBbox || []).join(',')}" data-overlay="${escapeHtml(entry.georefOverlay || '')}"></div>`;
+  return `<div class="gazette-maps" hidden data-archive-id="${escapeHtml(archiveId)}" data-pa-name="${escapeHtml(entry.name || '')}" data-map-pages="${(n.gazetteMapPages || []).join(',')}" data-bbox="${(entry.allmapsBbox || []).join(',')}" data-overlay="${escapeHtml(entry.georefOverlay || '')}"></div>`;
 }
 
 // archive.org's BookReader page image: displayable without CORS and without
@@ -3138,7 +3478,7 @@ function timelineItemHtml(n, entry, older, featured) {
   const gapLabel = older ? timeBetweenLabel(n.notificationDate, older.notificationDate) : null;
   const gap = older?.notificationDate === n.notificationDate ? null : gapLabel;
   return `
-    <li class="pa-notification-row pa-tl-item ${featured ? 'is-featured' : 'is-compact'}"${archiveId ? ` data-archive-id="${escapeHtml(archiveId)}" data-map-pages="${(n.gazetteMapPages || []).join(',')}"` : ''}>
+    <li class="pa-notification-row pa-tl-item ${featured ? 'is-featured' : 'is-compact'}" data-date="${escapeHtml(n.notificationDate || '')}"${archiveId ? ` data-archive-id="${escapeHtml(archiveId)}" data-pa-name="${escapeHtml(entry.name || '')}" data-map-pages="${(n.gazetteMapPages || []).join(',')}"` : ''}>
       <div class="pa-tl-card">
         ${archiveId ? timelineThumbHtml(n, archiveId) : `<span class="pa-tl-thumb pa-tl-thumb--none" aria-hidden="true">${ALERT_ICON}</span>`}
         <div class="pa-tl-head">
@@ -3200,14 +3540,13 @@ function selectTimelineTab(tl, key) {
     t.tabIndex = on ? 0 : -1;
   });
   tl.querySelectorAll('.pa-tl-panel').forEach((p) => { p.hidden = p.dataset.tab !== key; });
-  applyDefaultTimelineToggle(tl.closest('.pa-detail-content'));
 }
 
 // Tab clicks, and expanding a compact row (its chevron, or a click on its
 // header line outside links and buttons).
 function handleTimelineTabsClick(e) {
   const tab = e.target.closest('.pa-tl-tab');
-  if (tab) { selectTimelineTab(tab.closest('.pa-tl'), tab.dataset.tab); return true; }
+  if (tab) { tab.closest('.pa-detail-content').dataset.timelineTabTouched = 'true'; selectTimelineTab(tab.closest('.pa-tl'), tab.dataset.tab); return true; }
   const expand = e.target.closest('.pa-tl-expand')
     || (!e.target.closest('a, button') && e.target.closest('.pa-tl-item.is-compact:not(.is-expanded) .pa-tl-card, .pa-tl-item.is-compact .pa-tl-head'));
   if (!expand) return false;
@@ -3225,6 +3564,7 @@ function handleTimelineTabsKey(e) {
   if (!tab || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
   const tabs = [...tab.parentElement.querySelectorAll('.pa-tl-tab')];
   const next = tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+  tab.closest('.pa-detail-content').dataset.timelineTabTouched = 'true';
   selectTimelineTab(tab.closest('.pa-tl'), next.dataset.tab);
   next.focus();
   e.preventDefault();
@@ -3241,11 +3581,12 @@ const timelineMapLayers = new Map(); // archive id -> { layerId, layer, urls }
 
 const warpableGeorefs = (state) => [...state.allmaps.values()].filter(isWarpable);
 
-// Just above the gazette mosaic, itself just above the basemaps.
+// Just above the gazette mosaic, under every vector overlay. getStyle() leaves
+// custom layers (the mosaic is an Allmaps WarpedMapLayer) out of its list, so
+// the mosaic can't be looked up there; the first layer added after it, the
+// boundary corrections (see the load order in initMap), marks the spot.
 function timelineMapsBeforeId() {
-  const layers = map.getStyle().layers;
-  const i = layers.findIndex((l) => l.id === NOTIFICATION_MAPS_LAYER_ID);
-  return i >= 0 ? layers[i + 1]?.id : undefined;
+  return map.getLayer('ocean-fill') ? 'ocean-fill' : map.getStyle().layers.find((l) => l.id.startsWith('ibc-'))?.id;
 }
 
 function showTimelineMaps(archiveId, on) {
@@ -3306,13 +3647,34 @@ function syncTimelineSwitch(itemEl, state) {
   sw.title = `Show ${count} georeferenced map${count === 1 ? '' : 's'} from this gazette on the map`;
   if (itemEl.classList.contains('is-on')) showTimelineMaps(itemEl.dataset.archiveId, true);
   if (!wasWarpable) applyDefaultTimelineToggle(itemEl.closest('.pa-detail-content'));
+  syncGeorefFigure();
+  syncStatusBarRectified();
 }
 
+// Switches on the latest notification (by date, across the Final and Draft
+// tabs) that has a warpable georeferenced map, revealing its tab and row.
 function applyDefaultTimelineToggle(contentEl) {
   if (!contentEl || contentEl.dataset.timelineTouched) return;
   const items = [...contentEl.querySelectorAll('.pa-tl-item')];
-  const first = [...contentEl.querySelectorAll('.pa-tl-panel:not([hidden]) .pa-tl-item')].find((it) => it.dataset.warpable === 'true');
+  const first = items
+    .filter((it) => it.dataset.warpable === 'true')
+    .sort((a, b) => (b.dataset.date || '').localeCompare(a.dataset.date || ''))[0];
   items.forEach((it) => { if (it.classList.contains('is-on') !== (it === first)) setTimelineItemOn(it, it === first); });
+  if (!first) return;
+  const panel = first.closest('.pa-tl-panel');
+  if (panel?.hidden && !contentEl.dataset.timelineTabTouched) {
+    const tl = panel.closest('.pa-tl');
+    tl.querySelectorAll('.pa-tl-tab').forEach((t) => {
+      const on = t.dataset.tab === panel.dataset.tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    tl.querySelectorAll('.pa-tl-panel').forEach((p) => { p.hidden = p !== panel; });
+  }
+  if (first.classList.contains('is-compact') && !first.classList.contains('is-expanded')) {
+    first.classList.add('is-expanded');
+    first.querySelector('.pa-tl-expand')?.setAttribute('aria-expanded', 'true');
+  }
 }
 
 // A click on a row (outside its links and buttons) or its switch toggles it.
@@ -3912,7 +4274,6 @@ const isMapPage = (state, p) => state.allmaps.has(p.serviceId)
 
 const MARKER_ICON = '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
 // A simplified OpenStreetMap mark: a magnifier over a map sheet.
-const OSM_ICON = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6l5-2 6 2 5-2v8M3 6v14l5-2 3 1M8 4v14M14 6v5"/><circle cx="16.5" cy="16.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M19 19l2.5 2.5"/></svg>';
 
 // Allmaps can warp (and so view or tile) a map only from three control points.
 const isWarpable = (georef) => georef.gcps >= 3;
@@ -3927,7 +4288,6 @@ function gazetteThumbHtml(state, p, ignored, view) {
     const markerTitle = isWarpable(georef) ? `${gcpLabel}: view the georeferenced map in Allmaps` : `${gcpLabel} (3 needed to warp): continue in the Allmaps editor`;
     badge = `<span class="gazette-thumb-badge is-done">
         <a class="gazette-thumb-gcps" href="${escapeHtml(isWarpable(georef) ? allmapsViewerUrl(georef) : editorUrl)}" target="_blank" rel="noopener" title="${escapeHtml(markerTitle)}" aria-label="${escapeHtml(markerTitle)}">${MARKER_ICON}${georef.gcps}</a>
-        ${isWarpable(georef) ? `<button type="button" class="gazette-thumb-osm" data-gazette-action="osm" data-service-id="${escapeHtml(p.serviceId)}" aria-haspopup="menu" title="Edit OpenStreetMap over this map" aria-label="Edit OpenStreetMap over this map">${OSM_ICON}</button>` : ''}
       </span>`;
   } else {
     badge = '<span class="gazette-thumb-badge">Add Georeferencing</span>';
@@ -3977,7 +4337,9 @@ function renderGazetteMaps(el, state) {
     buttons.push('<button type="button" class="gazette-maps-btn" data-gazette-action="scan" title="Check every page for colour maps (slow: about a second a page)">Scan all pages</button>');
   }
   if (state.pages.length) {
-    buttons.push(`<button type="button" class="gazette-maps-btn" data-gazette-action="show-all" aria-pressed="${showAll}">${showAll ? 'Show maps only' : `Show all (${state.pages.length})`}</button>`);
+    const finder = el.dataset.finder === 'true';
+    const more = Math.max(0, state.pages.length - maps.length);
+    buttons.push(`<button type="button" class="gazette-maps-btn" data-gazette-action="show-all" aria-pressed="${showAll}">${showAll ? (finder ? 'Show fewer' : 'Show maps only') : (finder ? `Show more (${more} page${more === 1 ? '' : 's'})` : `Show all (${state.pages.length})`)}</button>`);
   }
   const shown = showAll ? state.pages : maps;
   const scrollLeft = el.querySelector('.gazette-thumbs')?.scrollLeft || 0;
@@ -4025,26 +4387,55 @@ function georefView(georef) {
   return { zoom, lat: (s + n) / 2, lon: (w + e) / 2 };
 }
 
-function idEditUrl(georef, tiles) {
-  const { zoom, lat, lon } = georefView(georef);
-  return `https://www.openstreetmap.org/edit?editor=id#map=${zoom}/${lat.toFixed(5)}/${lon.toFixed(5)}&background=custom:${encodeURIComponent(tiles)}`;
+// Prefilled changeset tags: what is being mapped and where it came from.
+function changesetTags(georef, ctx) {
+  const name = ctx?.paName || 'protected area';
+  const src = ['Gazette of India ESZ notification map'];
+  if (ctx?.archiveId) src.push(`https://archive.org/details/${ctx.archiveId}`);
+  src.push('georeferenced with Allmaps', `Survey of India Open Series Maps`);
+  return {
+    comment: `Add/update ${name} eco-sensitive zone boundary from Gazette of India notification map`,
+    source: src.join('; '),
+    hashtags: '#IndiaESZ',
+  };
 }
 
-async function openInJosm(georef) {
+function idEditUrl(georef, tiles, ctx, view) {
+  const { zoom, lat, lon } = view || georefView(georef);
+  const t = changesetTags(georef, ctx);
+  return `https://www.openstreetmap.org/edit?editor=id#map=${zoom}/${lat.toFixed(5)}/${lon.toFixed(5)}&background=custom:${encodeURIComponent(tiles)}&comment=${encodeURIComponent(t.comment)}&source=${encodeURIComponent(t.source)}&hashtags=${encodeURIComponent(t.hashtags)}`;
+}
+
+async function openInJosm(georefs, ctx, bounds, objectIds = []) {
   const rc = 'http://127.0.0.1:8111';
   const imagery = (title, tiles) => `${rc}/imagery?${new URLSearchParams({ title, type: 'tms', max_zoom: '19' })}&url=${encodeURIComponent(tiles.replace('{z}', '{zoom}'))}`;
-  const [w, s, e, n] = georef.bbox;
+  // Overpass answers 400 for an out-of-range box (a badly georeferenced map
+  // can span the globe), and a huge one is pointless: clip to the main map's
+  // view and keep the loaded area to about a degree.
+  const view = mapBoundsArray();
+  let [w, s, e, n] = [Math.max(bounds[0], view[0]), Math.max(bounds[1], view[1]), Math.min(bounds[2], view[2]), Math.min(bounds[3], view[3])];
+  if (!(w < e && s < n)) [w, s, e, n] = bounds;
+  const clampBox = ([a, b, c, d]) => [Math.max(-180, a), Math.max(-90, b), Math.min(180, c), Math.min(90, d)];
+  [w, s, e, n] = clampBox([w, s, e, n]);
+  if (e - w > 1) { const cx = (w + e) / 2; w = cx - 0.5; e = cx + 0.5; }
+  if (n - s > 1) { const cy = (s + n) / 2; s = cy - 0.5; n = cy + 0.5; }
   const pad = 0.01;
   const calls = [
-    imagery('Survey of India (indianopenmaps)', SOI_TILES_PNG),
-    imagery(`Allmaps gazette map ${georef.mapId}`, ALLMAPS_TILES(georef)),
+    imagery('Survey of India', SOI_TILES_PNG),
+    // JOSM fills the changeset source from the imagery layer titles.
+    ...georefs.map((g) => imagery(g.title || 'Gazette of India', ALLMAPS_TILES(g))),
   ];
-  // New data layer with every boundary=* / protect_class=* object in view,
-  // pulled from Overpass (JOSM's import command loads a URL as an OSM file).
-  const bb = [s - pad, w - pad, n + pad, e + pad].map((v) => v.toFixed(5)).join(',');
-  const query = `[out:xml][timeout:90];(nwr["boundary"](${bb});nwr["protect_class"](${bb}););(._;>;);out meta;`;
-  const overpass = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`;
-  calls.push(`${rc}/import?${new URLSearchParams({ url: overpass, new_layer: 'true', layer_name: 'OSM boundary / protect_class' })}`);
+  // The data layer comes from the main OSM API through JOSM itself, not
+  // Overpass (whose public servers are often at capacity): the PA's linked
+  // objects with their members, else everything in a small box around it.
+  const t = changesetTags(null, ctx);
+  const tagParams = { changeset_comment: t.comment, changeset_source: t.source, changeset_hashtags: t.hashtags };
+  if (objectIds.length) {
+    calls.push(`${rc}/load_object?${new URLSearchParams({ objects: objectIds.map(osmIdParam).join(','), new_layer: 'true', layer_name: 'OSM protected area', relation_members: 'true', ...tagParams })}`);
+  } else {
+    const cx = (w + e) / 2, cy = (s + n) / 2, r = 0.04;
+    calls.push(`${rc}/load_and_zoom?${new URLSearchParams({ left: cx - r, right: cx + r, bottom: cy - r, top: cy + r, new_layer: 'true', layer_name: 'OSM data', ...tagParams })}`);
+  }
   const zoom = `${rc}/zoom?${new URLSearchParams({ left: w - pad, right: e + pad, bottom: s - pad, top: n + pad })}`;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   try {
@@ -4064,6 +4455,435 @@ async function openInJosm(georef) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// OSM button on the PA's inset map (and a twin on the main map, which says
+// what to do while no PA is open). The menu links to the PA's OSM objects and
+// to iD / JOSM, and "Check for updates" pulls the current version of those
+// objects from Overpass -- or, when the PA has none linked, searches a box
+// around its location for the same wikidata tag, or protect_class plus a
+// fuzzy name match. The result replaces the OSM figure (or creates it) and is
+// outlined on the main map.
+const OSM_LOGO_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#7ebc6f" stroke="#2a2a2a" stroke-width="2"/><path d="M15.2 15.2 21 21" stroke="#2a2a2a" stroke-width="3.2" stroke-linecap="round"/><path d="M7 11.5c1.5-3 3-1 4-3.5s2 .5 3 1.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>';
+const OVERPASS_ENDPOINTS = ['https://overpass.kumi.systems/api', 'https://overpass-api.de/api'];
+const OSMTOGEOJSON_URL = 'https://cdn.jsdelivr.net/npm/osmtogeojson@3.0.0-beta.5/+esm';
+const OSM_API = 'https://api.openstreetmap.org/api/0.6';
+const OSM_LATEST_COLOR = '#d946ef';
+const OSM_SEARCH_PAD_DEG = 0.15;
+const latestOsm = new Map(); // paKey -> { fc, ids, fetchedAt, generated }
+
+function osmZoneOf(tags) {
+  if (String(tags.protect_class) === '1') return 'core-zone';
+  const text = [tags.name, tags['name:en'], tags.protection_title].filter(Boolean).join(' | ').toLowerCase();
+  if (text.includes('sensitive area')) return 'esa';
+  if (text.includes('sensitive zone') || text.includes('esz')) return 'esz';
+  if (text.includes('buffer') || text.includes('zone of influence')) return 'buffer';
+  return 'core';
+}
+
+const NAME_NOISE = /\b(national park|wildlife sanctuary|wild life sanctuary|sanctuary|wls|np|reserve|conservation|community|tiger|bird|protected area|eco[- ]?sensitive (zone|area)|esz|esa|buffer|zone of influence|forest|the)\b/g;
+const normName = (s) => String(s || '').toLowerCase().replace(NAME_NOISE, ' ').replace(/[^a-z0-9ऀ-ॿ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+function editDistance(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  }
+  return d[a.length][b.length];
+}
+// The PA's name plus its Wikidata label and aliases (English), so an OSM
+// object named after an older or alternative name still matches.
+const wikidataNamesCache = new Map();
+async function entryNames(entry) {
+  const names = new Set([entry.name].filter(Boolean));
+  if (entry.wikidataId) {
+    if (!wikidataNamesCache.has(entry.wikidataId)) {
+      try {
+        const res = await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${entry.wikidataId}&props=labels|aliases&languages=en&format=json&origin=*`, { signal: AbortSignal.timeout(10000) });
+        const ent = (await res.json()).entities?.[entry.wikidataId];
+        wikidataNamesCache.set(entry.wikidataId, [ent?.labels?.en?.value, ...(ent?.aliases?.en || []).map((a) => a.value)].filter(Boolean));
+      } catch { wikidataNamesCache.set(entry.wikidataId, []); }
+    }
+    wikidataNamesCache.get(entry.wikidataId).forEach((n) => names.add(n));
+  }
+  return [...names];
+}
+const matchesAnyName = (osmNames, names) => osmNames.some((o) => names.some((n) => fuzzyNameMatch(o, n)));
+
+function fuzzyNameMatch(a, b) {
+  const x = normName(a), y = normName(b);
+  if (!x || !y) return false;
+  if (x === y || x.includes(y) || y.includes(x)) return true;
+  return 1 - editDistance(x, y) / Math.max(x.length, y.length) >= 0.75;
+}
+
+async function overpassJson(query) {
+  let lastErr;
+  for (const ep of OVERPASS_ENDPOINTS) {
+    try {
+      const res = await fetch(`${ep}/interpreter`, { method: 'POST', body: new URLSearchParams({ data: query }), signal: AbortSignal.timeout(50000) });
+      if (res.ok) return await res.json();
+      lastErr = new Error(`Overpass answered ${res.status}`);
+    } catch (err) { lastErr = err; }
+  }
+  throw lastErr || new Error('Overpass unreachable');
+}
+
+function osmEntryCenter(entry) {
+  if (entry.coordinateLongitude != null) return [entry.coordinateLongitude, entry.coordinateLatitude];
+  const b = entry.osmFigureBbox || entry.allmapsBbox;
+  return b ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] : null;
+}
+
+// The current OSM objects of a PA as GeoJSON polygons/lines with `@id` and
+// `zone` properties; `searched` says they were found by search, not by link.
+async function fetchLatestOsm(entry) {
+  const linked = paOsmIds(entry.paKey, null).concat(entry.osmCoreIds || []);
+  const ids = [...new Set(linked)].map((id) => id.split('/')).filter(([k, n]) => (k === 'way' || k === 'relation') && /^\d+$/.test(n));
+  let query;
+  let searched = false;
+  let data;
+  if (ids.length) {
+    // Known objects: the main OSM API's /full endpoint (the object plus its
+    // member ways and nodes), far quicker than an Overpass query. Overpass
+    // is the fallback if the API fails.
+    try {
+      const parts = await Promise.all(ids.map(async ([kind, n]) => {
+        const res = await fetch(`${OSM_API}/${kind}/${n}/full.json`, { signal: AbortSignal.timeout(30000) });
+        if (!res.ok) throw new Error(`OSM API answered ${res.status} for ${kind}/${n}`);
+        return (await res.json()).elements || [];
+      }));
+      const seen = new Set();
+      data = { elements: parts.flat().filter((el) => !seen.has(`${el.type}/${el.id}`) && seen.add(`${el.type}/${el.id}`)) };
+    } catch (err) {
+      console.warn('OSM API fetch failed, falling back to Overpass:', err);
+      const byKind = (k) => ids.filter(([kind]) => kind === k).map(([, n]) => n).join(',');
+      query = `[out:json][timeout:40];(${byKind('way') ? `way(id:${byKind('way')});` : ''}${byKind('relation') ? `relation(id:${byKind('relation')});` : ''});out geom;`;
+    }
+  } else {
+    const c = osmEntryCenter(entry);
+    if (!c) throw new Error('No known location to search around');
+    searched = true;
+    const bb = [c[1] - OSM_SEARCH_PAD_DEG, c[0] - OSM_SEARCH_PAD_DEG, c[1] + OSM_SEARCH_PAD_DEG, c[0] + OSM_SEARCH_PAD_DEG].map((v) => v.toFixed(5)).join(',');
+    query = `[out:json][timeout:40];(${entry.wikidataId ? `nwr["wikidata"="${entry.wikidataId}"](${bb});` : ''}nwr["protect_class"]["name"](${bb});nwr["boundary"="protected_area"]["name"](${bb}););out geom;`;
+  }
+  data ||= await overpassJson(query);
+  let elements = data.elements || [];
+  if (searched) {
+    const names = await entryNames(entry);
+    elements = elements.filter((el) => el.type !== 'node' && el.tags && (
+      el.tags.wikidata === entry.wikidataId
+      || ((el.tags.protect_class || el.tags.boundary === 'protected_area') && matchesAnyName([el.tags.name, el.tags['name:en']], names))));
+  }
+  if (!elements.length) return { fc: { type: 'FeatureCollection', features: [] }, searched };
+  const { default: osmtogeojson } = await import(OSMTOGEOJSON_URL);
+  const gj = osmtogeojson({ ...data, elements });
+  const features = gj.features
+    .filter((f) => /Polygon|LineString/.test(f.geometry?.type) && /^(way|relation)\//.test(String(f.id)))
+    .map((f) => ({ ...f, properties: { ...f.properties, '@id': String(f.id), zone: osmZoneOf(f.properties || {}) } }));
+  return { fc: { type: 'FeatureCollection', features }, searched };
+}
+
+// The build-time data keeps no OSM version numbers, so "a different version"
+// means the boundary's extent no longer matches the cached bbox (or there was
+// no cached boundary at all).
+function osmDiffersFromCache(entry, fc) {
+  const cached = entry.osmBbox || entry.osmFigureBbox;
+  if (!cached) return true;
+  const own = new Set(paOsmIds(entry.paKey, null));
+  const mine = { type: 'FeatureCollection', features: fc.features.filter((f) => own.has(f.properties['@id'])) };
+  if (!mine.features.length) return true;
+  const b = fcBounds(mine);
+  return b.some((v, i) => Math.abs(v - cached[i]) > 1e-4);
+}
+
+// A changed boundary suggests the area was re-mapped, so also look for
+// objects that didn't exist before -- typically a newly drawn ESZ -- around
+// it: the PA's wikidata tag, or an ESZ/buffer-like title or name matching the
+// PA's. Overpass only; failure leaves the main result intact.
+async function fetchAdditionalOsm(entry, fc) {
+  const [w, s, e, n] = fcBounds(fc);
+  const px = Math.max(0.1, (e - w) * 0.5), py = Math.max(0.1, (n - s) * 0.5);
+  const bb = [s - py, w - px, n + py, e + px].map((v) => v.toFixed(5)).join(',');
+  const q = entry.wikidataId ? `nwr["wikidata"="${entry.wikidataId}"](${bb});` : '';
+  // Key-existence filters only (cheap on the server); the name test is below.
+  const data = await overpassJson(`[out:json][timeout:25];(${q}nwr["protection_title"](${bb});nwr["protect_class"]["name"](${bb}););out geom;`);
+  const esz = /sensitive|buffer|\besz\b|zone of influence/i;
+  const have = new Set(fc.features.map((f) => f.properties['@id']));
+  const names = await entryNames(entry);
+  const nameMatch = (el) => matchesAnyName([el.tags.name, el.tags['name:en']], names);
+  const isEszLike = (el) => esz.test(`${el.tags.name || ''} ${el.tags.protection_title || ''}`);
+  // Candidates: ESZ-like objects not already shown and not the ESZ of another
+  // PA, plus anything carrying this PA's wikidata tag. Names decide first;
+  // otherwise the shape must sit on this PA's boundary (see spatiallyRelated).
+  const elements = (data.elements || []).filter((el) => el.type !== 'node' && el.tags && !have.has(`${el.type}/${el.id}`)
+    && (el.tags.wikidata === entry.wikidataId || (isEszLike(el) && !osmIdToPaKey.has(`${el.type}/${el.id}`))));
+  if (!elements.length) return [];
+  const { default: osmtogeojson } = await import(OSMTOGEOJSON_URL);
+  const own = new Set(paOsmIds(entry.paKey, null));
+  const paShapes = fc.features.filter((f) => own.has(f.properties['@id']) && osmZoneOf(f.properties) === 'core');
+  const elById = new Map(elements.map((el) => [`${el.type}/${el.id}`, el]));
+  return osmtogeojson({ ...data, elements }).features
+    .filter((f) => /Polygon|LineString/.test(f.geometry?.type) && elById.has(String(f.id)))
+    .filter((f) => {
+      const el = elById.get(String(f.id));
+      return el.tags.wikidata === entry.wikidataId || (isEszLike(el) && (nameMatch(el) || spatiallyRelated(f, paShapes.length ? paShapes : fc.features)));
+    })
+    .map((f) => ({ ...f, properties: { ...f.properties, '@id': String(f.id), zone: osmZoneOf(f.properties || {}), matchedBy: 'search' } }));
+}
+
+// Spatial match for an ESZ-like candidate: it encloses at least half of the
+// PA boundary's vertices (a zone around the PA), or at least a fifth of those
+// vertices have a candidate vertex within ~50 m (a zone sharing its edge).
+function spatiallyRelated(candidate, paShapes) {
+  const ringsOf = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []).flat();
+  const rings = ringsOf(candidate.geometry);
+  if (!rings.length) return false;
+  const pa = paShapes.flatMap((f) => (f.geometry.type === 'LineString' ? f.geometry.coordinates : ringsOf(f.geometry).flat()));
+  if (!pa.length) return false;
+  const step = Math.max(1, Math.floor(pa.length / 200));
+  const sample = pa.filter((_, i) => i % step === 0);
+  const inRing = ([x, y], ring) => {
+    let inside = false;
+    for (let a = 0, b = ring.length - 1; a < ring.length; b = a++) {
+      const [xa, ya] = ring[a], [xb, yb] = ring[b];
+      if ((ya > y) !== (yb > y) && x < ((xb - xa) * (y - ya)) / (yb - ya) + xa) inside = !inside;
+    }
+    return inside;
+  };
+  const inside = sample.filter((pt) => rings.some((r) => inRing(pt, r))).length;
+  if (inside / sample.length >= 0.5) return true;
+  const cand = rings.flat();
+  const cstep = Math.max(1, Math.floor(cand.length / 400));
+  const cs = cand.filter((_, i) => i % cstep === 0);
+  const tol = 0.0005;
+  const near = sample.filter(([x, y]) => cs.some(([cx, cy]) => Math.abs(cx - x) < tol && Math.abs(cy - y) < tol)).length;
+  return near / sample.length >= 0.2;
+}
+
+function fcBounds(fc) {
+  let w = 180, s = 90, e = -180, n = -90;
+  const walk = (c) => { if (typeof c[0] === 'number') { w = Math.min(w, c[0]); e = Math.max(e, c[0]); s = Math.min(s, c[1]); n = Math.max(n, c[1]); } else c.forEach(walk); };
+  fc.features.forEach((f) => walk(f.geometry.coordinates));
+  return [w, s, e, n];
+}
+
+// ---- the latest shapes on the main map and the inset ----------------------
+function hideLatestOnMain() {
+  for (const id of ['osm-latest-line', 'osm-latest-casing']) if (map?.getLayer(id)) map.removeLayer(id);
+  if (map?.getSource('osm-latest')) map.removeSource('osm-latest');
+}
+function showLatestOnMain(fc) {
+  if (!map) return;
+  hideLatestOnMain();
+  map.addSource('osm-latest', { type: 'geojson', data: fc });
+  const before = map.getLayer('osm-pa-source-tag') ? 'osm-pa-source-tag' : undefined;
+  map.addLayer({ id: 'osm-latest-casing', type: 'line', source: 'osm-latest', layout: { 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 6, 'line-opacity': 0.9 } }, before);
+  map.addLayer({ id: 'osm-latest-line', type: 'line', source: 'osm-latest', layout: { 'line-join': 'round' }, paint: { 'line-color': OSM_LATEST_COLOR, 'line-width': 2.5 } }, before);
+}
+
+const FIGURE_TILE_LAYERS = ['esz', 'esz-line', 'pa', 'pa-line', 'core', 'hover-casing', 'hover-line'];
+function showLatestOnFigure(fc, { fit = true } = {}) {
+  const fig = figureMap;
+  if (!fig) return;
+  const apply = () => {
+    if (!fig.getSource('latest')) {
+      fig.addSource('latest', { type: 'geojson', data: fc });
+      const zoneIs = (...z) => ['match', ['get', 'zone'], z, true, false];
+      const before = 'frame-fill';
+      const L = (l) => fig.addLayer({ source: 'latest', ...l }, before);
+      L({ id: 'latest-esz', type: 'fill', filter: zoneIs('esz', 'esa', 'buffer'), paint: { 'fill-color': FIGURE_COLORS.esz, 'fill-opacity': 0.4 } });
+      L({ id: 'latest-esz-line', type: 'line', filter: zoneIs('esz', 'esa', 'buffer'), paint: { 'line-color': FIGURE_COLORS.esz, 'line-width': 1, 'line-dasharray': [3, 2] } });
+      L({ id: 'latest-pa', type: 'fill', filter: zoneIs('core'), paint: { 'fill-color': FIGURE_COLORS.pa, 'fill-opacity': 0.6 } });
+      L({ id: 'latest-pa-line', type: 'line', filter: zoneIs('core'), paint: { 'line-color': FIGURE_COLORS.core, 'line-width': 1.2 } });
+      L({ id: 'latest-core', type: 'fill', filter: zoneIs('core-zone'), paint: { 'fill-color': FIGURE_COLORS.core, 'fill-opacity': 0.9 } });
+      const none = ['in', ['get', '@id'], ['literal', hoveredOsmIds]];
+      L({ id: 'latest-hover-casing', type: 'line', filter: none, layout: { 'line-join': 'round' }, paint: { 'line-color': HIGHLIGHT_YELLOW, 'line-width': 5 } });
+      L({ id: 'latest-hover-line', type: 'line', filter: none, layout: { 'line-join': 'round' }, paint: { 'line-color': '#14532d', 'line-width': 2 } });
+      for (const id of FIGURE_TILE_LAYERS) if (fig.getLayer(id)) fig.setLayoutProperty(id, 'visibility', 'none');
+    } else {
+      fig.getSource('latest').setData(fc);
+    }
+    if (fit && fc.features.length) {
+      const [w, s, e, n] = fcBounds(fc);
+      fig._bbox = [w, s, e, n];
+      fig.fitBounds([[w, s], [e, n]], { padding: 12, duration: 0 });
+      refitWhenSized(fig, [[w, s], [e, n]], { padding: 12 });
+    }
+  };
+  if (fig.isStyleLoaded()) apply(); else fig.once('load', apply);
+}
+
+function applyLatestOsm(entry, rec, { fit = true } = {}) {
+  showLatestOnFigure(rec.fc, { fit });
+  showLatestOnMain(rec.fc);
+  const noteEl = detailPaneBodyEl.querySelector('.pa-figure-note');
+  if (noteEl) noteEl.textContent = `Latest OpenStreetMap data, fetched ${new Date(rec.fetchedAt).toLocaleString()}`;
+  detailPaneBodyEl.querySelector('.pa-figure')?.classList.remove('is-empty');
+}
+
+// ---- the menu --------------------------------------------------------------
+const osmObjHref = (id) => `https://www.openstreetmap.org/${id}`;
+const osmIdParam = (id) => { const [k, n] = id.split('/'); return `${k[0]}${n}`; };
+
+function paOsmMenuHtml(entry) {
+  const rec = latestOsm.get(entry.paKey);
+  const ids = [...new Set([...paOsmIds(entry.paKey, null), ...(entry.osmCoreIds || []), ...(rec?.fc.features.map((f) => f.properties['@id']) || [])])]
+    .filter((id) => /^(way|relation)\/\d+$/.test(id));
+  const t = changesetTags(null, { paName: entry.name });
+  const tagQs = `comment=${encodeURIComponent(t.comment)}&source=${encodeURIComponent(t.source)}&hashtags=${encodeURIComponent(t.hashtags)}`;
+  const c = osmEntryCenter(entry);
+  const maps = paGeoreferencedMaps(entry);
+  const ctx = { paName: entry.name, archiveId: maps[0]?.archiveId };
+  const view = mainMapView();
+  const idLinks = [
+    ...maps.map((m) => `<a role="menuitem" href="${escapeHtml(idEditUrl(m.georef, ALLMAPS_TILES(m.georef), { ...ctx, archiveId: m.archiveId }))}" target="_blank" rel="noopener">Edit using iD <small>over the georeferenced map: ${escapeHtml(m.label)}</small></a>`),
+    `<a role="menuitem" href="${escapeHtml(idEditUrl(null, SOI_TILES_URL, ctx, maps.length ? georefView(maps[0].georef) : view))}" target="_blank" rel="noopener">Edit using iD <small>over the Survey of India map</small></a>`,
+  ].join('');
+  const idUrl = ids.length
+    ? `https://www.openstreetmap.org/edit?editor=id#id=${ids.map(osmIdParam).join(',')}&${tagQs}`
+    : `https://www.openstreetmap.org/edit?editor=id#map=${c ? '13' : '5'}/${c ? c[1].toFixed(5) : '22'}/${c ? c[0].toFixed(5) : '79'}&${tagQs}`;
+  const links = ids.map((id) => `<a role="menuitem" href="${escapeHtml(osmObjHref(id))}" target="_blank" rel="noopener">View ${escapeHtml(id)} <small>on openstreetmap.org</small></a>`).join('');
+  return `
+    <div class="gazette-osm-menu-head">OpenStreetMap · ${escapeHtml(entry.name || '')}</div>
+    <a role="menuitem" href="${escapeHtml(idUrl)}" target="_blank" rel="noopener">Edit using iD <small>${ids.length ? 'the linked objects' : 'near its location, to draw a new boundary'}</small></a>
+    ${idLinks}
+    <button type="button" role="menuitem" data-josm>Edit using JOSM <small>${maps.length ? `${maps.length} georeferenced map${maps.length === 1 ? '' : 's'} + Survey of India + boundary/protect_class data` : 'Survey of India + boundary/protect_class data'}, via Remote Control</small></button>
+    ${links || '<small class="pa-osm-none">No OSM object is linked to this protected area yet.</small>'}
+    <button type="button" role="menuitem" data-check>Check for updates <small data-status>${ids.length ? 'Fetch the latest version of the linked shapes' : 'Search OSM near its location for a matching boundary'}</small></button>`;
+}
+
+function openInJosmForEntry(entry) {
+  const maps = paGeoreferencedMaps(entry);
+  const b = maps.length
+    ? [Math.min(...maps.map((m) => m.georef.bbox[0])), Math.min(...maps.map((m) => m.georef.bbox[1])), Math.max(...maps.map((m) => m.georef.bbox[2])), Math.max(...maps.map((m) => m.georef.bbox[3]))]
+    : mapBoundsArray();
+  const objectIds = paOsmIds(entry.paKey, null).filter((id) => /^(way|relation)\/\d+$/.test(id));
+  return openInJosm(maps.map((m) => m.georef), { paName: entry.name, archiveId: maps[0]?.archiveId }, b, objectIds);
+}
+
+const mapBoundsArray = () => { const b = map.getBounds(); return [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]; };
+function mainMapView() {
+  const c = map.getCenter();
+  return { zoom: Math.max(10, Math.min(17, Math.round(map.getZoom()))), lat: c.lat, lon: c.lng };
+}
+// Every warpable georeferenced gazette map of the PA that overlaps the main
+// map's current view (the gazettes' Allmaps lookups run when its detail opens).
+function paGeoreferencedMaps(entry) {
+  const [vw, vs, ve, vn] = mapBoundsArray();
+  const out = [];
+  for (const n of sortedNotifications(entry)) {
+    const archiveId = archiveIdFromLink(n.notificationArchiveLink);
+    const state = archiveId && gazetteStates.get(archiveId);
+    if (!state) continue;
+    for (const [serviceId, georef] of state.allmaps) {
+      if (!isWarpable(georef) || !georef.bbox) continue;
+      const [w, s, e, nn] = georef.bbox;
+      if (w > ve || e < vw || s > vn || nn < vs) continue;
+      const page = state.pages?.find((p) => p.serviceId === serviceId)?.page;
+      out.push({ georef: { ...georef, title: n.orderNumber ? `Gazette of India ${n.orderNumber}` : `Gazette of India ${formatNotificationDate(n.notificationDate)}` }, archiveId, label: `${formatNotificationDate(n.notificationDate)}${page ? `, page ${page}` : ''}` });
+    }
+  }
+  return out;
+}
+
+// "Check for updates" runs in the background: the menu closes at once, the
+// OSM buttons spin until it finishes, and the outcome is shown in the menu.
+const osmUpdating = new Set();
+const osmUpdateStatus = new Map();
+function setOsmSpinners() {
+  const busy = osmUpdating.has(openPaKey());
+  document.querySelectorAll('.pa-osm-btn').forEach((b) => b.classList.toggle('is-loading', busy));
+}
+async function runOsmUpdate(entry) {
+  if (osmUpdating.has(entry.paKey)) return;
+  osmUpdating.add(entry.paKey);
+  setOsmSpinners();
+  const plural = (k) => `${k} shape${k === 1 ? '' : 's'}`;
+  let message;
+  try {
+    const { fc, searched } = await fetchLatestOsm(entry);
+    if (!fc.features.length) {
+      message = searched ? 'Nothing in OSM matches this protected area near its location.' : 'OSM returned no geometry for the linked objects.';
+    } else {
+      // Show what the OSM API returned right away; the Overpass search for
+      // additional areas below is slow and can fail, so it never holds this up.
+      const generated = !figureHasOsm(entry);
+      const rec = { fc, fetchedAt: Date.now(), generated };
+      latestOsm.set(entry.paKey, rec);
+      const show = () => { if (openDetailKey === entry.paKey) applyLatestOsm(entry, rec, { fit: false }); };
+      if (openDetailKey === entry.paKey) {
+        applyLatestOsm(entry, rec);
+        if (generated && map) { const [w, s, e, n] = fcBounds(fc); map.fitBounds([[w, s], [e, n]], { padding: mapOverlayPadding(24), maxZoom: 14, duration: 600 }); }
+      }
+      message = `${searched ? 'Found' : 'Updated'} ${plural(fc.features.length)}; outlined on the map.`;
+      if (!searched && (osmDiffersFromCache(entry, fc) || !(entry.osmEszIds || []).length)) {
+        osmUpdateStatus.set(entry.paKey, `${message} Looking for additional areas (ESZ)…`);
+        try {
+          const more = await fetchAdditionalOsm(entry, fc);
+          if (more.length) { fc.features.push(...more); show(); }
+          message += more.length ? ` Also found ${more.length} additional area${more.length === 1 ? '' : 's'} (e.g. a new ESZ).` : ' No additional areas found.';
+        } catch {
+          message += ' The search for additional areas failed.';
+        }
+      }
+    }
+  } catch (err) {
+    message = `Couldn't fetch: ${err.message}`;
+  }
+  osmUpdating.delete(entry.paKey);
+  osmUpdateStatus.set(entry.paKey, message);
+  setOsmSpinners();
+}
+
+function openPaOsmMenu(btn, entry) {
+  const reopen = osmMenuEl?.dataset.mapId !== 'pa-osm' || osmMenuEl?.dataset.anchor !== (btn.className);
+  closeOsmMenu();
+  if (!reopen) return;
+  const menu = document.createElement('div');
+  menu.className = 'gazette-osm-menu';
+  menu.setAttribute('role', 'menu');
+  menu.dataset.mapId = 'pa-osm';
+  menu.dataset.anchor = btn.className;
+  if (!entry) {
+    menu.innerHTML = '<div class="gazette-osm-menu-head">OpenStreetMap</div><small class="pa-osm-none">Select a protected area to digitize</small>';
+  } else {
+    menu.innerHTML = paOsmMenuHtml(entry);
+    menu.querySelector('[data-josm]').addEventListener('click', () => { openInJosmForEntry(entry); closeOsmMenu(); });
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setTimeout(closeOsmMenu)));
+    const check = menu.querySelector('[data-check]');
+    const status = menu.querySelector('[data-status]');
+    if (osmUpdateStatus.has(entry.paKey)) status.textContent = osmUpdateStatus.get(entry.paKey);
+    if (osmUpdating.has(entry.paKey)) check.disabled = true;
+    check.addEventListener('click', () => { runOsmUpdate(entry); closeOsmMenu(); });
+  }
+  document.body.appendChild(menu);
+  const r = btn.getBoundingClientRect();
+  const mw = menu.offsetWidth;
+  const mh = menu.offsetHeight;
+  menu.style.left = `${Math.max(8, Math.min(r.right - mw, window.innerWidth - mw - 8))}px`;
+  menu.style.top = `${r.bottom + mh + 4 > window.innerHeight ? Math.max(8, r.top - mh - 4) : r.bottom + 4}px`;
+  osmMenuEl = menu;
+  document.addEventListener('pointerdown', onOsmMenuOutside, true);
+  document.addEventListener('keydown', onOsmMenuKey, true);
+  window.addEventListener('scroll', closeOsmMenu, true);
+}
+const figureHasOsm = (entry) => Boolean(entry.osmFigureBbox);
+
+class OsmDigitizeControl {
+  onAdd() {
+    const el = document.createElement('div');
+    el.className = 'maplibregl-ctrl maplibregl-ctrl-group';
+    el.innerHTML = `<button type="button" class="pa-osm-btn pa-osm-btn--main" title="Digitize in OpenStreetMap" aria-label="Digitize in OpenStreetMap">${OSM_LOGO_SVG}</button>`;
+    el.querySelector('button').addEventListener('click', (e) => {
+      const key = openPaKey();
+      openPaOsmMenu(e.currentTarget, key ? entryByPaKey.get(key) : null);
+    });
+    this.el = el;
+    return el;
+  }
+  onRemove() { this.el.remove(); }
+}
+
 let osmMenuEl = null;
 function closeOsmMenu() {
   osmMenuEl?.remove();
@@ -4072,36 +4892,8 @@ function closeOsmMenu() {
   document.removeEventListener('keydown', onOsmMenuKey, true);
   window.removeEventListener('scroll', closeOsmMenu, true);
 }
-function onOsmMenuOutside(e) { if (!osmMenuEl?.contains(e.target) && !e.target.closest('.gazette-thumb-osm')) closeOsmMenu(); }
+function onOsmMenuOutside(e) { if (!osmMenuEl?.contains(e.target) && !e.target.closest('.pa-osm-btn, .pa-allmaps-btn')) closeOsmMenu(); }
 function onOsmMenuKey(e) { if (e.key === 'Escape') closeOsmMenu(); }
-
-function openOsmMenu(btn, georef) {
-  const reopen = osmMenuEl?.dataset.mapId !== georef.mapId;
-  closeOsmMenu();
-  if (!reopen) return; // second click on the same button closes it
-  const menu = document.createElement('div');
-  menu.className = 'gazette-osm-menu';
-  menu.setAttribute('role', 'menu');
-  menu.dataset.mapId = georef.mapId;
-  menu.innerHTML = `
-    <div class="gazette-osm-menu-head">Edit OpenStreetMap</div>
-    <a role="menuitem" href="${escapeHtml(idEditUrl(georef, ALLMAPS_TILES(georef)))}" target="_blank" rel="noopener">Edit using iD <small>over the georeferenced map</small></a>
-    <a role="menuitem" href="${escapeHtml(idEditUrl(georef, SOI_TILES_URL))}" target="_blank" rel="noopener">Edit using iD <small>over the Survey of India map</small></a>
-    <button type="button" role="menuitem" data-josm>Edit using JOSM <small>both layers + boundary/protect_class data, via Remote Control</small></button>`;
-  menu.querySelector('[data-josm]').addEventListener('click', () => { openInJosm(georef); closeOsmMenu(); });
-  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setTimeout(closeOsmMenu)));
-  document.body.appendChild(menu);
-  const r = btn.getBoundingClientRect();
-  const mw = menu.offsetWidth;
-  const mh = menu.offsetHeight;
-  menu.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - mw - 8))}px`;
-  menu.style.top = `${r.bottom + mh + 4 > window.innerHeight ? Math.max(8, r.top - mh - 4) : r.bottom + 4}px`;
-  osmMenuEl = menu;
-  document.addEventListener('pointerdown', onOsmMenuOutside, true);
-  document.addEventListener('keydown', onOsmMenuKey, true);
-  window.addEventListener('scroll', closeOsmMenu, true);
-  menu.querySelector('[role="menuitem"]').focus({ preventScroll: true });
-}
 
 // Delegated handler for the "Find maps" row action and the panel buttons.
 function handleGazetteMapsClick(e) {
@@ -4125,10 +4917,6 @@ function handleGazetteMapsClick(e) {
   const state = gazetteStates.get(panel.dataset.archiveId);
   if (!state) return true;
   if (btn.dataset.gazetteAction === 'scan') scanGazette(state);
-  if (btn.dataset.gazetteAction === 'osm') {
-    const georef = state.allmaps.get(btn.dataset.serviceId);
-    if (georef) openOsmMenu(btn, georef);
-  }
   if (btn.dataset.gazetteAction === 'show-all') {
     panel.dataset.showAll = panel.dataset.showAll === 'true' ? 'false' : 'true';
     renderGazetteMaps(panel, state);
@@ -4143,221 +4931,744 @@ function handleGazetteMapsClick(e) {
 
 // Simplified marks in each project's own colours, greyed by CSS when the PA
 // has no item there.
-const BRAND_LOGO = {
-  osm: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="#7ebc6f" stroke="#3f6b35" stroke-width="1.6"/><path d="M5.6 12.6 8.4 8l2.2 2.8 1.6-1.6 2.6 3.4z" fill="#fff"/><path d="m15.6 15.6 5.6 5.6" stroke="#3f6b35" stroke-width="2.8" stroke-linecap="round"/></svg>',
-  wikidata: '<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(1.6 5)"><rect width="1.3" height="14" fill="#990000"/><rect x="2" width="2.8" height="14" fill="#990000"/><rect x="5.6" width="2.8" height="14" fill="#339966"/><rect x="9.2" width="1.3" height="14" fill="#339966"/><rect x="11.3" width="1.3" height="14" fill="#006699"/><rect x="13.4" width="2.8" height="14" fill="#006699"/><rect x="17" width="1.3" height="14" fill="#006699"/></g></svg>',
-  wikipedia: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#f8f9fa" stroke="#72777d" stroke-width="1.3"/><text x="12" y="16.6" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="13.5" fill="#202122">W</text></svg>',
+// The projects' original logos (Wikimedia Commons SVGs in assets/logos/).
+const WIKI_LOGO_FILE = {
+  wikidata: 'Wikidata-logo.svg',
+  wikipedia: 'Wikipedia-logo-v2.svg',
+  wikivoyage: 'Wikivoyage-Logo-v3-icon.svg',
+  commons: 'Commons-logo.svg',
 };
+const wikiLogoImg = (key) => `<img class="pa-wiki-logo pa-wiki-logo--${key}" src="assets/logos/${WIKI_LOGO_FILE[key]}" alt="" />`;
 
-// One button per project. A missing one keeps its place, greyed, and
-// clicking it explains how to add the PA there.
-function paLinkItems(entry) {
-  const name = entry.name || '';
-  const osmId = entryOsmFeatureId(entry);
-  const qid = entry.wikidataId && /^Q\d+$/.test(entry.wikidataId) ? entry.wikidataId : null;
-  const link = (href, label) => `<a href="${escapeHtml(href)}" target="_blank" rel="noopener">${label}</a>`;
-  return [
-    {
-      key: 'osm',
-      label: 'OpenStreetMap',
-      href: osmId ? `https://www.openstreetmap.org/${osmId}` : null,
-      help: `No OpenStreetMap boundary is linked to this protected area yet. ${qid
-        ? `Find its boundary on OpenStreetMap and tag it <code>wikidata=${qid}</code>, or trace it from a georeferenced gazette map below.`
-        : 'Once it has a Wikidata item, tag its OpenStreetMap boundary with that item\'s ID.'} ${link(`https://www.openstreetmap.org/search?query=${encodeURIComponent(name)}`, 'Search OpenStreetMap')}`,
-    },
-    {
-      key: 'wikidata',
-      label: 'Wikidata',
-      href: entry.wikidataUrl || null,
-      help: `No Wikidata item is matched to this protected area. Search Wikidata for an existing item, or create one (instance of a protected area type, located in ${escapeHtml(stateAsString(entry.state) || 'its state')}). ${link(`https://www.wikidata.org/w/index.php?search=${encodeURIComponent(name)}`, 'Search Wikidata')}`,
-    },
-    {
-      key: 'wikipedia',
-      label: 'Wikipedia',
-      href: entry.enwikiUrl || null,
-      help: `No English Wikipedia article is linked to this protected area. If one exists, add it to the Wikidata item's sitelinks${qid ? '' : ' (once the item exists)'}; otherwise, start one. ${link(guessedWikipediaUrl(name), 'Find or start the article')}${qid ? ` &middot; ${link(`https://www.wikidata.org/wiki/${qid}`, 'Add the sitelink')}` : ''}`,
-    },
-  ];
-}
-
-function paLinkButtonsHtml(entry) {
-  const buttons = paLinkItems(entry).map((item) => (item.href
-    ? `<a class="pa-link-btn pa-link-btn--${item.key}" href="${escapeHtml(item.href)}" target="_blank" rel="noopener" title="View on ${item.label}">${BRAND_LOGO[item.key]}<span>${item.label}</span></a>`
-    : `<button type="button" class="pa-link-btn pa-link-btn--${item.key} is-missing" data-link-help="${item.key}" aria-expanded="false" aria-controls="pa-link-help" title="Not on ${item.label} yet: how to add it">${BRAND_LOGO[item.key]}<span>${item.label}</span></button>`)).join('');
-  return `<div class="pa-links">${buttons}</div><div class="pa-link-help" id="pa-link-help" role="status" hidden></div>`;
-}
-
-// Clicking a missing project's button toggles its how-to below the row.
-function handleLinkHelpClick(e) {
-  const btn = e.target.closest('[data-link-help]');
-  if (!btn) return false;
-  const contentEl = btn.closest('.pa-detail-content');
-  const helpEl = contentEl.querySelector('.pa-link-help');
-  const open = btn.getAttribute('aria-expanded') !== 'true';
-  contentEl.querySelectorAll('[data-link-help]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
-  btn.setAttribute('aria-expanded', String(open));
-  helpEl.hidden = !open;
-  if (open) {
-    const item = paLinkItems(entryByPaKey.get(openDetailKey)).find((i) => i.key === btn.dataset.linkHelp);
-    helpEl.innerHTML = item.help;
-  }
-  return true;
-}
-
-function eszStatusHtml(entry) {
+function eszStatusLinkHtml(entry) {
   const status = entry.eszStatus === 'final' || entry.eszStatus === 'draft' ? entry.eszStatus : 'unknown';
   const label = { final: 'Final', draft: 'Draft', unknown: 'Unknown' }[status];
   const wanted = status === 'final' ? ['Final', 'Amendment'] : ['Draft'];
   const n = status === 'unknown' ? null : sortedNotifications(entry).find((x) => wanted.includes(x.notificationStatus) && x.notificationPdfLink);
   const inner = `<span class="pa-esz-status-key">ESZ Status</span><span class="status-badge status-badge--${status === 'unknown' ? 'none' : status}">${label}</span>`;
-  const statusHtml = n
+  return n
     ? `<a class="pa-esz-status" href="${escapeHtml(n.notificationPdfLink)}" target="_blank" rel="noopener" title="Open the ${escapeHtml(notificationTypeLabel(n.notificationStatus))} of ${escapeHtml(formatNotificationDate(n.notificationDate))} (MoEF PDF)">${inner}${DOC_ICON.pdf}</a>`
     : `<span class="pa-esz-status" title="${status === 'unknown' ? 'No ESZ notification on record' : 'No MoEF PDF on record'}">${inner}</span>`;
+}
+
+function eszStatusHtml(entry) {
   const osmId = entryOsmFeatureId(entry);
   const boundary = osmId
     ? `<a class="pa-boundary-link" href="${escapeHtml(osmBoundaryHref(osmId))}" target="_blank" rel="noopener" title="The protected area's boundary in ${osmId.startsWith('relation/') ? 'amche-atlas' : 'OpenStreetMap'}">${DOC_ICON.layers}Boundary data</a>`
     : `<span class="pa-boundary-link is-disabled" title="No mapped boundary in OpenStreetMap yet">${DOC_ICON.layers}No boundary data</span>`;
-  const area = entry.area > 0 ? `<span class="pa-detail-area">${entry.area < 10 ? entry.area.toFixed(1) : Math.round(entry.area).toLocaleString()} km&sup2;</span>` : '';
-  return `<div class="pa-esz-row">${statusHtml}${area}${boundary}</div>`;
+  const area = areaHtml(entry, 'pa-detail-area');
+  return `<div class="pa-esz-row">${area}${boundary}</div>`;
+}
+
+// ---------------------------------------------------------------------------
+// "How to map" guide. With a PA entry every link, tag and changeset value is
+// specific to it; without one (the header modal) it's the generic workflow.
+function howToTagsets(entry) {
+  const name = entry?.name || '<protected area name>';
+  const type = entry?.protectedAreaType;
+  const cls = type === 'National Park' ? '2' : (type === 'Wildlife Sanctuary' || type === 'Bird Sanctuary') ? '4' : '<2 | 4>';
+  const title = type === 'National Park' ? 'National Park' : type === 'Wildlife Sanctuary' ? 'Wildlife Sanctuary' : type === 'Bird Sanctuary' ? 'Bird Sanctuary' : type === 'Tiger Reserve' ? 'Tiger Reserve' : '<National Park | Wildlife Sanctuary>';
+  const wd = entry?.wikidataId ? [`wikidata=${entry.wikidataId}`] : ['wikidata=<Q-id>'];
+  return [
+    { label: 'Protected area', tags: ['boundary=protected_area', `protect_class=${cls}`, `protection_title=${title}`, `name=${name}`, ...wd, 'source=Gazette of India'] },
+    { label: 'Core zone', tags: ['boundary=protected_area', 'protect_class=1', 'protection_title=Core Zone', `name=${name} Core Zone`, 'source=Gazette of India'] },
+    { label: 'Eco-Sensitive Zone (ESZ)', tags: ['boundary=protected_area', 'protect_class=6', 'protection_title=Eco-sensitive Zone', `name=${name} Eco-sensitive Zone`, 'source=Gazette of India'] },
+  ];
+}
+
+function howToMapHtml(entry) {
+  const a = (href, text) => `<a href="${escapeHtml(href)}" target="_blank" rel="noopener">${text}</a>`;
+  const name = entry?.name;
+  const ctxNote = name ? ` for <strong>${escapeHtml(name)}</strong>` : '';
+
+  // Step 1: this PA's notifications on archive.org, else a search for its name.
+  const archived = entry ? sortedNotifications(entry).filter((n) => archiveIdFromLink(n.notificationArchiveLink)) : [];
+  const gazettes = [...new Map(archived.map((n) => [archiveIdFromLink(n.notificationArchiveLink), n])).entries()];
+  const searchUrl = `https://archive.org/details/gazetteofindia?${new URLSearchParams({ tab: 'collection', query: `${name || 'MAP OF'} ECO-SENSITIVE ZONE`, sin: 'TXT' })}`;
+  const step1 = entry
+    ? `<p>${gazettes.length
+        ? `${escapeHtml(name)}'s notification${gazettes.length > 1 ? 's are' : ' is'} already on archive.org. Find the page with the boundary map and coordinate table:`
+        : `No archive.org copy of ${escapeHtml(name)}'s notification is linked yet. ${a(searchUrl, 'Search the Gazette of India collection')} for it, or open the row's archive search in the timeline below.`}</p>
+       ${gazettes.length ? `<ul>${gazettes.map(([id, n]) => `<li>${a(n.notificationArchiveLink, `${escapeHtml(notificationTypeLabel(n.notificationStatus))}, ${escapeHtml(formatNotificationDate(n.notificationDate))}`)}${n.gazetteMapPages?.length ? ` (likely map page${n.gazetteMapPages.length > 1 ? 's' : ''} ${n.gazetteMapPages.join(', ')})` : ''}</li>`).join('')}</ul>` : ''}`
+    : `<p>Every Gazette of India issue is mirrored on the Internet Archive. ${a(searchUrl, 'Search the collection for "MAP OF ECO-SENSITIVE ZONE"')} and find the notification for your protected area. The dashboard links each notification's archive copy in its timeline.</p>`;
+
+  // Step 2: Allmaps editor on this PA's gazette(s), over the SOI basemap.
+  const editorLink = (id) => `https://editor.allmaps.org/images?${new URLSearchParams({ url: `https://iiif.archive.org/iiif/${id}/manifest.json`, 'bg-preset': 'osm', 'bg-url': ALLMAPS_BG_URL })}`;
+  const step2 = `<p>Open the gazette in the ${a('https://editor.allmaps.org', 'Allmaps Editor')} through its IIIF manifest (<code>https://iiif.archive.org/iiif/{identifier}/manifest.json</code>). ${entry ? 'The timeline below opens the right page for you.' : 'The dashboard\'s gazette panel opens the right page for you.'}</p>
+    ${gazettes.length ? `<ul>${gazettes.map(([id, n]) => `<li>${a(editorLink(id), `Georeference ${escapeHtml(formatNotificationDate(n.notificationDate))} gazette in Allmaps`)}</li>`).join('')}</ul>` : ''}
+    <ul>
+      <li>Use <strong>Survey of India 1:50,000</strong> as the reference: <code>${escapeHtml(ALLMAPS_BG_URL)}</code></li>
+      <li>Add at least 3 control points, spread far apart, from the map's coordinate ticks/table or clear features (rivers, roads, junctions).</li>
+      <li>Check the result on the Results tab and adjust until the maps line up.</li>
+    </ul>`;
+
+  // Step 3: edit the PA's existing boundary, or start one near it.
+  const ctx = { paName: name, archiveId: gazettes[0]?.[0] };
+  const t = changesetTags(null, ctx);
+  const tagQs = `comment=${encodeURIComponent(t.comment)}&source=${encodeURIComponent(t.source)}&hashtags=${encodeURIComponent(t.hashtags)}`;
+  const osmId = entry ? entryOsmFeatureId(entry) : null;
+  const bb = entry?.allmapsBbox;
+  let osmLinks = '';
+  if (osmId) {
+    const [kind, id] = osmId.split('/');
+    osmLinks = `<li>${a(`https://www.openstreetmap.org/edit?editor=id#id=${kind[0]}${id}&${tagQs}`, 'Edit the existing boundary in iD')} (${a(`https://www.openstreetmap.org/${osmId}`, osmId)} on openstreetmap.org)</li>`;
+  } else if (entry) {
+    const view = bb?.length === 4 ? `#map=11/${((bb[1] + bb[3]) / 2).toFixed(4)}/${((bb[0] + bb[2]) / 2).toFixed(4)}&` : '#';
+    osmLinks = `<li>No boundary is mapped for ${escapeHtml(name)} yet. ${a(`https://www.openstreetmap.org/edit?editor=id${view}${tagQs}`, 'Open iD near it')} and draw a new area.</li>`;
+  }
+  // ESZ polygons already in OSM whose protection_title isn't the standard one,
+  // each with a Level0 text-editor link to fix it.
+  const ESZ_TITLE = 'Eco-sensitive Zone';
+  const issues = Object.entries(entry?.osmEszTitles || {}).filter(([, title]) => title !== ESZ_TITLE);
+  const issuesHtml = issues.length ? `<div class="howto-issues"><strong>Detected issues in OpenStreetMap</strong><ul>${issues.map(([id, title]) => {
+    const [kind, num] = id.split('/');
+    return `<li>${a(`https://www.openstreetmap.org/${id}`, escapeHtml(id))}: ${title ? `<code>protection_title=${escapeHtml(title)}</code>` : 'no <code>protection_title</code>'}.
+      ${a(`https://level0.osmz.ru/?url=${kind[0]}${num}`, 'Fix in Level0')}: set <code>protection_title=${ESZ_TITLE}</code></li>`;
+  }).join('')}</ul></div>` : '';
+  const step3 = `<p>On a georeferenced gazette page in the timeline${ctxNote}, use the OSM button on the protected area's inset map to open <strong>iD</strong> or <strong>JOSM</strong> with its georeferenced gazette maps and the Survey of India layers loaded.
+      Trace the boundary and tag it. The changeset comment and source are prefilled; keep them accurate.</p>
+    ${osmLinks ? `<ul>${osmLinks}</ul>` : ''}
+    ${issuesHtml}
+    <p class="howto-tags-intro">Suggested tags${entry ? ' for this protected area' : ' (replace the &lt;placeholders&gt;)'}. <strong>Copy</strong> puts them on the clipboard for JOSM's tag editor (text view) or iD's text tag view.
+      <strong>Send to JOSM</strong> adds them to the selected object through Remote Control.</p>
+    <div class="howto-tagsets">${howToTagsets(entry).map((set) => `
+      <div class="howto-tagset">
+        <div class="howto-tagset-head"><strong>${set.label}</strong>
+          <span><button type="button" class="btn howto-copy" data-copy>Copy</button> <button type="button" class="btn howto-copy" data-josm-tags>Send to JOSM</button></span></div>
+        <pre>${escapeHtml(set.tags.join('\n'))}</pre>
+      </div>`).join('')}</div>
+    <p class="howto-tags-note">The dashboard recognises an ESZ by "Eco-sensitive Zone" (any capitalisation) in the name or <code>protection_title</code>, so keep that wording. The core zone tags are a suggestion; check the
+      ${a('https://wiki.openstreetmap.org/wiki/Key:protect_class', 'protect_class wiki')} and local practice.</p>`;
+
+  // Checklist: with a PA, steps already done show ticked and collapsed.
+  const done = entry ? [
+    gazettes.length > 0,
+    entry.notifications.some((n) => n.georeferencedMaps > 0),
+    (entry.osmEszIds || []).length > 0 && !issues.length,
+  ] : [false, false, false];
+  const doneNote = [
+    'Notification found on archive.org',
+    'Gazette map georeferenced in Allmaps',
+    'ESZ boundary mapped in OpenStreetMap',
+  ];
+  const step = (i, title, body) => `<li class="howto-step${done[i] ? ' is-done' : ''}" data-step="${i}"><details${done[i] ? '' : ' open'}>
+        <summary><span class="howto-check" aria-hidden="true">${done[i] ? '&#10003;' : ''}</span><span class="howto-step-title">${title}</span>${done[i] ? `<span class="howto-done-note">${doneNote[i]}</span>` : ''}</summary>
+        <div class="howto-step-body">${body}</div></details></li>`;
+  return `<ol class="howto-steps"${gazettes.length ? ` data-gazettes="${gazettes.map(([id]) => escapeHtml(id)).join(',')}"` : ''}>
+      ${step(0, 'Digitize the notification using archive.org', step1)}
+      ${step(1, 'Find and georeference the map using Allmaps with a Survey of India reference', step2)}
+      ${step(2, 'Digitize the protected area boundaries in high resolution with OpenStreetMap', step3)}
+    </ol>
+    <h3 class="howto-sub">Tutorials &amp; references</h3>
+    <ul class="howto-links">
+      <li>${a('https://editor.allmaps.org', 'Allmaps Editor')} and ${a('https://allmaps.org/', 'Allmaps documentation')}</li>
+      <li>${a('https://wiki.openstreetmap.org/wiki/Beginners%27_guide', 'OpenStreetMap beginners\' guide')} and ${a('https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dprotected_area', 'protected area tagging')}</li>
+      <li>${a('https://josm.openstreetmap.de/wiki/Help', 'JOSM help')} (enable Remote Control in Preferences to use the JOSM buttons)</li>
+    </ul>`;
+}
+
+// The build-time data lags Allmaps by up to a week, so ask Allmaps live
+// whether any of the PA's gazettes has a georeferenced map and tick step 2.
+function hydrateHowTo(root) {
+  const list = root.querySelector('.howto-steps[data-gazettes]');
+  const li = list?.querySelector('[data-step="1"]');
+  if (!li || li.classList.contains('is-done')) return;
+  for (const id of list.dataset.gazettes.split(',')) {
+    const state = gazetteState(id, []);
+    loadGazettePages(state).then(() => {
+      if (!li.isConnected || li.classList.contains('is-done')) return;
+      if (![...state.allmaps.values()].some(isWarpable)) return;
+      li.classList.add('is-done');
+      li.querySelector('.howto-check').innerHTML = '&#10003;';
+      li.querySelector('summary').insertAdjacentHTML('beforeend', '<span class="howto-done-note">Gazette map georeferenced in Allmaps</span>');
+      li.querySelector('details').open = false;
+    });
+  }
 }
 
 function detailBodyHtml(entry) {
   return `
-    ${paLinkButtonsHtml(entry)}
-    <div class="pa-banner" hidden aria-roledescription="carousel" aria-label="Photos of ${escapeHtml(entry.name || 'this protected area')}">
-      <div class="pa-banner-track"></div>
-      <button type="button" class="pa-banner-nav pa-banner-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-      <button type="button" class="pa-banner-nav pa-banner-next" aria-label="Next photo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
-      <div class="pa-banner-foot"><span class="pa-banner-dots"></span><a class="pa-banner-credit" hidden target="_blank" rel="noopener">Add photos</a></div>
-    </div>
+    ${heroHtml(entry)}
     ${eszStatusHtml(entry)}
     <section class="pa-detail-section">
       <h4 class="pa-section-heading"><a href="https://www.moef.gov.in/esz-notifications" target="_blank" rel="noopener">ESZ notification timeline</a></h4>
       ${notificationTimelineHtml(entry)}
     </section>
-    ${entry.enwikiUrl ? `<section class="pa-detail-section pa-detail-wiki">
-      <h4 class="pa-section-heading">Wikipedia</h4>
-      <p class="pa-detail-excerpt">Loading Wikipedia summary&hellip;</p>
-    </section>` : ''}`;
+    <section class="pa-detail-section pa-detail-howto">
+      <details>
+        <summary class="pa-section-heading">How to map ${escapeHtml(entry.name || 'this protected area')}</summary>
+        <div class="howto-body">${howToMapHtml(entry)}</div>
+      </details>
+    </section>`;
 }
 
 // ---------------------------------------------------------------------------
-// Photo banner: Wikidata's image/banner, the Wikipedia lead image and the
-// Commons category, cross-fading every BANNER_INTERVAL_MS. Hovering or
-// focusing it pauses; arrows, dots and the keyboard browse by hand. Slides
-// arrive one source at a time, so they're appended as they come.
-const BANNER_INTERVAL_MS = 5000;
-const BANNER_IMAGE_WIDTH = 800;
-const bannerControllers = new WeakMap(); // .pa-detail-content -> controller
+// Card header ("hero"): the PA's name over a slideshow of its Wikimedia
+// Commons photos (photo-backdrop.js, a jQuery plugin loaded in index.html),
+// its Hindi label and Wikivoyage guide from Wikidata, a two-line Wikipedia
+// preview that expands, and on the side a figure-ground map of its OSM
+// boundary (core / protected area / ESZ, with OSM-calculated areas) with an
+// inset locator showing its state and position in India.
+const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
+const HERO_PHOTO_WIDTH = 1200;
+const FIGURE_COLORS = { ground: '#f1ebd9', esz: '#e08a2e', pa: '#2f8f6b', core: '#0f4d33' };
 
-// Same file, different URL shapes (Special:FilePath, upload thumbs): key by
-// the File: page name.
-function commonsFileKey(url) {
-  const page = commonsFilePageUrl(url) || '';
-  try { return decodeURIComponent(page.split('/').pop()).replace(/_/g, ' ').toLowerCase(); } catch { return page; }
+// One Wikidata call per PA, cached: Hindi label, Wikivoyage article and the
+// Commons category (P373).
+const wikidataExtrasCache = new Map();
+async function fetchWikidataExtras(wikidataId) {
+  if (wikidataExtrasCache.has(wikidataId)) return wikidataExtrasCache.get(wikidataId);
+  const extras = { hindi: null, voyageUrl: null, category: null };
+  try {
+    const params = new URLSearchParams({ action: 'wbgetentities', ids: wikidataId, props: 'labels|sitelinks|claims', languages: 'hi', sitefilter: 'enwikivoyage', format: 'json', origin: '*' });
+    const res = await fetch(`${WIKIDATA_API}?${params}`);
+    if (res.ok) {
+      const item = (await res.json()).entities?.[wikidataId];
+      extras.hindi = item?.labels?.hi?.value ?? null;
+      const voyage = item?.sitelinks?.enwikivoyage?.title;
+      if (voyage) extras.voyageUrl = `https://en.wikivoyage.org/wiki/${encodeURIComponent(voyage.replace(/ /g, '_'))}`;
+      extras.category = item?.claims?.P373?.[0]?.mainsnak?.datavalue?.value ?? null;
+    }
+  } catch { /* leave the extras empty */ }
+  wikidataExtrasCache.set(wikidataId, extras);
+  return extras;
 }
 
-function initBanner(contentEl, entry) {
-  const el = contentEl.querySelector('.pa-banner');
-  const track = el.querySelector('.pa-banner-track');
-  const dots = el.querySelector('.pa-banner-dots');
-  const slides = [];
-  const seen = new Set();
-  let index = 0;
-  let timer = null;
-  let paused = false;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const formatHeroKm2 = (km2) => `${km2.toLocaleString(undefined, { maximumFractionDigits: km2 < 10 ? 2 : 1 })} km²`;
 
-  const show = (i) => {
-    if (!slides.length) return;
-    index = (i + slides.length) % slides.length;
-    slides.forEach((s, j) => {
-      const active = j === index;
-      s.classList.toggle('is-active', active);
-      s.setAttribute('aria-hidden', String(!active));
-      s.tabIndex = active ? 0 : -1;
-    });
-    dots.querySelectorAll('button').forEach((d, j) => d.setAttribute('aria-current', String(j === index)));
-  };
-  const stop = () => { clearInterval(timer); timer = null; };
-  const start = () => {
-    stop();
-    if (slides.length < 2 || reducedMotion) return;
-    timer = setInterval(() => {
-      if (!el.isConnected) { stop(); return; }
-      if (!paused && !document.hidden) show(index + 1);
-    }, BANNER_INTERVAL_MS);
-  };
-  const go = (i) => { show(i); start(); }; // manual browsing restarts the clock
+function heroLegendRows(entry) {
+  const rows = [];
+  if (entry.osmCoreAreaKm2) rows.push(['core', 'Core zone', entry.osmCoreAreaKm2]);
+  if (entry.osmAreaKm2) rows.push(['pa', 'Protected area', entry.osmAreaKm2]);
+  if (entry.osmEszAreaKm2) rows.push(['esz', 'Eco-sensitive zone', entry.osmEszAreaKm2]);
+  return rows;
+}
 
-  el.querySelector('.pa-banner-prev').addEventListener('click', () => go(index - 1));
-  el.querySelector('.pa-banner-next').addEventListener('click', () => go(index + 1));
-  dots.addEventListener('click', (e) => { const d = e.target.closest('button'); if (d) go(Number(d.dataset.index)); });
-  el.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+// "<size> <type> in <state>", e.g. "Small Wildlife Sanctuary in Goa".
+function heroSubtitle(entry) {
+  const size = sizeGroupKey(entry);
+  const sizeLabel = size === 'unknown' ? '' : sizeGroupLabel(size)[0];
+  const state = stateAsString(entry.state);
+  return `${[sizeLabel, entry.protectedAreaType || 'Protected area'].filter(Boolean).join(' ')}${state ? ` in ${state}` : ''}`;
+}
+
+// Progress of a PA through the mapping pipeline: the gazette is on
+// archive.org, a gazette map is georeferenced (rectified) in Allmaps, and
+// the ESZ is digitized in OpenStreetMap.
+// The build data lags Allmaps: once a gazette's live lookup finds a warpable
+// map, flip "Map Rectified" to yes (called as each lookup answers).
+function syncStatusBarRectified() {
+  const li = detailPaneBodyEl.querySelector('.pa-statusflag[data-flag="map-rectified"]');
+  const entry = entryByPaKey.get(openDetailKey);
+  if (!li || !entry || li.classList.contains('is-yes')) return;
+  const found = (entry.notifications || []).some((n) => {
+    const state = gazetteStates.get(archiveIdFromLink(n.notificationArchiveLink));
+    return state && warpableGeorefs(state).length > 0;
   });
-  el.addEventListener('mouseenter', () => { paused = true; });
-  el.addEventListener('mouseleave', () => { paused = false; });
-  el.addEventListener('focusin', () => { paused = true; });
-  el.addEventListener('focusout', (e) => { if (!el.contains(e.relatedTarget)) paused = false; });
+  if (!found) return;
+  li.classList.replace('is-no', 'is-yes');
+  li.title = `${li.dataset.title}: yes`;
+  li.querySelector('.pa-statusflag-mark').innerHTML = '&#10003;';
+  li.querySelector('.sr-only').textContent = ': yes';
+}
 
-  const controller = {
-    add(src, pageUrl) {
-      const key = commonsFileKey(pageUrl || src);
-      if (!src || seen.has(key)) return;
-      seen.add(key);
-      const slide = document.createElement('a');
-      slide.className = 'pa-banner-slide';
-      slide.href = pageUrl || commonsFilePageUrl(src);
-      slide.target = '_blank';
-      slide.rel = 'noopener';
-      slide.title = 'View on Wikimedia Commons (author and licence)';
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = '';
-      img.decoding = 'async';
-      img.addEventListener('error', () => controller.remove(slide));
-      slide.appendChild(img);
-      track.appendChild(slide);
-      slides.push(slide);
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.dataset.index = String(slides.length - 1);
-      dot.setAttribute('aria-label', `Photo ${slides.length}`);
-      dots.appendChild(dot);
-      el.hidden = false;
-      el.classList.toggle('is-single', slides.length < 2);
-      show(slides.length === 1 ? 0 : index);
-      if (slides.length === 2) start();
-    },
-    remove(slide) {
-      const i = slides.indexOf(slide);
-      if (i < 0) return;
-      slides.splice(i, 1);
-      slide.remove();
-      dots.lastElementChild?.remove();
-      el.hidden = !slides.length;
-      el.classList.toggle('is-single', slides.length < 2);
-      if (slides.length < 2) stop();
-      show(index >= slides.length ? 0 : index);
-    },
-    setCategory(url) {
-      const credit = el.querySelector('.pa-banner-credit');
-      credit.href = url;
-      credit.hidden = false;
-      credit.title = 'More photos, and where to add your own, on Wikimedia Commons';
-    },
+function heroStatusBarHtml(entry) {
+  const notes = entry.notifications || [];
+  const flags = [
+    ['Archive', notes.some((n) => archiveIdFromLink(n.notificationArchiveLink)), 'The notification is on archive.org'],
+    ['Map Rectified', notes.some((n) => n.georeferencedMaps > 0), 'A gazette map is georeferenced in Allmaps'],
+    ['Map Digitized', (entry.osmEszIds || []).length > 0 || entry.osmEszAreaKm2 > 0, 'The eco-sensitive zone is mapped in OpenStreetMap'],
+  ];
+  return `<ul class="pa-statusbar"><li>${eszStatusLinkHtml(entry)}</li>${flags.map(([label, ok, title]) => `<li data-flag="${label.replace(/\s+/g, '-').toLowerCase()}" data-title="${escapeHtml(title)}" class="pa-statusflag ${ok ? 'is-yes' : 'is-no'}" title="${escapeHtml(`${title}: ${ok ? 'yes' : 'no'}`)}"><span class="pa-statusflag-mark" aria-hidden="true">${ok ? '&#10003;' : '&#10007;'}</span>${label}<span class="sr-only">: ${ok ? 'yes' : 'no'}</span></li>`).join('')}</ul>`;
+}
+
+function heroHtml(entry) {
+  const name = escapeHtml(entry.name || 'Protected area');
+  const legend = heroLegendRows(entry);
+  const hasLoc = entry.osmFigureBbox || entry.coordinateLongitude != null;
+  const side = hasLoc ? `
+    <div class="pa-hero-side">
+      <div class="pa-figure-row">
+        <div class="pa-insets">
+          <div class="pa-locator pa-locator--india" title="Location in India"></div>
+          <div class="pa-locator pa-locator--state" title="${escapeHtml(stateAsString(entry.state))}"></div>
+        </div>
+        <div class="pa-figure${entry.osmFigureBbox ? '' : ' is-empty'}" role="img" aria-label="Map of the OSM boundary of ${name}">
+          <div class="pa-figure-map"></div>
+          <span class="pa-figure-tag">OpenStreetMap</span>
+          <button type="button" class="pa-osm-btn" title="OpenStreetMap: view, edit, check for updates" aria-label="OpenStreetMap: view, edit, check for updates">${OSM_LOGO_SVG}</button>
+        </div>
+        <div class="pa-figure pa-figure--georef is-empty" role="img" aria-label="Georeferenced gazette maps of ${name}">
+          <div class="pa-figure-map pa-georef-map"></div>
+          <span class="pa-figure-tag">Gazette maps</span>
+          <button type="button" class="pa-allmaps-btn" title="Allmaps: align the gazette maps, open the notifications, show or hide the overlay" aria-label="Allmaps: align the gazette maps, open the notifications, show or hide the overlay">${ALLMAPS_LOGO_SVG}</button>
+          <span class="pa-georef-empty">No georeferenced map yet</span>
+        </div>
+      </div>
+      <div class="pa-figure-areas">
+          <ul class="pa-figure-legend">${legend.map(([zone, label, km2]) => `<li><i class="pa-fig-swatch pa-fig-swatch--${zone}"></i><span>${label}</span><b>${formatHeroKm2(km2)}</b></li>`).join('')}</ul>
+          <p class="pa-figure-note">${entry.osmFigureBbox ? 'Areas calculated from OpenStreetMap' : 'No OpenStreetMap boundary yet'}</p>
+      </div>
+    </div>` : '';
+  return `
+    <div class="pa-hero" data-has-map="${hasLoc ? 'true' : 'false'}">
+      <button class="pa-detail-pane-close" type="button" aria-label="Close protected area details" title="Close">
+        <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
+      </button>
+      <div class="pa-hero-main">
+        <h4 class="pa-hero-name"><a class="pa-permalink" href="${escapeHtml(paKeyHash(entry.paKey))}" title="Link to this protected area" aria-label="Link to this protected area">#</a>${name}</h4>
+        <div class="pa-hero-links" hidden></div>
+        <p class="pa-hero-subtitle">${escapeHtml(heroSubtitle(entry))}</p>
+        ${heroStatusBarHtml(entry)}
+      </div>
+      ${side}
+      ${entry.enwikiUrl ? `<div class="pa-hero-wiki">
+        <p class="pa-detail-excerpt" id="pa-hero-excerpt">Loading Wikipedia summary&hellip;</p>
+        <button type="button" class="pa-hero-more" aria-expanded="false" aria-controls="pa-hero-excerpt" hidden>Read more</button>
+      </div>` : ''}
+    </div>`;
+}
+
+// The detail pane is still hidden while its maps are created, so MapLibre
+// first fits the bounds to a 0x0 container. Refit once it has a real size.
+function refitWhenSized(m, bounds, options) {
+  const el = m.getContainer();
+  const observer = new ResizeObserver(() => {
+    if (!el.clientWidth || !el.clientHeight) return;
+    observer.disconnect();
+    m.resize();
+    m.fitBounds(bounds, { ...options, duration: 0 });
+  });
+  observer.observe(el);
+}
+
+// The main map's current view, drawn as a frame on each static map.
+const EMPTY_FRAME = { type: 'FeatureCollection', features: [] };
+const FRAME_LAYERS = [
+  { id: 'frame-fill', type: 'fill', source: 'frame', paint: { 'fill-color': '#e11d48', 'fill-opacity': 0.12 } },
+  { id: 'frame-line', type: 'line', source: 'frame', paint: { 'line-color': '#e11d48', 'line-width': 1.6 } },
+];
+let heroFrameCleanup = null;
+function updateHeroFrames() {
+  if (!map) return;
+  const b = map.getBounds();
+  const data = { type: 'Feature', geometry: { type: 'Polygon', coordinates: [[
+    [b.getWest(), b.getSouth()], [b.getEast(), b.getSouth()], [b.getEast(), b.getNorth()], [b.getWest(), b.getNorth()], [b.getWest(), b.getSouth()],
+  ]] } };
+  for (const m of heroMaps) m.getSource('frame')?.setData(data);
+}
+function startHeroFrames() {
+  heroFrameCleanup?.();
+  let queued = false;
+  const onMove = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; updateHeroFrames(); });
   };
-  bannerControllers.set(contentEl, controller);
-  const ownImage = entry.pageBanner || entry.image;
-  if (ownImage) controller.add(commonsThumbnailUrl(ownImage, BANNER_IMAGE_WIDTH), commonsFilePageUrl(ownImage));
-  return controller;
+  map.on('move', onMove);
+  heroFrameCleanup = () => { map.off('move', onMove); heroFrameCleanup = null; };
+}
+
+// Hovering a static map previews that extent on the main map (and returns
+// to where it was on leave); clicking keeps it. `camera()` returns the
+// main map's fit for this map's extent.
+// The inset the main map follows when a PA is selected: the boundary map by
+// default; clicking the India or state inset makes that one the default for
+// the PAs selected next.
+let heroContext = 'figure';
+const heroTargets = {};
+function setHeroContext(key) {
+  heroContext = key;
+  for (const [k, t] of Object.entries(heroTargets)) t.el.classList.toggle('is-context', k === key);
+}
+function applyHeroContext() {
+  const t = heroTargets[heroContext];
+  if (t && heroContext !== 'figure') t.go(600); // the boundary view is what selecting a PA already frames
+}
+
+function bindMapTarget(el, camera, label, key) {
+  heroTargets[key] = { el, go: (d) => { if (map) camera(d); } };
+  if (key === heroContext) el.classList.add('is-context');
+  let timer = null;
+  let saved = null;
+  el.classList.add('is-target');
+  el.title = `${el.title ? `${el.title} \u00b7 ` : ''}${label}`;
+  const go = (duration) => { if (map) camera(duration); };
+  el.addEventListener('mouseenter', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (!map) return;
+      saved ||= { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
+      go(600);
+    }, 250);
+  });
+  el.addEventListener('mouseleave', () => {
+    clearTimeout(timer);
+    if (saved && map) map.easeTo({ ...saved, duration: 500 });
+    saved = null;
+  });
+  el.addEventListener('click', () => { clearTimeout(timer); saved = null; setHeroContext(key); go(700); });
+}
+
+// Maps and backdrop of the open PA; torn down when another PA replaces it.
+let heroMaps = [];
+let figureMap = null;
+let heroBackdropEl = null;
+function disposeHero() {
+  heroFrameCleanup?.();
+  for (const m of heroMaps) m.remove();
+  heroMaps = [];
+  georefFigure = null;
+  for (const k of Object.keys(heroTargets)) delete heroTargets[k];
+  figureMap = null;
+  hideLatestOnMain();
+  const inst = heroBackdropEl && window.jQuery?.data(heroBackdropEl, 'photoBackdrop');
+  if (inst) { clearTimeout(inst.timer); inst.pool = []; inst.advance = async () => {}; }
+  heroBackdropEl = null;
+}
+
+function initFigureMap(contentEl, entry) {
+  const mapEl = contentEl.querySelector('.pa-figure-map');
+  if (!mapEl) return;
+  const figBbox = entry.osmFigureBbox || (entry.coordinateLongitude != null
+    ? [entry.coordinateLongitude - 0.05, entry.coordinateLatitude - 0.05, entry.coordinateLongitude + 0.05, entry.coordinateLatitude + 0.05] : INDIA_BBOX);
+  const ids = [...(entry.osmFeatureIds || []), ...(entry.osmRelationIds || []).map((id) => `relation/${id}`), ...(entry.osmEszIds || []), ...(entry.osmCoreIds || [])];
+  const zone = osmPaZoneExpr();
+  const base = { source: 'osm-pa', 'source-layer': OSM_PA_SOURCE_LAYER };
+  const mine = ['in', ['get', '@id'], ['literal', ids]];
+  const zoneIs = (...z) => ['all', mine, ['match', zone, z, true, false]];
+  const fig = new maplibregl.Map({
+    container: mapEl,
+    interactive: false,
+    attributionControl: false,
+    bounds: figBbox,
+    fitBoundsOptions: { padding: 12, duration: 0 },
+    style: {
+      version: 8,
+      sources: { 'osm-pa': { type: 'vector', url: `pmtiles://${OSM_PA_PMTILES_URL}` }, ocean: { type: 'vector', tiles: [OCEAN_TILES_URL], maxzoom: 14 }, frame: { type: 'geojson', data: EMPTY_FRAME } },
+      layers: [
+        { id: 'ground', type: 'background', paint: { 'background-color': FIGURE_COLORS.ground } },
+        { id: 'ocean-fill', type: 'fill', source: 'ocean', 'source-layer': 'ocean', paint: { 'fill-color': OCEAN_COLOR } },
+        { ...base, id: 'esz', type: 'fill', filter: zoneIs('esz', 'esa'), paint: { 'fill-color': FIGURE_COLORS.esz, 'fill-opacity': 0.4 } },
+        { ...base, id: 'esz-line', type: 'line', filter: zoneIs('esz', 'esa'), paint: { 'line-color': FIGURE_COLORS.esz, 'line-width': 1, 'line-dasharray': [3, 2] } },
+        { ...base, id: 'pa', type: 'fill', filter: zoneIs('core'), paint: { 'fill-color': FIGURE_COLORS.pa, 'fill-opacity': 0.6 } },
+        { ...base, id: 'pa-line', type: 'line', filter: zoneIs('core'), paint: { 'line-color': FIGURE_COLORS.core, 'line-width': 1.2 } },
+        { ...base, id: 'core', type: 'fill', filter: zoneIs('core-zone'), paint: { 'fill-color': FIGURE_COLORS.core, 'fill-opacity': 0.9 } },
+        { ...base, id: 'hover-casing', type: 'line', filter: ['all', mine, ['in', ['get', '@id'], ['literal', hoveredOsmIds]]], layout: { 'line-join': 'round' }, paint: { 'line-color': HIGHLIGHT_YELLOW, 'line-width': 5 } },
+        { ...base, id: 'hover-line', type: 'line', filter: ['all', mine, ['in', ['get', '@id'], ['literal', hoveredOsmIds]]], layout: { 'line-join': 'round' }, paint: { 'line-color': '#14532d', 'line-width': 2 } },
+        ...FRAME_LAYERS,
+      ],
+    },
+  });
+  figureMap = fig;
+  if (latestOsm.has(entry.paKey)) applyLatestOsm(entry, latestOsm.get(entry.paKey));
+  setOsmSpinners();
+  fig._bbox = figBbox;
+  refitWhenSized(fig, [[figBbox[0], figBbox[1]], [figBbox[2], figBbox[3]]], { padding: 12 });
+  heroMaps.push(fig);
+  const btn = mapEl.parentElement.querySelector('.pa-osm-btn');
+  btn?.addEventListener('click', (e) => { e.stopPropagation(); openPaOsmMenu(btn, entry); });
+  btn?.addEventListener('mouseenter', (e) => e.stopPropagation());
+  bindMapTarget(mapEl.closest('.pa-figure'), (duration) => { const [w, s, e, n] = fig._bbox; map.fitBounds([[w, s], [e, n]], { padding: mapOverlayPadding(24), maxZoom: 14, duration }); }, 'Zoom the main map to this boundary', 'figure');
+}
+
+// The fourth inset: the OSM figure's twin (same extent and size, boundary
+// lines only) with every georeferenced gazette map of the PA warped under the
+// lines. Maps join as each gazette's Allmaps lookup answers (see
+// syncTimelineSwitch).
+let georefFigure = null; // { map, layer, urls, ready, entry, fitted }
+function initGeorefMap(contentEl, entry) {
+  georefFigure = null;
+  const mapEl = contentEl.querySelector('.pa-georef-map');
+  if (!mapEl) return;
+  const figBbox = figureMap?._bbox || entry.osmFigureBbox || entry.allmapsBbox || INDIA_BBOX;
+  const ids = [...(entry.osmFeatureIds || []), ...(entry.osmRelationIds || []).map((id) => `relation/${id}`), ...(entry.osmEszIds || []), ...(entry.osmCoreIds || [])];
+  const zone = osmPaZoneExpr();
+  const base = { source: 'osm-pa', 'source-layer': OSM_PA_SOURCE_LAYER };
+  const zoneIs = (...z) => ['all', ['in', ['get', '@id'], ['literal', ids]], ['match', zone, z, true, false]];
+  const gm = new maplibregl.Map({
+    container: mapEl,
+    interactive: false,
+    attributionControl: false,
+    bounds: figBbox,
+    fitBoundsOptions: { padding: 12, duration: 0 },
+    style: {
+      version: 8,
+      sources: { 'osm-pa': { type: 'vector', url: `pmtiles://${OSM_PA_PMTILES_URL}` }, ocean: { type: 'vector', tiles: [OCEAN_TILES_URL], maxzoom: 14 }, frame: { type: 'geojson', data: EMPTY_FRAME } },
+      layers: [
+        { id: 'ground', type: 'background', paint: { 'background-color': FIGURE_COLORS.ground } },
+        { id: 'ocean-fill', type: 'fill', source: 'ocean', 'source-layer': 'ocean', paint: { 'fill-color': OCEAN_COLOR } },
+        { ...base, id: 'esz-line', type: 'line', filter: zoneIs('esz', 'esa'), paint: { 'line-color': FIGURE_COLORS.esz, 'line-width': 1.2, 'line-dasharray': [3, 2] } },
+        { ...base, id: 'pa-line', type: 'line', filter: zoneIs('core', 'core-zone'), paint: { 'line-color': FIGURE_COLORS.core, 'line-width': 1.4 } },
+        ...FRAME_LAYERS,
+      ],
+    },
+  });
+  gm._bbox = figBbox;
+  refitWhenSized(gm, [[figBbox[0], figBbox[1]], [figBbox[2], figBbox[3]]], { padding: 12 });
+  heroMaps.push(gm);
+  const rec = { map: gm, layer: null, urls: new Set(), ready: false, entry, fitted: Boolean(entry.osmFigureBbox) };
+  georefFigure = rec;
+  const btn = mapEl.parentElement.querySelector('.pa-allmaps-btn');
+  btn?.addEventListener('click', (e) => { e.stopPropagation(); openAllmapsMenu(btn, entry); });
+  gm.on('load', () => {
+    rec.layer = new WarpedMapLayer({ layerId: 'gazette-figure-maps', opacity: 1 });
+    gm.addLayer(rec.layer, 'esz-line'); // under the boundary lines
+    setGeorefOverlayVisible(georefOverlayVisible);
+    rec.ready = true;
+    syncGeorefFigure();
+  });
+}
+
+let georefOverlayVisible = true;
+function setGeorefOverlayVisible(visible) {
+  georefOverlayVisible = visible;
+  const gm = georefFigure?.map;
+  if (gm?.getLayer('gazette-figure-maps')) gm.setLayoutProperty('gazette-figure-maps', 'visibility', visible ? 'visible' : 'none');
+}
+
+const ALLMAPS_LOGO_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2Z" fill="#fde68a" stroke="#2a2a2a" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="12" cy="11" r="2.2" fill="#d946ef" stroke="#2a2a2a" stroke-width="1.2"/></svg>';
+
+// Where to align a notification's gazette map in Allmaps: the editor on the
+// page already georeferenced (or the first likely map page), else the whole
+// manifest.
+function allmapsAlignUrl(n, state, entry) {
+  const view = { bbox: entry.allmapsBbox || null, overlay: entry.georefOverlay || null };
+  const pages = state.pages || [];
+  const candidate = pages.find((p) => (n.gazetteMapPages || []).includes(p.page));
+  const page = firstGeoreferencedPage(state) || candidate;
+  if (page) return allmapsEditorUrl(state.manifestUrl, page.serviceId, view);
+  return `https://editor.allmaps.org/images?${new URLSearchParams({ url: state.manifestUrl, 'bg-preset': 'osm', 'bg-url': ALLMAPS_BG_URL, bbox: allmapsBboxParam(view.bbox) })}`;
+}
+
+function allmapsMenuHtml(entry) {
+  const rows = sortedNotifications(entry).map((n) => {
+    const archiveId = archiveIdFromLink(n.notificationArchiveLink);
+    if (!archiveId) return '';
+    const state = gazetteStates.get(archiveId) || gazetteState(archiveId, (n.gazetteMapPages || []));
+    const georefs = state ? warpableGeorefs(state) : [];
+    const head = `${escapeHtml(formatNotificationDate(n.notificationDate))} · ${escapeHtml(NOTIFICATION_SHORT_LABEL[n.notificationStatus] || notificationTypeLabel(n.notificationStatus))}${n.orderNumber ? ` · ${escapeHtml(n.orderNumber)}` : ''}`;
+    return `<div class="gazette-osm-menu-head">${head}</div>
+      <a role="menuitem" href="${escapeHtml(allmapsAlignUrl(n, state, entry))}" target="_blank" rel="noopener">Align the map in Allmaps <small>${georefs.length ? `${georefs.length} georeferenced already: refine it` : 'Georeference the notification map'}</small></a>
+      ${georefs.map((g) => `<a role="menuitem" href="${escapeHtml(allmapsViewerUrl(g))}" target="_blank" rel="noopener">View in Allmaps <small>${g.gcps} control points</small></a>`).join('')}
+      <a role="menuitem" href="${escapeHtml(n.notificationArchiveLink)}" target="_blank" rel="noopener">View the notification <small>Gazette of India on archive.org</small></a>`;
+  }).join('');
+  return `<div class="gazette-osm-menu-head">Allmaps · ${escapeHtml(entry.name || '')}</div>
+    <button type="button" role="menuitemcheckbox" aria-checked="${georefOverlayVisible}" data-overlay-toggle>${georefOverlayVisible ? 'Hide' : 'Show'} the gazette map overlay <small>on the gazette maps inset</small></button>
+    ${rows || '<small class="pa-osm-none">No gazette is linked to this protected area yet.</small>'}`;
+}
+
+// With no georeferenced map yet, the Allmaps button opens a finder instead:
+// a grid of the map pages detected in the latest notification's gazette, a
+// "Show more" for the gazette's other pages, and "Scan older notifications"
+// to carry on into the next gazette, and the next.
+function paHasGeoreferencedMap(entry) {
+  return (entry.notifications || []).some((n) => {
+    const state = gazetteStates.get(archiveIdFromLink(n.notificationArchiveLink));
+    return n.georeferencedMaps > 0 || (state && warpableGeorefs(state).length > 0);
+  });
+}
+
+function openGazetteFinder(btn, entry) {
+  const gazettes = sortedNotifications(entry).filter((n) => archiveIdFromLink(n.notificationArchiveLink));
+  const menu = document.createElement('div');
+  menu.className = 'gazette-osm-menu gazette-finder';
+  menu.setAttribute('role', 'dialog');
+  menu.setAttribute('aria-label', `Find the gazette map of ${entry.name || 'this protected area'}`);
+  menu.dataset.mapId = 'pa-allmaps';
+  menu.innerHTML = `<div class="gazette-osm-menu-head">Find the map · ${escapeHtml(entry.name || '')}</div>
+    <div class="gazette-finder-list"></div>
+    <div class="gazette-finder-foot"><button type="button" class="gazette-maps-btn" data-finder-older></button></div>`;
+  const list = menu.querySelector('.gazette-finder-list');
+  const older = menu.querySelector('[data-finder-older]');
+  let shown = 0;
+  const syncFooter = () => {
+    older.hidden = !gazettes.length;
+    older.disabled = shown >= gazettes.length;
+    older.textContent = shown >= gazettes.length ? 'No older notifications' : shown ? 'Scan older notifications' : 'Scan the latest notification';
+  };
+  const addNext = () => {
+    const n = gazettes[shown++];
+    if (!n) return;
+    const sec = document.createElement('section');
+    sec.className = 'gazette-finder-section';
+    const label = `${formatNotificationDate(n.notificationDate)} · ${NOTIFICATION_SHORT_LABEL[n.notificationStatus] || notificationTypeLabel(n.notificationStatus)}${n.orderNumber ? ` · ${n.orderNumber}` : ''}`;
+    sec.innerHTML = `<div class="gazette-finder-head"><span>${escapeHtml(label)}</span><a href="${escapeHtml(n.notificationArchiveLink)}" target="_blank" rel="noopener" title="The Gazette of India scan on archive.org">Gazette</a></div>${gazetteMapsPanelHtml(n, entry)}`;
+    const panel = sec.querySelector('.gazette-maps');
+    panel.hidden = false;
+    panel.dataset.attached = 'true';
+    panel.dataset.finder = 'true';
+    list.append(sec);
+    attachGazettePanel(panel);
+    syncFooter();
+    sec.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+  if (!gazettes.length) list.innerHTML = '<small class="pa-osm-none">No gazette is linked to this protected area yet.</small>';
+  else addNext();
+  syncFooter();
+  menu.addEventListener('click', (e) => {
+    if (e.target.closest('[data-finder-older]')) { addNext(); return; }
+    handleGazetteMapsClick(e);
+  });
+  document.body.appendChild(menu);
+  const r = btn.getBoundingClientRect();
+  const mw = Math.min(34 * 16, window.innerWidth - 16);
+  menu.style.width = `${mw}px`;
+  menu.style.left = `${Math.max(8, Math.min(r.right - mw, window.innerWidth - mw - 8))}px`;
+  const top = Math.min(r.bottom + 4, window.innerHeight * 0.4);
+  menu.style.top = `${top}px`;
+  menu.style.maxHeight = `${window.innerHeight - top - 8}px`;
+  osmMenuEl = menu;
+  document.addEventListener('pointerdown', onOsmMenuOutside, true);
+  document.addEventListener('keydown', onOsmMenuKey, true);
+}
+
+function openAllmapsMenu(btn, entry) {
+  const reopen = osmMenuEl?.dataset.mapId !== 'pa-allmaps';
+  closeOsmMenu();
+  if (!reopen) return;
+  if (!paHasGeoreferencedMap(entry)) return openGazetteFinder(btn, entry);
+  const menu = document.createElement('div');
+  menu.className = 'gazette-osm-menu';
+  menu.setAttribute('role', 'menu');
+  menu.dataset.mapId = 'pa-allmaps';
+  menu.innerHTML = allmapsMenuHtml(entry);
+  menu.querySelector('[data-overlay-toggle]').addEventListener('click', () => { setGeorefOverlayVisible(!georefOverlayVisible); closeOsmMenu(); });
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setTimeout(closeOsmMenu)));
+  document.body.appendChild(menu);
+  const r = btn.getBoundingClientRect();
+  const mw = menu.offsetWidth;
+  const mh = menu.offsetHeight;
+  menu.style.left = `${Math.max(8, Math.min(r.right - mw, window.innerWidth - mw - 8))}px`;
+  menu.style.top = `${r.bottom + mh + 4 > window.innerHeight ? Math.max(8, r.top - mh - 4) : r.bottom + 4}px`;
+  osmMenuEl = menu;
+  document.addEventListener('pointerdown', onOsmMenuOutside, true);
+  document.addEventListener('keydown', onOsmMenuKey, true);
+  window.addEventListener('scroll', closeOsmMenu, true);
+}
+
+function syncGeorefFigure() {
+  const rec = georefFigure;
+  if (!rec?.ready || !rec.map.getStyle()) return;
+  const added = [];
+  for (const n of rec.entry.notifications || []) {
+    const state = gazetteStates.get(archiveIdFromLink(n.notificationArchiveLink));
+    if (!state) continue;
+    for (const georef of warpableGeorefs(state)) {
+      if (rec.urls.has(georef.annotationUrl)) continue;
+      rec.urls.add(georef.annotationUrl);
+      added.push(georef);
+      rec.layer.addGeoreferenceAnnotationByUrl(georef.annotationUrl)
+        .catch((err) => console.warn('Georeferenced map failed to load:', georef.annotationUrl, err));
+    }
+  }
+  if (!added.length) return;
+  rec.map.getContainer().closest('.pa-figure')?.classList.remove('is-empty');
+  // No OSM boundary to frame: use the gazette maps' own extent.
+  if (!rec.fitted) {
+    const bs = added.map((g) => g.bbox).filter(Boolean);
+    if (bs.length) {
+      rec.fitted = true;
+      const b = [Math.min(...bs.map((x) => x[0])), Math.min(...bs.map((x) => x[1])), Math.max(...bs.map((x) => x[2])), Math.max(...bs.map((x) => x[3]))];
+      rec.map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 12, duration: 0 });
+    }
+  }
+}
+
+// Insets: all India filled with the PA's state outlined and only this PA's
+// position -- once at national scale, once zoomed onto the state.
+function initLocatorMaps(contentEl, entry) {
+  const states = (Array.isArray(entry.state) ? entry.state : [entry.state]).filter(Boolean);
+  const lgdNames = states.map(lgdStateName);
+  if (entry.coordinateLongitude == null && !entry.osmFigureBbox) return;
+  const loc = entry.coordinateLongitude != null
+    ? [entry.coordinateLongitude, entry.coordinateLatitude]
+    : [(entry.osmFigureBbox[0] + entry.osmFigureBbox[2]) / 2, (entry.osmFigureBbox[1] + entry.osmFigureBbox[3]) / 2];
+  const boxes = states.map((st) => stateBboxByName.get(st)).filter(Boolean);
+  const stateBox = boxes.length
+    ? [Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1])), Math.max(...boxes.map((b) => b[2])), Math.max(...boxes.map((b) => b[3]))]
+    : INDIA_BBOX;
+  const make = (el, box, padding, markerRadius) => {
+    const bounds = [[box[0], box[1]], [box[2], box[3]]];
+    const m = new maplibregl.Map({
+      container: el,
+      interactive: false,
+      attributionControl: false,
+      bounds,
+      fitBoundsOptions: { padding, duration: 0 },
+      style: {
+        version: 8,
+        sources: {
+          states: { type: 'vector', tiles: [STATE_BOUNDARY_TILES_URL], minzoom: 0, maxzoom: 10 },
+          ocean: { type: 'vector', tiles: [OCEAN_TILES_URL], maxzoom: 14 },
+          pa: { type: 'geojson', data: { type: 'Feature', geometry: { type: 'Point', coordinates: loc } } },
+          frame: { type: 'geojson', data: EMPTY_FRAME },
+        },
+        layers: [
+          { id: 'bg', type: 'background', paint: { 'background-color': '#ffffff' } },
+          { id: 'india', type: 'fill', source: 'states', 'source-layer': 'LGD_States', paint: { 'fill-color': '#bdb394' } },
+          { id: 'ocean-fill', type: 'fill', source: 'ocean', 'source-layer': 'ocean', paint: { 'fill-color': OCEAN_COLOR } },
+          { id: 'india-line', type: 'line', source: 'states', 'source-layer': 'LGD_States', paint: { 'line-color': '#fff', 'line-width': 0.5 } },
+          { id: 'active-fill', type: 'fill', source: 'states', 'source-layer': 'LGD_States', filter: ['in', STATE_NAME_EXPR, ['literal', lgdNames]], paint: { 'fill-color': FIGURE_COLORS.pa, 'fill-opacity': 0.35 } },
+          { id: 'active', type: 'line', source: 'states', 'source-layer': 'LGD_States', filter: ['in', STATE_NAME_EXPR, ['literal', lgdNames]], paint: { 'line-color': '#211d14', 'line-width': 1.4 } },
+          ...FRAME_LAYERS,
+          { id: 'marker', type: 'circle', source: 'pa', paint: { 'circle-radius': markerRadius, 'circle-color': '#b3392b', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.2 } },
+        ],
+      },
+    });
+    refitWhenSized(m, bounds, { padding });
+    heroMaps.push(m);
+    return bounds;
+  };
+  const india = contentEl.querySelector('.pa-locator--india');
+  const state = contentEl.querySelector('.pa-locator--state');
+  if (india) {
+    make(india, INDIA_BBOX, 2, 3.5);
+    bindMapTarget(india, (duration) => map.flyTo({ ...INITIAL_VIEW, duration, essential: true }), 'Show all of India on the main map', 'india');
+  }
+  if (state) {
+    const bounds = make(state, stateBox, 6, 4);
+    bindMapTarget(state, (duration) => map.fitBounds(bounds, { padding: mapOverlayPadding(24), duration }), 'Zoom the main map to this state', 'state');
+  }
+}
+
+function initHeroBackdrop(contentEl, entry, extras) {
+  const host = contentEl.querySelector('.pa-hero');
+  const $ = window.jQuery;
+  if (!host || !$?.fn?.photoBackdrop) return;
+  const own = entry.pageBanner || entry.image;
+  const photos = own ? [{ src: commonsThumbnailUrl(own, HERO_PHOTO_WIDTH), title: entry.name || '', url: commonsFilePageUrl(own) }] : [];
+  const galleries = extras.category ? [`https://commons.wikimedia.org/wiki/Category:${encodeURIComponent(extras.category.replace(/ /g, '_'))}`] : [];
+  if (!photos.length && !galleries.length) { host.classList.add('is-plain'); return; }
+  heroBackdropEl = host;
+  $(host).photoBackdrop({ photos, galleries, maxPerGallery: 60, overlay: 'linear-gradient(rgba(10,14,10,.55), rgba(10,14,10,.35) 50%, rgba(10,14,10,.72))' });
+}
+
+async function loadHero(entry, contentEl) {
+  const extras = entry.wikidataId ? await fetchWikidataExtras(entry.wikidataId) : { hindi: null, voyageUrl: null, category: null };
+  if (!contentEl.isConnected) return; // another PA replaced this one
+  // One row: the translation linked to the Wikidata item and ending in its
+  // logo (or just the Wikidata logo when there's no translation), then the
+  // Wikipedia, Wikivoyage and Commons logos.
+  const hasHindi = Boolean(extras.hindi && extras.hindi !== entry.name);
+  const ext = (href, key, label, inner = wikiLogoImg(key), cls = 'pa-hero-logo') => `<a class="${cls}" href="${escapeHtml(href)}" target="_blank" rel="noopener" title="${label}" aria-label="${label}">${inner}</a>`;
+  const commonsUrl = extras.category ? `https://commons.wikimedia.org/wiki/Category:${encodeURIComponent(extras.category.replace(/ /g, '_'))}`
+    : (entry.pageBanner || entry.image) ? commonsFilePageUrl(entry.pageBanner || entry.image) : null;
+  const links = [
+    entry.wikidataUrl ? (hasHindi
+      ? ext(entry.wikidataUrl, 'wikidata', 'View on Wikidata', `<span lang="hi">${escapeHtml(extras.hindi)}</span>${wikiLogoImg('wikidata')}`, 'pa-hero-hindi-link')
+      : ext(entry.wikidataUrl, 'wikidata', 'View on Wikidata')) : (hasHindi ? `<span class="pa-hero-hindi-link" lang="hi">${escapeHtml(extras.hindi)}</span>` : ''),
+    entry.enwikiUrl ? ext(entry.enwikiUrl, 'wikipedia', 'View on Wikipedia') : '',
+    extras.voyageUrl ? ext(extras.voyageUrl, 'wikivoyage', 'Travel guide on Wikivoyage') : '',
+    commonsUrl ? ext(commonsUrl, 'commons', 'Images on Wikimedia Commons') : '',
+  ].join('');
+  const linksEl = contentEl.querySelector('.pa-hero-links');
+  if (linksEl && links) { linksEl.innerHTML = links; linksEl.hidden = false; }
+  initHeroBackdrop(contentEl, entry, extras);
 }
 
 // Wikipedia summary fetched once per PA and cached, so reopening a PA's
-// detail doesn't re-fetch it. `cardEl` is the detail content element it
-// fills; once another PA replaces it, the late fetch lands on a detached node.
+// detail doesn't re-fetch it.
 const excerptCache = new Map();
 
 async function loadExcerpt(entry, cardEl) {
@@ -4370,74 +5681,22 @@ async function loadExcerpt(entry, cardEl) {
       const res = await fetch(`${WIKIPEDIA_SUMMARY_API}${encodeURIComponent(title)}`);
       if (res.ok) summary = await res.json();
     } catch { /* leave summary null */ }
-    result = summary ? {
-      extract: summary.extract || '',
-      imageUrl: summary.originalimage?.source || summary.thumbnail?.source || null,
-      thumbUrl: summary.thumbnail?.source || summary.originalimage?.source || null,
-    } : null;
+    result = summary ? { extract: summary.extract || '' } : null;
     excerptCache.set(entry.wikidataId, result);
   }
-  applyExcerpt(cardEl, result, entry.enwikiUrl);
-}
-
-function applyExcerpt(cardEl, result, wikiUrl) {
-  if (result?.imageUrl) bannerControllers.get(cardEl)?.add(wikimediaThumbUrl(result.thumbUrl, BANNER_IMAGE_WIDTH), commonsFilePageUrl(result.imageUrl));
   const excerptEl = cardEl.querySelector('.pa-detail-excerpt');
   if (!excerptEl) return; // replaced by another PA before the fetch resolved
-  if (!result || !result.extract) { excerptEl.closest('.pa-detail-wiki')?.remove(); return; }
-  excerptEl.innerHTML = `${escapeHtml(result.extract)} <a class="pa-excerpt-more" href="${wikiUrl}" target="_blank" rel="noopener">Read more on Wikipedia</a>`;
-}
-
-// The Commons category (Wikidata P373) isn't in the pre-built data files, so
-// it's fetched live per PA the first time its detail opens, then cached
-// (both the category lookup and the resulting image list) so reopening
-// doesn't repeat either API round trip.
-const commonsCategoryCache = new Map();
-const commonsImagesCache = new Map();
-
-async function fetchCommonsCategory(wikidataId) {
-  if (commonsCategoryCache.has(wikidataId)) return commonsCategoryCache.get(wikidataId);
-  let category = null;
-  try {
-    const res = await fetch(`https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=${wikidataId}&property=P373&format=json&origin=*`);
-    if (res.ok) {
-      const json = await res.json();
-      category = json.claims?.P373?.[0]?.mainsnak?.datavalue?.value ?? null;
-    }
-  } catch { /* leave category null */ }
-  commonsCategoryCache.set(wikidataId, category);
-  return category;
-}
-
-async function fetchCommonsCategoryImages(category, limit = 12) {
-  if (commonsImagesCache.has(category)) return commonsImagesCache.get(category);
-  let images = [];
-  try {
-    const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=${encodeURIComponent(`Category:${category}`)}&gcmtype=file&gcmlimit=${limit}&prop=imageinfo&iiprop=url|mime&iiurlwidth=${BANNER_IMAGE_WIDTH}&format=json&origin=*`;
-    const res = await fetch(url);
-    if (res.ok) {
-      const json = await res.json();
-      images = Object.values(json.query?.pages ?? {})
-        .filter((p) => p.imageinfo?.[0] && /^image\/(jpeg|png|webp)$/.test(p.imageinfo[0].mime || ''))
-        .map((p) => ({
-          thumbUrl: p.imageinfo[0].thumburl || p.imageinfo[0].url,
-          pageUrl: `https://commons.wikimedia.org/wiki/${encodeURIComponent(p.title.replace(/ /g, '_'))}`,
-        }));
-    }
-  } catch { /* leave images empty */ }
-  commonsImagesCache.set(category, images);
-  return images;
-}
-
-async function loadCommonsBanner(entry, cardEl) {
-  if (!entry.wikidataId) return;
-  const category = await fetchCommonsCategory(entry.wikidataId);
-  if (!category) return;
-  const images = await fetchCommonsCategoryImages(category);
-  const banner = bannerControllers.get(cardEl);
-  if (!banner || !cardEl.isConnected) return;
-  banner.setCategory(`https://commons.wikimedia.org/wiki/Category:${encodeURIComponent(category.replace(/ /g, '_'))}`);
-  images.forEach((img) => banner.add(img.thumbUrl, img.pageUrl));
+  const wrap = excerptEl.closest('.pa-hero-wiki');
+  if (!result?.extract) { wrap.remove(); return; }
+  excerptEl.innerHTML = `${escapeHtml(result.extract)} <a class="pa-excerpt-more" href="${entry.enwikiUrl}" target="_blank" rel="noopener">Wikipedia</a>`;
+  const toggle = wrap.querySelector('.pa-hero-more');
+  // Only offer "Read more" when the two-line preview actually truncates.
+  toggle.hidden = excerptEl.scrollHeight <= excerptEl.clientHeight + 1;
+  toggle.onclick = () => {
+    const open = wrap.classList.toggle('is-expanded');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Show less' : 'Read more';
+  };
 }
 
 // An open group's body: its PAs as one flat list, largest first.
@@ -4538,7 +5797,8 @@ function returnToOpenPa() {
 function openPaDetail(paKey, { syncMap = true } = {}) {
   const entry = entryByPaKey.get(paKey);
   if (!entry) return;
-  if (openDetailKey !== paKey || !detailPaneBodyEl.childElementCount) {
+  const freshContent = openDetailKey !== paKey || !detailPaneBodyEl.childElementCount;
+  if (freshContent) {
     openDetailKey = paKey;
     // A fresh element per PA, so a late excerpt/mosaic fetch for a PA that's
     // since been replaced lands on a detached node rather than this one.
@@ -4547,38 +5807,27 @@ function openPaDetail(paKey, { syncMap = true } = {}) {
     contentEl.innerHTML = detailBodyHtml(entry);
     clearTimelineMapLayers();
     detailPaneBodyEl.replaceChildren(contentEl);
+    hydrateHowTo(contentEl);
     detailPaneBodyEl.scrollTop = 0;
-    setDetailPaneHeading(entry);
-    initBanner(contentEl, entry);
+    disposeHero();
+    initFigureMap(contentEl, entry);
+    initGeorefMap(contentEl, entry);
+    initLocatorMaps(contentEl, entry);
+    if (heroMaps.length) { startHeroFrames(); heroMaps.forEach((m) => m.on('load', updateHeroFrames)); }
     const view = { bbox: entry.allmapsBbox || null, overlay: entry.georefOverlay || null };
     contentEl.querySelectorAll('.pa-tl-item[data-archive-id]').forEach((item) => attachTimelineThumb(item, view));
     loadExcerpt(entry, contentEl);
-    loadCommonsBanner(entry, contentEl);
+    loadHero(entry, contentEl);
   }
   const wasHidden = detailPaneEl.hidden;
   detailPaneEl.hidden = false;
   markOpenCard();
   if (wasHidden && map) map.resize();
-  if (syncMap) selectEntryOnMap(entry);
-  syncUrlHash();
-}
-
-// The pane header: the PA's name (with a "#" permalink), then its state
-// and type.
-function setDetailPaneHeading(entry) {
-  const titleEl = document.getElementById('pa-detail-pane-title');
-  const subtitleEl = document.getElementById('pa-detail-pane-subtitle');
-  if (!entry) {
-    titleEl.textContent = 'Protected area';
-    subtitleEl.replaceChildren();
-    subtitleEl.hidden = true;
-    return;
+  if (syncMap) {
+    selectEntryOnMap(entry);
+    if (freshContent) applyHeroContext();
   }
-  titleEl.innerHTML = `<a class="pa-permalink" href="${escapeHtml(paKeyHash(entry.paKey))}" title="Link to this protected area" aria-label="Link to this protected area">#</a>${escapeHtml(entry.name || '')}`;
-  const type = entry.protectedAreaType || '';
-  const parts = [stateAsString(entry.state), type].filter(Boolean).map(escapeHtml);
-  subtitleEl.innerHTML = `${type ? typeIconHtml(type) : ''}<span>${parts.join(' &middot; ')}</span>`;
-  subtitleEl.hidden = !parts.length;
+  syncUrlHash();
 }
 
 function closePaDetail() {
@@ -4587,13 +5836,19 @@ function closePaDetail() {
   openDetailKey = null;
   detailPaneEl.hidden = true;
   detailPaneBodyEl.replaceChildren();
+  disposeHero();
   clearTimelineMapLayers();
-  setDetailPaneHeading(null);
   markOpenCard();
   if (map) map.resize();
   if (entry && selectedWikidataId === entry.wikidataId) clearSelection();
-  // Always back to all of India, dropping any state selection too.
-  if (selectedState) deselectState();
+  // Back to the PA's state if its section is still expanded, else all of
+  // India (dropping any state selection too).
+  const parentState = entry?.state.find((st) => openStates.has(st));
+  if (parentState) {
+    selectState(parentState);
+    const header = [...accordionEl.querySelectorAll('.state-row-header')].find((el) => el.dataset.state === parentState);
+    if (header) header.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if (selectedState) deselectState();
   else showIndiaView();
   syncUrlHash();
 }
@@ -4957,8 +6212,7 @@ function initAccordionEvents() {
     }
   });
   detailPaneEl.addEventListener('keydown', handleTimelineTabsKey);
-  detailPaneEl.addEventListener('click', (e) => { if (!handleLinkHelpClick(e) && !handleTimelineTabsClick(e) && !handleTimelineToggleClick(e) && !handleCoordTableClick(e)) handleGazetteMapsClick(e); });
-  document.getElementById('pa-detail-pane-close').addEventListener('click', closePaDetail);
+  detailPaneEl.addEventListener('click', (e) => { if (e.target.closest('.pa-detail-pane-close')) { closePaDetail(); return; } if (!handleTimelineTabsClick(e) && !handleTimelineToggleClick(e) && !handleCoordTableClick(e)) handleGazetteMapsClick(e); });
   // mouseenter/mouseleave don't bubble, so delegation uses mouseover/mouseout
   // with a relatedTarget check to only fire once per card boundary crossing.
   accordionEl.addEventListener('mouseover', (e) => {
@@ -4969,7 +6223,7 @@ function initAccordionEvents() {
       // (clicking a header re-renders the list, so this fires again right
       // after the click has fitted the map to the newly selected state).
       clearTimeout(stateHoverTimer);
-      setActiveStateOutline(stateHeader.dataset.state);
+      setActiveStateOutline(stateHeader.dataset.state, { hover: true });
       if (stateHeader.dataset.state !== selectedState) stateHoverTimer = setTimeout(showIndiaView, 150);
     }
     const card = e.target.closest('.pa-card');
@@ -5315,6 +6569,7 @@ async function main() {
   initDataFiltersToggle();
   renderHeroStats();
   initHeroStatModals();
+  initHowToModal();
   renderQaList();
   renderNoCoordList();
   initCopyQaList();

@@ -115,6 +115,7 @@
         <a style="display:none" class="btn btn-primary" id="open-atlas-link" href="#" target="_blank"
           rel="noopener">Explore in amche-atlas
           &rarr;</a>
+        <button class="btn" type="button" data-open-howto aria-haspopup="dialog">How to map</button>
         <a class="btn" href="https://github.com/publicmap/india-esz-dashboard" target="_blank" rel="noopener">GitHub
           repo</a>
       </div>
@@ -269,6 +270,23 @@
     </div>
   </div>
 
+  <div class="kpi-modal-overlay" id="howto-modal-overlay" hidden>
+    <div class="kpi-modal howto-modal" role="dialog" aria-modal="true" aria-labelledby="howto-modal-title">
+      <div class="kpi-modal-header">
+        <div>
+          <p class="kpi-modal-kicker">Contribute</p>
+          <h2 class="kpi-modal-title" id="howto-modal-title">How to map an Eco-Sensitive Zone</h2>
+          <p class="kpi-modal-subtitle">Gazette maps are images in PDFs with no coordinates. Georeference them, then trace the boundaries in OpenStreetMap to turn them into open data.</p>
+        </div>
+        <button class="kpi-modal-close" id="howto-modal-close" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
+        </button>
+      </div>
+      <div class="kpi-modal-body howto-body" id="howto-modal-body"></div>
+    </div>
+  </div>
+
   <main class="row row-explorer" id="row-explorer" aria-labelledby="row-explorer-title">
       <div class="row-bar">
         <h2 class="row-title" id="row-explorer-title">Explore Protected Areas</h2>
@@ -319,18 +337,7 @@
                 title="Satellite imagery from MapTiler">Satellite</button>
             </div>
           </div>
-          <aside class="pa-detail-pane" id="pa-detail-pane" aria-labelledby="pa-detail-pane-title" hidden>
-            <div class="pa-detail-pane-header">
-              <div class="pa-detail-pane-heading">
-                <h3 class="pa-detail-pane-title" id="pa-detail-pane-title">Protected area</h3>
-                <p class="pa-detail-pane-subtitle" id="pa-detail-pane-subtitle" hidden></p>
-              </div>
-              <button class="pa-detail-pane-close" id="pa-detail-pane-close" type="button"
-                aria-label="Close protected area details" title="Close">
-                <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor"
-                  stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
-              </button>
-            </div>
+          <aside class="pa-detail-pane" id="pa-detail-pane" aria-label="Protected area details" hidden>
             <div class="pa-detail-pane-body" id="pa-detail-pane-body"></div>
           </aside>
           <aside class="map-dock" id="map-dock" aria-labelledby="map-dock-title">
@@ -578,7 +585,7 @@
               <p class="mapping-progress-desc" id="progress-osm-desc"></p>
             </div>
             <p class="mapping-progress-help">
-              Help georeference a gazette map in
+              <a href="#how-to-map" data-open-howto>How to map</a>: help georeference a gazette map in
               <a href="https://viewer.allmaps.org/?url=https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/collection.json"
                 target="_blank" rel="noopener">Allmaps</a>, or map a boundary on
               <a href="https://www.openstreetmap.org/edit" target="_blank" rel="noopener">OpenStreetMap</a>.
@@ -604,6 +611,9 @@
   </footer>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <!-- jQuery + the Commons slideshow plugin from publicmap/parivesh-dashboard (pinned commit), used by the PA card header. -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/publicmap/parivesh-dashboard@eeaf933e2afce0b86745cd8d0d5221c58382b9b6/photo-backdrop.js"></script>
   <script type="module" src="assets/app.js"></script>
   <script>
     (() => {

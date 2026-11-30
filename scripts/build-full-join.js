@@ -10,6 +10,7 @@
 // client never has to cross-reference three separate payloads to render.
 
 import { readFile, writeFile } from 'node:fs/promises';
+import { parse } from 'csv-parse/sync';
 import { loadCache } from './lib/enrichment-cache.js';
 
 // { gazetteMaps, georeferencedMaps, gazetteMapPages } for the notification's
@@ -163,6 +164,17 @@ async function main() {
   // Wikidata's own OSM relation ID (P402), which few items carry.
   const osmByWikidata = await readFile('data/osm/india-protected-areas-wikidata.json', 'utf8').then(JSON.parse, () => ({}));
   const osmExtentById = await readFile('data/osm/india-protected-areas-bbox.json', 'utf8').then(JSON.parse, () => ({}));
+  // Wikipedia's area (km2) per article URL, from the three list tables; where
+  // several rows share an article the first with an area wins.
+  const wikipediaAreaByUrl = new Map();
+  for (const file of ['national-parks', 'wildlife-sanctuaries', 'tiger-reserves']) {
+    const rows = await readFile(`data/wikipedia/${file}.json`, 'utf8').then(JSON.parse, () => []);
+    for (const r of rows) {
+      const km2 = parseFloat(String(r.areaTotalKm2 ?? r.area ?? '').replace(/,/g, ''));
+      const url = (r.wikipediaUrl || '').split('?')[0];
+      if (url && km2 > 0 && !wikipediaAreaByUrl.has(url)) wikipediaAreaByUrl.set(url, km2);
+    }
+  }
   // From build:admin-bboxes: where to open the Allmaps editor's georeference
   // map for a PA not mapped in OSM (see osmAllmapsArea for the ones that
   // are; its `bbox` URL parameter) -- the bounds of the PA's Wikidata
@@ -209,6 +221,11 @@ async function main() {
   // {QID: [osm type/id]}: the OSM ESZ polygons of each PA, matched by name.
   const eszIndex = await readFile('data/osm/india-protected-areas-esz.json', 'utf8').then(JSON.parse, () => ({}));
   const { byQid: osmEszByWikidata, unmatched: unmatchedEsz } = matchEszToPAs(eszIndex, wikidataPAs);
+  // {osm type/id: protection_title} for the ESZ polygons in the OSM protected-area
+  // list, so the dashboard can flag ones not tagged "Eco-sensitive Zone".
+  // Polygons outside that list (it only keeps protect_class 2/4/6) are omitted.
+  const osmTitles = await readFile('data/osm/protected-areas.csv', 'utf8')
+    .then((t) => Object.fromEntries(parse(t, { columns: true }).map((r) => [`${r.osmType}/${r.osmId}`, r.protectionTitle])), () => ({}));
   console.log(`OSM ESZ polygons matched to a PA: ${Object.keys(eszIndex).length - unmatchedEsz.length}/${Object.keys(eszIndex).length}`
     + `${unmatchedEsz.length ? ` (unmatched: ${unmatchedEsz.join('; ')})` : ''}`);
   // For the OSM polygons linked to a PA (its Wikidata OSM relation(s) and OSM
@@ -334,7 +351,33 @@ async function main() {
       osmRelationIds: pa.osmRelationIds || [],
       osmFeatureIds: osmByWikidata[pa.wikidataId] || [],
       osmEszIds: osmEszByWikidata[pa.wikidataId] || [],
+      osmEszTitles: Object.fromEntries((osmEszByWikidata[pa.wikidataId] || []).filter((id) => id in osmTitles).map((id) => [id, osmTitles[id]])),
       ...extent,
+      // Total of the OSM ESZ polygons' areas (km2), for the "A+B" area display.
+      // Core zones (protect_class=1) are untagged in OSM, so they're linked by
+      // position: the named ones inside the PA's own OSM bbox. With the PA's
+      // ESZ polygons, they give osmFigureBbox, the extent of the detail map.
+      ...(() => {
+        const own = osmExtent([...(pa.osmRelationIds || []).map((id) => `relation/${id}`), ...(osmByWikidata[pa.wikidataId] || [])]);
+        const coreIds = own.osmBbox ? Object.entries(osmExtentById).filter(([id, f]) => {
+          if (!f.core) return false;
+          const tol = 0.01; // ~1 km: a core's edge often runs along the PA's
+          return f.bbox[0] >= own.osmBbox[0] - tol && f.bbox[1] >= own.osmBbox[1] - tol
+            && f.bbox[2] <= own.osmBbox[2] + tol && f.bbox[3] <= own.osmBbox[3] + tol && f.areaKm2 < own.osmAreaKm2;
+        }).map(([id]) => id) : [];
+        const all = [...(osmByWikidata[pa.wikidataId] || []), ...(pa.osmRelationIds || []).map((id) => `relation/${id}`), ...(osmEszByWikidata[pa.wikidataId] || []), ...coreIds]
+          .map((id) => osmExtentById[id]?.bbox).filter(Boolean);
+        return {
+          osmCoreIds: coreIds,
+          osmCoreAreaKm2: Math.round(coreIds.reduce((t, id) => t + osmExtentById[id].areaKm2, 0) * 100) / 100 || null,
+          osmFigureBbox: all.length ? [Math.min(...all.map((b) => b[0])), Math.min(...all.map((b) => b[1])), Math.max(...all.map((b) => b[2])), Math.max(...all.map((b) => b[3]))] : null,
+        };
+      })(),
+      osmEszAreaKm2: (() => {
+        const sum = (osmEszByWikidata[pa.wikidataId] || []).reduce((t, id) => t + (osmExtentById[id]?.areaKm2 || 0), 0);
+        return sum > 0 ? Math.round(sum * 100) / 100 : null;
+      })(),
+      wikipediaAreaKm2: wikipediaAreaByUrl.get((pa.wikipediaUrl || pa.enwikiUrl || '').split('?')[0]) ?? null,
       coordinateLatitude: pa.coordinateLatitude ?? null,
       coordinateLongitude: pa.coordinateLongitude ?? null,
       ...(osmAllmapsArea(extent.osmBbox)

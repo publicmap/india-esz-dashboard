@@ -120,7 +120,13 @@ async function writeBboxIndex(features) {
     for (const [outer, ...holes] of polys) {
       area += Math.abs(ringAreaKm2(outer)) - holes.reduce((sum, h) => sum + Math.abs(ringAreaKm2(h)), 0);
     }
-    index[f.properties['@id']] = { bbox: [round(w), round(s), round(e), round(n)], areaKm2: Math.round(area * 100) / 100 };
+    index[f.properties['@id']] = {
+      bbox: [round(w), round(s), round(e), round(n)],
+      areaKm2: Math.round(area * 100) / 100,
+      // protect_class=1 and named "core": a core zone, which the dashboard's PA detail map
+      // links to its PA by bbox (see build-full-join.js).
+      ...(String(f.properties.protect_class) === '1' && /core/i.test(f.properties.name || '') ? { core: true } : {}),
+    };
   }
   await writeFile(BBOX_INDEX_PATH, `${JSON.stringify(index)}\n`);
   console.log(`Wrote ${BBOX_INDEX_PATH} (${Object.keys(index).length} features).`);
