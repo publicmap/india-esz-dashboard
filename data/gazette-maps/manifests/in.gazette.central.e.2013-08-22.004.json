@@ -1,0 +1,361 @@
+{
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004.json",
+  "type": "Manifest",
+  "label": {
+    "en": [
+      "Marine Sanctuary (Gulf of Kutch) – ESZ notification"
+    ]
+  },
+  "summary": {
+    "en": [
+      "1 map image(s), 1 georeferenced with Allmaps."
+    ]
+  },
+  "metadata": [
+    {
+      "label": {
+        "en": [
+          "Gazette"
+        ]
+      },
+      "value": {
+        "en": [
+          "<a href=\"https://egazette.servantsofknowledge.in/details/in.gazette.central.e.2013-08-22.004/\">in.gazette.central.e.2013-08-22.004</a>"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "Published"
+        ]
+      },
+      "value": {
+        "en": [
+          "2013-08-22"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "Order number"
+        ]
+      },
+      "value": {
+        "en": [
+          "S.O. 2561"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "Status"
+        ]
+      },
+      "value": {
+        "en": [
+          "Final"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "State"
+        ]
+      },
+      "value": {
+        "en": [
+          "Gujarat"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "MoEFCC PDF"
+        ]
+      },
+      "value": {
+        "en": [
+          "<a href=\"https://moef.gov.in/uploads/2017/06/S.O.%202561%20%5B22.08.2013%5D%20Final%20ESZ%20Notification%20on%20Marine%20National%20and%20Marine%20Sanctuary%2C%20Gujarat.pdf\">https://moef.gov.in/uploads/2017/06/S.O.%202561%20%5B22.08.2013%5D%20Final%20ESZ%20Notification%20on%20Marine%20National%20and%20Marine%20Sanctuary%2C%20Gujarat.pdf</a>"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "Archive.org"
+        ]
+      },
+      "value": {
+        "en": [
+          "<a href=\"https://archive.org/details/in.gazette.central.e.2013-08-22.004\">https://archive.org/details/in.gazette.central.e.2013-08-22.004</a>"
+        ]
+      }
+    }
+  ],
+  "requiredStatement": {
+    "label": {
+      "en": [
+        "Attribution"
+      ]
+    },
+    "value": {
+      "en": [
+        "Gazette of India (MoEFCC). Images via <a href=\"https://egazette.servantsofknowledge.in/\">Servants of Knowledge</a> and <a href=\"https://archive.org\">archive.org</a>; georeferencing via <a href=\"https://allmaps.org\">Allmaps</a>."
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://egazette.servantsofknowledge.in/details/in.gazette.central.e.2013-08-22.004/",
+      "type": "Text",
+      "label": {
+        "en": [
+          "Gazette text (Servants of Knowledge)"
+        ]
+      },
+      "format": "text/html"
+    }
+  ],
+  "seeAlso": [
+    {
+      "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2013-08-22.004/manifest.json",
+      "type": "Manifest",
+      "format": "application/ld+json",
+      "profile": "https://iiif.io/api/presentation/3/context.json"
+    }
+  ],
+  "partOf": [
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/collection.json",
+      "type": "Collection"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004/archive-46-0/canvas",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "Page 47 (page scan)"
+        ]
+      },
+      "width": 3295,
+      "height": 4673,
+      "metadata": [
+        {
+          "label": {
+            "en": [
+              "Page"
+            ]
+          },
+          "value": {
+            "en": [
+              "47"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Image source"
+            ]
+          },
+          "value": {
+            "en": [
+              "Page scan (archive.org)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Georeferenced"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://annotations.allmaps.org/maps/0d475494b94c2b4c\">Allmaps</a>"
+            ]
+          }
+        }
+      ],
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2013-08-22.004%2F004_jp2.zip%2F004_jp2%2F004_0046.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "partOf": [
+        {
+          "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2013-08-22.004/manifest.json",
+          "type": "Manifest"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004/archive-46-0/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004/archive-46-0/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "format": "image/jpeg",
+                "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2013-08-22.004%2F004_jp2.zip%2F004_jp2%2F004_0046.jp2/full/max/0/default.jpg",
+                "service": [
+                  {
+                    "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2013-08-22.004%2F004_jp2.zip%2F004_jp2%2F004_0046.jp2",
+                    "profile": "level2",
+                    "type": "ImageService3"
+                  }
+                ],
+                "type": "Image"
+              },
+              "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004/archive-46-0/canvas"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004/archive-46-0/georeferencing",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://annotations.allmaps.org/maps/0d475494b94c2b4c",
+              "type": "Annotation",
+              "created": "2026-11-30T18:30:19.760Z",
+              "modified": "2026-11-30T18:30:19.760Z",
+              "motivation": "georeferencing",
+              "target": {
+                "type": "SpecificResource",
+                "source": {
+                  "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2013-08-22.004%2F004_jp2.zip%2F004_jp2%2F004_0046.jp2",
+                  "type": "ImageService3",
+                  "height": 4673,
+                  "width": 3295,
+                  "partOf": [
+                    {
+                      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004/archive-46-0/canvas",
+                      "type": "Canvas",
+                      "label": {
+                        "en": [
+                          "Marine Sanctuary (Gulf of Kutch) – Page 47 (page scan)"
+                        ]
+                      },
+                      "partOf": [
+                        {
+                          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004.json",
+                          "type": "Manifest",
+                          "label": {
+                            "en": [
+                              "Marine Sanctuary (Gulf of Kutch) – ESZ notification"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "selector": {
+                  "type": "SvgSelector",
+                  "value": "<svg width=\"3295\" height=\"4673\"><polygon points=\"0,0 0,4673 3295,4673 3295,0\" /></svg>"
+                }
+              },
+              "body": {
+                "type": "FeatureCollection",
+                "transformation": {
+                  "type": "polynomial",
+                  "options": {
+                    "order": 1
+                  }
+                },
+                "features": [
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        693,
+                        3273
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        69.33,
+                        23
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        2666,
+                        3680
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        69.166,
+                        22.166
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1114,
+                        707
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        70.5,
+                        22.833
+                      ]
+                    }
+                  }
+                ],
+                "_allmaps": {
+                  "id": "https://annotations.allmaps.org/maps/0d475494b94c2b4c",
+                  "version": "https://annotations.allmaps.org/maps/0d475494b94c2b4c@3df769a6844cc56a",
+                  "image": {
+                    "id": "https://annotations.allmaps.org/images/02030c727e616df5",
+                    "version": "https://annotations.allmaps.org/images/02030c727e616df5@4f087c86839b51f7",
+                    "canvases": [
+                      {
+                        "id": "https://annotations.allmaps.org/canvases/19c5f59fb6b4aea7",
+                        "manifests": [
+                          {
+                            "id": "https://annotations.allmaps.org/manifests/44f10d65f469dff8"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "scale": 0.021407,
+                  "area": 33601200657.16
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

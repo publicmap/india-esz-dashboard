@@ -12,7 +12,7 @@
   },
   "summary": {
     "en": [
-      "3 map image(s), 0 georeferenced with Allmaps."
+      "4 map image(s), 1 georeferenced with Allmaps."
     ]
   },
   "metadata": [
@@ -405,6 +405,223 @@
                 "format": "image/png"
               },
               "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997/sok-52-2/canvas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997/archive-53-3/canvas",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "Page 54 (page scan)"
+        ]
+      },
+      "width": 2481,
+      "height": 3507,
+      "metadata": [
+        {
+          "label": {
+            "en": [
+              "Page"
+            ]
+          },
+          "value": {
+            "en": [
+              "54"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Image source"
+            ]
+          },
+          "value": {
+            "en": [
+              "Page scan (archive.org)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Georeferenced"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://annotations.allmaps.org/maps/381568cf56f237ef\">Allmaps</a>"
+            ]
+          }
+        }
+      ],
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-08-06.220997%2F220997_jpg.zip%2F220997_jpg%2F220997_0053.jpg/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "partOf": [
+        {
+          "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2020-08-06.220997/manifest.json",
+          "type": "Manifest"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997/archive-53-3/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997/archive-53-3/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "format": "image/jpeg",
+                "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-08-06.220997%2F220997_jpg.zip%2F220997_jpg%2F220997_0053.jpg/full/max/0/default.jpg",
+                "service": [
+                  {
+                    "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-08-06.220997%2F220997_jpg.zip%2F220997_jpg%2F220997_0053.jpg",
+                    "profile": "level2",
+                    "type": "ImageService3"
+                  }
+                ],
+                "type": "Image"
+              },
+              "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997/archive-53-3/canvas"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997/archive-53-3/georeferencing",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://annotations.allmaps.org/maps/381568cf56f237ef",
+              "type": "Annotation",
+              "created": "2026-11-30T17:32:57.293Z",
+              "modified": "2026-11-30T17:32:57.293Z",
+              "motivation": "georeferencing",
+              "target": {
+                "type": "SpecificResource",
+                "source": {
+                  "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-08-06.220997%2F220997_jpg.zip%2F220997_jpg%2F220997_0053.jpg",
+                  "type": "ImageService3",
+                  "height": 3507,
+                  "width": 2481,
+                  "partOf": [
+                    {
+                      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997/archive-53-3/canvas",
+                      "type": "Canvas",
+                      "label": {
+                        "en": [
+                          "Jaisamand Wildlife Sanctuary – Page 54 (page scan)"
+                        ]
+                      },
+                      "partOf": [
+                        {
+                          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997.json",
+                          "type": "Manifest",
+                          "label": {
+                            "en": [
+                              "Jaisamand Wildlife Sanctuary – ESZ notification"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "selector": {
+                  "type": "SvgSelector",
+                  "value": "<svg width=\"2481\" height=\"3507\"><polygon points=\"0,0 0,3507 2481,3507 2481,0\" /></svg>"
+                }
+              },
+              "body": {
+                "type": "FeatureCollection",
+                "transformation": {
+                  "type": "polynomial",
+                  "options": {
+                    "order": 1
+                  }
+                },
+                "features": [
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1942,
+                        608
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        74.06429824489527,
+                        24.42766928751996
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        397,
+                        1058
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        73.72381322592281,
+                        24.371485031855883
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1019,
+                        2361
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        73.86204102857462,
+                        24.216580758566252
+                      ]
+                    }
+                  }
+                ],
+                "_allmaps": {
+                  "id": "https://annotations.allmaps.org/maps/381568cf56f237ef",
+                  "version": "https://annotations.allmaps.org/maps/381568cf56f237ef@9a96ee6317025511",
+                  "image": {
+                    "id": "https://annotations.allmaps.org/images/17ab3e6bb503e818",
+                    "version": "https://annotations.allmaps.org/images/17ab3e6bb503e818@7563d91c03719998",
+                    "canvases": [
+                      {
+                        "id": "https://annotations.allmaps.org/canvases/b6dc122fd65af58c",
+                        "manifests": [
+                          {
+                            "id": "https://annotations.allmaps.org/manifests/17b34dc38cfb0d98"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "scale": 0.058048,
+                  "area": 2582192135.98
+                }
+              }
             }
           ]
         }

@@ -7,12 +7,12 @@
   "type": "Manifest",
   "label": {
     "en": [
-      "Parrot Bird Sanctuary Chandigarh – ESZ notification"
+      "City Bird Sanctuary – ESZ notification"
     ]
   },
   "summary": {
     "en": [
-      "1 map image(s), 0 georeferenced with Allmaps."
+      "2 map image(s), 1 georeferenced with Allmaps."
     ]
   },
   "metadata": [
@@ -229,6 +229,223 @@
                 "format": "image/png"
               },
               "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572/sok-9-0/canvas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572/archive-18-1/canvas",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "Page 19 (page scan)"
+        ]
+      },
+      "width": 2550,
+      "height": 3301,
+      "metadata": [
+        {
+          "label": {
+            "en": [
+              "Page"
+            ]
+          },
+          "value": {
+            "en": [
+              "19"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Image source"
+            ]
+          },
+          "value": {
+            "en": [
+              "Page scan (archive.org)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Georeferenced"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://annotations.allmaps.org/maps/0bf5fd4d8bf7f8c4\">Allmaps</a>"
+            ]
+          }
+        }
+      ],
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-01-10.173572%2F173572_jp2.zip%2F173572_jp2%2F173572_0018.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "partOf": [
+        {
+          "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2017-01-10.173572/manifest.json",
+          "type": "Manifest"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572/archive-18-1/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572/archive-18-1/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "format": "image/jpeg",
+                "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-01-10.173572%2F173572_jp2.zip%2F173572_jp2%2F173572_0018.jp2/full/max/0/default.jpg",
+                "service": [
+                  {
+                    "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-01-10.173572%2F173572_jp2.zip%2F173572_jp2%2F173572_0018.jp2",
+                    "profile": "level2",
+                    "type": "ImageService3"
+                  }
+                ],
+                "type": "Image"
+              },
+              "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572/archive-18-1/canvas"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572/archive-18-1/georeferencing",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://annotations.allmaps.org/maps/0bf5fd4d8bf7f8c4",
+              "type": "Annotation",
+              "created": "2026-11-30T15:47:18.339Z",
+              "modified": "2026-11-30T15:47:18.339Z",
+              "motivation": "georeferencing",
+              "target": {
+                "type": "SpecificResource",
+                "source": {
+                  "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-01-10.173572%2F173572_jp2.zip%2F173572_jp2%2F173572_0018.jp2",
+                  "type": "ImageService3",
+                  "height": 3301,
+                  "width": 2550,
+                  "partOf": [
+                    {
+                      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572/archive-18-1/canvas",
+                      "type": "Canvas",
+                      "label": {
+                        "en": [
+                          "City Bird Sanctuary – Page 19 (page scan)"
+                        ]
+                      },
+                      "partOf": [
+                        {
+                          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572.json",
+                          "type": "Manifest",
+                          "label": {
+                            "en": [
+                              "City Bird Sanctuary – ESZ notification"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "selector": {
+                  "type": "SvgSelector",
+                  "value": "<svg width=\"2550\" height=\"3301\"><polygon points=\"0,0 0,3301 2550,3301 2550,0\" /></svg>"
+                }
+              },
+              "body": {
+                "type": "FeatureCollection",
+                "transformation": {
+                  "type": "polynomial",
+                  "options": {
+                    "order": 1
+                  }
+                },
+                "features": [
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1308,
+                        666
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        76.78006639802715,
+                        30.7303131668908
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1476,
+                        909
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        76.78151370054178,
+                        30.728570327727553
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        959,
+                        1255
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        76.77722253930284,
+                        30.72609906743536
+                      ]
+                    }
+                  }
+                ],
+                "_allmaps": {
+                  "id": "https://annotations.allmaps.org/maps/0bf5fd4d8bf7f8c4",
+                  "version": "https://annotations.allmaps.org/maps/0bf5fd4d8bf7f8c4@cf2a7cb257b915bc",
+                  "image": {
+                    "id": "https://annotations.allmaps.org/images/42b568b28a1d7f17",
+                    "version": "https://annotations.allmaps.org/images/42b568b28a1d7f17@be3f94deee9c3d62",
+                    "canvases": [
+                      {
+                        "id": "https://annotations.allmaps.org/canvases/e654be205629af90",
+                        "manifests": [
+                          {
+                            "id": "https://annotations.allmaps.org/manifests/0507d3d0a3e29821"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "scale": 1.251099,
+                  "area": 5377771.04
+                }
+              }
             }
           ]
         }

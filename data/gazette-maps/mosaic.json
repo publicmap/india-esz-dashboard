@@ -12,7 +12,7 @@
   },
   "summary": {
     "en": [
-      "All 28 georeferenced maps from the Eco-Sensitive Zone gazettes, as one layer."
+      "All 33 georeferenced maps from the Eco-Sensitive Zone gazettes, as one layer."
     ]
   },
   "requiredStatement": {
@@ -46,6 +46,608 @@
     }
   ],
   "items": [
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-10-21.230600/archive-35-6/canvas",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "Nagarjunsagar-Srisailam Tiger Reserve – ESZ notification – Page 36 (page scan)"
+        ]
+      },
+      "width": 2481,
+      "height": 3507,
+      "metadata": [
+        {
+          "label": {
+            "en": [
+              "Gazette"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://egazette.servantsofknowledge.in/details/in.gazette.central.e.2021-10-21.230600/\">in.gazette.central.e.2021-10-21.230600</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Published"
+            ]
+          },
+          "value": {
+            "en": [
+              "2021-10-21"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Order number"
+            ]
+          },
+          "value": {
+            "en": [
+              "S.O.4373(E)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Status"
+            ]
+          },
+          "value": {
+            "en": [
+              "Final"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "State"
+            ]
+          },
+          "value": {
+            "en": [
+              "Andhra Pradesh"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "MoEFCC PDF"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://moef.gov.in/uploads/2020/08/Nagarjunasagar.pdf\">https://moef.gov.in/uploads/2020/08/Nagarjunasagar.pdf</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Archive.org"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://archive.org/details/in.gazette.central.e.2021-10-21.230600\">https://archive.org/details/in.gazette.central.e.2021-10-21.230600</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Page"
+            ]
+          },
+          "value": {
+            "en": [
+              "36"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Image source"
+            ]
+          },
+          "value": {
+            "en": [
+              "Page scan (archive.org)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Georeferenced"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://annotations.allmaps.org/maps/8e183f033312898f\">Allmaps</a>"
+            ]
+          }
+        }
+      ],
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2021-10-21.230600%2F230600_jpg.zip%2F230600_jpg%2F230600_0035.jpg/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "partOf": [
+        {
+          "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2021-10-21.230600/manifest.json",
+          "type": "Manifest"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-10-21.230600/archive-35-6/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-10-21.230600/archive-35-6/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "format": "image/jpeg",
+                "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2021-10-21.230600%2F230600_jpg.zip%2F230600_jpg%2F230600_0035.jpg/full/max/0/default.jpg",
+                "service": [
+                  {
+                    "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2021-10-21.230600%2F230600_jpg.zip%2F230600_jpg%2F230600_0035.jpg",
+                    "profile": "level2",
+                    "type": "ImageService3"
+                  }
+                ],
+                "type": "Image"
+              },
+              "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-10-21.230600/archive-35-6/canvas"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-10-21.230600/archive-35-6/georeferencing",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://annotations.allmaps.org/maps/8e183f033312898f",
+              "type": "Annotation",
+              "created": "2026-11-30T19:01:53.276Z",
+              "modified": "2026-11-30T19:01:53.276Z",
+              "motivation": "georeferencing",
+              "target": {
+                "type": "SpecificResource",
+                "source": {
+                  "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2021-10-21.230600%2F230600_jpg.zip%2F230600_jpg%2F230600_0035.jpg",
+                  "type": "ImageService3",
+                  "height": 3507,
+                  "width": 2481,
+                  "partOf": [
+                    {
+                      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-10-21.230600/archive-35-6/canvas",
+                      "type": "Canvas",
+                      "label": {
+                        "en": [
+                          "Nagarjunsagar-Srisailam Tiger Reserve – Page 36 (page scan)"
+                        ]
+                      },
+                      "partOf": [
+                        {
+                          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2021-10-21.230600.json",
+                          "type": "Manifest",
+                          "label": {
+                            "en": [
+                              "Nagarjunsagar-Srisailam Tiger Reserve – ESZ notification"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "selector": {
+                  "type": "SvgSelector",
+                  "value": "<svg width=\"2481\" height=\"3507\"><polygon points=\"0,0 0,3507 2481,3507 2481,0\" /></svg>"
+                }
+              },
+              "body": {
+                "type": "FeatureCollection",
+                "transformation": {
+                  "type": "polynomial",
+                  "options": {
+                    "order": 1
+                  }
+                },
+                "features": [
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1633,
+                        799
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        79.26968252381027,
+                        16.50299834964551
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1133,
+                        2297
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        78.91924350730943,
+                        15.187555437495218
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        478,
+                        1377
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        78.4576990645308,
+                        15.995598524119474
+                      ]
+                    }
+                  }
+                ],
+                "_allmaps": {
+                  "id": "https://annotations.allmaps.org/maps/8e183f033312898f",
+                  "version": "https://annotations.allmaps.org/maps/8e183f033312898f@a2c7f3790bd7f33b",
+                  "image": {
+                    "id": "https://annotations.allmaps.org/images/93de41115fd0c87f",
+                    "version": "https://annotations.allmaps.org/images/93de41115fd0c87f@f7f9b33d5fa2ac70",
+                    "canvases": [
+                      {
+                        "id": "https://annotations.allmaps.org/canvases/df697e1a8c64f604",
+                        "manifests": [
+                          {
+                            "id": "https://annotations.allmaps.org/manifests/cae9ac8f4b3d94fb"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "scale": 0.011679,
+                  "area": 63789529416.8
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004/archive-46-0/canvas",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "Marine Sanctuary (Gulf of Kutch) – ESZ notification – Page 47 (page scan)"
+        ]
+      },
+      "width": 3295,
+      "height": 4673,
+      "metadata": [
+        {
+          "label": {
+            "en": [
+              "Gazette"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://egazette.servantsofknowledge.in/details/in.gazette.central.e.2013-08-22.004/\">in.gazette.central.e.2013-08-22.004</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Published"
+            ]
+          },
+          "value": {
+            "en": [
+              "2013-08-22"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Order number"
+            ]
+          },
+          "value": {
+            "en": [
+              "S.O. 2561"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Status"
+            ]
+          },
+          "value": {
+            "en": [
+              "Final"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "State"
+            ]
+          },
+          "value": {
+            "en": [
+              "Gujarat"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "MoEFCC PDF"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://moef.gov.in/uploads/2017/06/S.O.%202561%20%5B22.08.2013%5D%20Final%20ESZ%20Notification%20on%20Marine%20National%20and%20Marine%20Sanctuary%2C%20Gujarat.pdf\">https://moef.gov.in/uploads/2017/06/S.O.%202561%20%5B22.08.2013%5D%20Final%20ESZ%20Notification%20on%20Marine%20National%20and%20Marine%20Sanctuary%2C%20Gujarat.pdf</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Archive.org"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://archive.org/details/in.gazette.central.e.2013-08-22.004\">https://archive.org/details/in.gazette.central.e.2013-08-22.004</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Page"
+            ]
+          },
+          "value": {
+            "en": [
+              "47"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Image source"
+            ]
+          },
+          "value": {
+            "en": [
+              "Page scan (archive.org)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Georeferenced"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://annotations.allmaps.org/maps/0d475494b94c2b4c\">Allmaps</a>"
+            ]
+          }
+        }
+      ],
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2013-08-22.004%2F004_jp2.zip%2F004_jp2%2F004_0046.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "partOf": [
+        {
+          "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2013-08-22.004/manifest.json",
+          "type": "Manifest"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004/archive-46-0/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004/archive-46-0/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "format": "image/jpeg",
+                "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2013-08-22.004%2F004_jp2.zip%2F004_jp2%2F004_0046.jp2/full/max/0/default.jpg",
+                "service": [
+                  {
+                    "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2013-08-22.004%2F004_jp2.zip%2F004_jp2%2F004_0046.jp2",
+                    "profile": "level2",
+                    "type": "ImageService3"
+                  }
+                ],
+                "type": "Image"
+              },
+              "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004/archive-46-0/canvas"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004/archive-46-0/georeferencing",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://annotations.allmaps.org/maps/0d475494b94c2b4c",
+              "type": "Annotation",
+              "created": "2026-11-30T18:30:19.760Z",
+              "modified": "2026-11-30T18:30:19.760Z",
+              "motivation": "georeferencing",
+              "target": {
+                "type": "SpecificResource",
+                "source": {
+                  "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2013-08-22.004%2F004_jp2.zip%2F004_jp2%2F004_0046.jp2",
+                  "type": "ImageService3",
+                  "height": 4673,
+                  "width": 3295,
+                  "partOf": [
+                    {
+                      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004/archive-46-0/canvas",
+                      "type": "Canvas",
+                      "label": {
+                        "en": [
+                          "Marine Sanctuary (Gulf of Kutch) – Page 47 (page scan)"
+                        ]
+                      },
+                      "partOf": [
+                        {
+                          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2013-08-22.004.json",
+                          "type": "Manifest",
+                          "label": {
+                            "en": [
+                              "Marine Sanctuary (Gulf of Kutch) – ESZ notification"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "selector": {
+                  "type": "SvgSelector",
+                  "value": "<svg width=\"3295\" height=\"4673\"><polygon points=\"0,0 0,4673 3295,4673 3295,0\" /></svg>"
+                }
+              },
+              "body": {
+                "type": "FeatureCollection",
+                "transformation": {
+                  "type": "polynomial",
+                  "options": {
+                    "order": 1
+                  }
+                },
+                "features": [
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        693,
+                        3273
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        69.33,
+                        23
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        2666,
+                        3680
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        69.166,
+                        22.166
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1114,
+                        707
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        70.5,
+                        22.833
+                      ]
+                    }
+                  }
+                ],
+                "_allmaps": {
+                  "id": "https://annotations.allmaps.org/maps/0d475494b94c2b4c",
+                  "version": "https://annotations.allmaps.org/maps/0d475494b94c2b4c@3df769a6844cc56a",
+                  "image": {
+                    "id": "https://annotations.allmaps.org/images/02030c727e616df5",
+                    "version": "https://annotations.allmaps.org/images/02030c727e616df5@4f087c86839b51f7",
+                    "canvases": [
+                      {
+                        "id": "https://annotations.allmaps.org/canvases/19c5f59fb6b4aea7",
+                        "manifests": [
+                          {
+                            "id": "https://annotations.allmaps.org/manifests/44f10d65f469dff8"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "scale": 0.021407,
+                  "area": 33601200657.16
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2022-05-04.235561/archive-15-0/canvas",
       "type": "Canvas",
@@ -665,6 +1267,307 @@
                   },
                   "scale": 0.019262,
                   "area": 22688445139.2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-09.178021/archive-37-0/canvas",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "Satpura National Park – ESZ notification – Page 38 (page scan)"
+        ]
+      },
+      "width": 2481,
+      "height": 3508,
+      "metadata": [
+        {
+          "label": {
+            "en": [
+              "Gazette"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://egazette.servantsofknowledge.in/details/in.gazette.central.e.2017-08-09.178021/\">in.gazette.central.e.2017-08-09.178021</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Published"
+            ]
+          },
+          "value": {
+            "en": [
+              "2017-08-09"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Order number"
+            ]
+          },
+          "value": {
+            "en": [
+              "S.O. 2538 (E)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Status"
+            ]
+          },
+          "value": {
+            "en": [
+              "Final"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "State"
+            ]
+          },
+          "value": {
+            "en": [
+              "Madhya Pradesh"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "MoEFCC PDF"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://moef.gov.in/uploads/2017/06/Satpura%20Tiger%20Reserve%2C%20Madhya%20Pradesh.pdf\">https://moef.gov.in/uploads/2017/06/Satpura%20Tiger%20Reserve%2C%20Madhya%20Pradesh.pdf</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Archive.org"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://archive.org/details/in.gazette.central.e.2017-08-09.178021\">https://archive.org/details/in.gazette.central.e.2017-08-09.178021</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Page"
+            ]
+          },
+          "value": {
+            "en": [
+              "38"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Image source"
+            ]
+          },
+          "value": {
+            "en": [
+              "Page scan (archive.org)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Georeferenced"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://annotations.allmaps.org/maps/de4d0adb397236c4\">Allmaps</a>"
+            ]
+          }
+        }
+      ],
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-08-09.178021%2F178021_jp2.zip%2F178021_jp2%2F178021_0037.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "partOf": [
+        {
+          "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2017-08-09.178021/manifest.json",
+          "type": "Manifest"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-09.178021/archive-37-0/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-09.178021/archive-37-0/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "format": "image/jpeg",
+                "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-08-09.178021%2F178021_jp2.zip%2F178021_jp2%2F178021_0037.jp2/full/max/0/default.jpg",
+                "service": [
+                  {
+                    "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-08-09.178021%2F178021_jp2.zip%2F178021_jp2%2F178021_0037.jp2",
+                    "profile": "level2",
+                    "type": "ImageService3"
+                  }
+                ],
+                "type": "Image"
+              },
+              "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-09.178021/archive-37-0/canvas"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-09.178021/archive-37-0/georeferencing",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://annotations.allmaps.org/maps/de4d0adb397236c4",
+              "type": "Annotation",
+              "created": "2026-11-30T19:43:37.958Z",
+              "modified": "2026-11-30T19:43:37.958Z",
+              "motivation": "georeferencing",
+              "target": {
+                "type": "SpecificResource",
+                "source": {
+                  "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-08-09.178021%2F178021_jp2.zip%2F178021_jp2%2F178021_0037.jp2",
+                  "type": "ImageService3",
+                  "height": 3508,
+                  "width": 2481,
+                  "partOf": [
+                    {
+                      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-09.178021/archive-37-0/canvas",
+                      "type": "Canvas",
+                      "label": {
+                        "en": [
+                          "Satpura National Park – Page 38 (page scan)"
+                        ]
+                      },
+                      "partOf": [
+                        {
+                          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-09.178021.json",
+                          "type": "Manifest",
+                          "label": {
+                            "en": [
+                              "Satpura National Park – ESZ notification"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "selector": {
+                  "type": "SvgSelector",
+                  "value": "<svg width=\"2481\" height=\"3508\"><polygon points=\"0,0 0,3508 2481,3508 2481,0\" /></svg>"
+                }
+              },
+              "body": {
+                "type": "FeatureCollection",
+                "transformation": {
+                  "type": "polynomial",
+                  "options": {
+                    "order": 1
+                  }
+                },
+                "features": [
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1710,
+                        1212
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        78.47046751843874,
+                        22.375534838082643
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        628,
+                        1304
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        77.94230458771545,
+                        22.337744920750325
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        713,
+                        638
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        77.98518996874725,
+                        22.607575547596554
+                      ]
+                    }
+                  }
+                ],
+                "_allmaps": {
+                  "id": "https://annotations.allmaps.org/maps/de4d0adb397236c4",
+                  "version": "https://annotations.allmaps.org/maps/de4d0adb397236c4@c883010f67a51ba4",
+                  "image": {
+                    "id": "https://annotations.allmaps.org/images/f0cb645963552495",
+                    "version": "https://annotations.allmaps.org/images/f0cb645963552495@e902ed3692f1e6dd",
+                    "canvases": [
+                      {
+                        "id": "https://annotations.allmaps.org/canvases/749cb3ca72386a0a",
+                        "manifests": [
+                          {
+                            "id": "https://annotations.allmaps.org/manifests/a4160444a15609d4"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "scale": 0.021022,
+                  "area": 19694381847.17
                 }
               }
             }
@@ -6837,6 +7740,307 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997/archive-53-3/canvas",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "Jaisamand Wildlife Sanctuary – ESZ notification – Page 54 (page scan)"
+        ]
+      },
+      "width": 2481,
+      "height": 3507,
+      "metadata": [
+        {
+          "label": {
+            "en": [
+              "Gazette"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://egazette.servantsofknowledge.in/details/in.gazette.central.e.2020-08-06.220997/\">in.gazette.central.e.2020-08-06.220997</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Published"
+            ]
+          },
+          "value": {
+            "en": [
+              "2020-08-06"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Order number"
+            ]
+          },
+          "value": {
+            "en": [
+              "S.O. 2631(E)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Status"
+            ]
+          },
+          "value": {
+            "en": [
+              "Final"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "State"
+            ]
+          },
+          "value": {
+            "en": [
+              "Rajasthan"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "MoEFCC PDF"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://moef.gov.in/uploads/2019/10/jaismund.pdf\">https://moef.gov.in/uploads/2019/10/jaismund.pdf</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Archive.org"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://archive.org/details/in.gazette.central.e.2020-08-06.220997\">https://archive.org/details/in.gazette.central.e.2020-08-06.220997</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Page"
+            ]
+          },
+          "value": {
+            "en": [
+              "54"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Image source"
+            ]
+          },
+          "value": {
+            "en": [
+              "Page scan (archive.org)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Georeferenced"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://annotations.allmaps.org/maps/381568cf56f237ef\">Allmaps</a>"
+            ]
+          }
+        }
+      ],
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-08-06.220997%2F220997_jpg.zip%2F220997_jpg%2F220997_0053.jpg/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "partOf": [
+        {
+          "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2020-08-06.220997/manifest.json",
+          "type": "Manifest"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997/archive-53-3/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997/archive-53-3/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "format": "image/jpeg",
+                "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-08-06.220997%2F220997_jpg.zip%2F220997_jpg%2F220997_0053.jpg/full/max/0/default.jpg",
+                "service": [
+                  {
+                    "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-08-06.220997%2F220997_jpg.zip%2F220997_jpg%2F220997_0053.jpg",
+                    "profile": "level2",
+                    "type": "ImageService3"
+                  }
+                ],
+                "type": "Image"
+              },
+              "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997/archive-53-3/canvas"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997/archive-53-3/georeferencing",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://annotations.allmaps.org/maps/381568cf56f237ef",
+              "type": "Annotation",
+              "created": "2026-11-30T17:32:57.293Z",
+              "modified": "2026-11-30T17:32:57.293Z",
+              "motivation": "georeferencing",
+              "target": {
+                "type": "SpecificResource",
+                "source": {
+                  "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-08-06.220997%2F220997_jpg.zip%2F220997_jpg%2F220997_0053.jpg",
+                  "type": "ImageService3",
+                  "height": 3507,
+                  "width": 2481,
+                  "partOf": [
+                    {
+                      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997/archive-53-3/canvas",
+                      "type": "Canvas",
+                      "label": {
+                        "en": [
+                          "Jaisamand Wildlife Sanctuary – Page 54 (page scan)"
+                        ]
+                      },
+                      "partOf": [
+                        {
+                          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-08-06.220997.json",
+                          "type": "Manifest",
+                          "label": {
+                            "en": [
+                              "Jaisamand Wildlife Sanctuary – ESZ notification"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "selector": {
+                  "type": "SvgSelector",
+                  "value": "<svg width=\"2481\" height=\"3507\"><polygon points=\"0,0 0,3507 2481,3507 2481,0\" /></svg>"
+                }
+              },
+              "body": {
+                "type": "FeatureCollection",
+                "transformation": {
+                  "type": "polynomial",
+                  "options": {
+                    "order": 1
+                  }
+                },
+                "features": [
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1942,
+                        608
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        74.06429824489527,
+                        24.42766928751996
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        397,
+                        1058
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        73.72381322592281,
+                        24.371485031855883
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1019,
+                        2361
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        73.86204102857462,
+                        24.216580758566252
+                      ]
+                    }
+                  }
+                ],
+                "_allmaps": {
+                  "id": "https://annotations.allmaps.org/maps/381568cf56f237ef",
+                  "version": "https://annotations.allmaps.org/maps/381568cf56f237ef@9a96ee6317025511",
+                  "image": {
+                    "id": "https://annotations.allmaps.org/images/17ab3e6bb503e818",
+                    "version": "https://annotations.allmaps.org/images/17ab3e6bb503e818@7563d91c03719998",
+                    "canvases": [
+                      {
+                        "id": "https://annotations.allmaps.org/canvases/b6dc122fd65af58c",
+                        "manifests": [
+                          {
+                            "id": "https://annotations.allmaps.org/manifests/17b34dc38cfb0d98"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "scale": 0.058048,
+                  "area": 2582192135.98
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2015-02-24.163111/archive-16-2/canvas",
       "type": "Canvas",
       "label": {
@@ -8635,6 +9839,307 @@
                   },
                   "scale": 0.310536,
                   "area": 90242477.38
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572/archive-18-1/canvas",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "City Bird Sanctuary – ESZ notification – Page 19 (page scan)"
+        ]
+      },
+      "width": 2550,
+      "height": 3301,
+      "metadata": [
+        {
+          "label": {
+            "en": [
+              "Gazette"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://egazette.servantsofknowledge.in/details/in.gazette.central.e.2017-01-10.173572/\">in.gazette.central.e.2017-01-10.173572</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Published"
+            ]
+          },
+          "value": {
+            "en": [
+              "2017-01-10"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Order number"
+            ]
+          },
+          "value": {
+            "en": [
+              "S. O. 69 (E)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Status"
+            ]
+          },
+          "value": {
+            "en": [
+              "Final"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "State"
+            ]
+          },
+          "value": {
+            "en": [
+              "Chandigarh"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "MoEFCC PDF"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://moef.gov.in/uploads/2017/06/City%20Bird%20Sanctuary%2C%20Chandigarh_1.pdf\">https://moef.gov.in/uploads/2017/06/City%20Bird%20Sanctuary%2C%20Chandigarh_1.pdf</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Archive.org"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://archive.org/details/in.gazette.central.e.2017-01-10.173572\">https://archive.org/details/in.gazette.central.e.2017-01-10.173572</a>"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Page"
+            ]
+          },
+          "value": {
+            "en": [
+              "19"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Image source"
+            ]
+          },
+          "value": {
+            "en": [
+              "Page scan (archive.org)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Georeferenced"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://annotations.allmaps.org/maps/0bf5fd4d8bf7f8c4\">Allmaps</a>"
+            ]
+          }
+        }
+      ],
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-01-10.173572%2F173572_jp2.zip%2F173572_jp2%2F173572_0018.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "partOf": [
+        {
+          "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2017-01-10.173572/manifest.json",
+          "type": "Manifest"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572/archive-18-1/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572/archive-18-1/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "format": "image/jpeg",
+                "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-01-10.173572%2F173572_jp2.zip%2F173572_jp2%2F173572_0018.jp2/full/max/0/default.jpg",
+                "service": [
+                  {
+                    "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-01-10.173572%2F173572_jp2.zip%2F173572_jp2%2F173572_0018.jp2",
+                    "profile": "level2",
+                    "type": "ImageService3"
+                  }
+                ],
+                "type": "Image"
+              },
+              "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572/archive-18-1/canvas"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572/archive-18-1/georeferencing",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://annotations.allmaps.org/maps/0bf5fd4d8bf7f8c4",
+              "type": "Annotation",
+              "created": "2026-11-30T15:47:18.339Z",
+              "modified": "2026-11-30T15:47:18.339Z",
+              "motivation": "georeferencing",
+              "target": {
+                "type": "SpecificResource",
+                "source": {
+                  "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-01-10.173572%2F173572_jp2.zip%2F173572_jp2%2F173572_0018.jp2",
+                  "type": "ImageService3",
+                  "height": 3301,
+                  "width": 2550,
+                  "partOf": [
+                    {
+                      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572/archive-18-1/canvas",
+                      "type": "Canvas",
+                      "label": {
+                        "en": [
+                          "City Bird Sanctuary – Page 19 (page scan)"
+                        ]
+                      },
+                      "partOf": [
+                        {
+                          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-01-10.173572.json",
+                          "type": "Manifest",
+                          "label": {
+                            "en": [
+                              "City Bird Sanctuary – ESZ notification"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "selector": {
+                  "type": "SvgSelector",
+                  "value": "<svg width=\"2550\" height=\"3301\"><polygon points=\"0,0 0,3301 2550,3301 2550,0\" /></svg>"
+                }
+              },
+              "body": {
+                "type": "FeatureCollection",
+                "transformation": {
+                  "type": "polynomial",
+                  "options": {
+                    "order": 1
+                  }
+                },
+                "features": [
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1308,
+                        666
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        76.78006639802715,
+                        30.7303131668908
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1476,
+                        909
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        76.78151370054178,
+                        30.728570327727553
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        959,
+                        1255
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        76.77722253930284,
+                        30.72609906743536
+                      ]
+                    }
+                  }
+                ],
+                "_allmaps": {
+                  "id": "https://annotations.allmaps.org/maps/0bf5fd4d8bf7f8c4",
+                  "version": "https://annotations.allmaps.org/maps/0bf5fd4d8bf7f8c4@cf2a7cb257b915bc",
+                  "image": {
+                    "id": "https://annotations.allmaps.org/images/42b568b28a1d7f17",
+                    "version": "https://annotations.allmaps.org/images/42b568b28a1d7f17@be3f94deee9c3d62",
+                    "canvases": [
+                      {
+                        "id": "https://annotations.allmaps.org/canvases/e654be205629af90",
+                        "manifests": [
+                          {
+                            "id": "https://annotations.allmaps.org/manifests/0507d3d0a3e29821"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "scale": 1.251099,
+                  "area": 5377771.04
                 }
               }
             }
