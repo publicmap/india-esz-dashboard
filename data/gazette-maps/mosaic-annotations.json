@@ -123,6 +123,7 @@
               }
             ]
           },
+          "year": 2021,
           "scale": 0.011679,
           "area": 63789529416.8
         }
@@ -151,7 +152,7 @@
               "type": "Canvas",
               "label": {
                 "en": [
-                  "Marine Sanctuary (Gulf of Kutch) – Page 47 (page scan)"
+                  "Marine National Park, Gulf of Kutch – Page 47 (page scan)"
                 ]
               },
               "partOf": [
@@ -160,7 +161,7 @@
                   "type": "Manifest",
                   "label": {
                     "en": [
-                      "Marine Sanctuary (Gulf of Kutch) – ESZ notification"
+                      "Marine National Park, Gulf of Kutch – ESZ notification"
                     ]
                   }
                 }
@@ -248,6 +249,7 @@
               }
             ]
           },
+          "year": 2013,
           "scale": 0.021407,
           "area": 33601200657.16
         }
@@ -393,6 +395,7 @@
               }
             ]
           },
+          "year": 2022,
           "scale": 0.019271,
           "area": 23428261934.14
         }
@@ -522,6 +525,7 @@
               }
             ]
           },
+          "year": 2017,
           "scale": 0.019262,
           "area": 22688445139.2
         }
@@ -647,6 +651,7 @@
               }
             ]
           },
+          "year": 2017,
           "scale": 0.021022,
           "area": 19694381847.17
         }
@@ -772,6 +777,7 @@
               }
             ]
           },
+          "year": 2024,
           "scale": 0.023748,
           "area": 15432894352.66
         }
@@ -897,6 +903,7 @@
               }
             ]
           },
+          "year": 2014,
           "scale": 0.024037,
           "area": 15062155958.86
         }
@@ -1038,6 +1045,7 @@
               }
             ]
           },
+          "year": 2017,
           "scale": 0.026805,
           "area": 12113059410.34
         }
@@ -1179,149 +1187,9 @@
               }
             ]
           },
+          "year": 2020,
           "scale": 0.026896,
           "area": 12027507731.77
-        }
-      }
-    },
-    {
-      "@context": [
-        "http://iiif.io/api/extension/georef/1/context.json",
-        "http://iiif.io/api/presentation/3/context.json"
-      ],
-      "id": "https://annotations.allmaps.org/maps/a69db9bde740114a",
-      "type": "Annotation",
-      "created": "2026-09-18T18:40:48.969Z",
-      "modified": "2026-09-18T18:40:48.969Z",
-      "motivation": "georeferencing",
-      "target": {
-        "type": "SpecificResource",
-        "source": {
-          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-04-13.175405%2F175405_jp2.zip%2F175405_jp2%2F175405_0034.jp2",
-          "type": "ImageService3",
-          "height": 3509,
-          "width": 2480,
-          "partOf": [
-            {
-              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-04-13.175405/archive-34-2/canvas",
-              "type": "Canvas",
-              "label": {
-                "en": [
-                  "Mookambika Wildlife Sanctuary – Page 35 (page scan)"
-                ]
-              },
-              "partOf": [
-                {
-                  "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-04-13.175405.json",
-                  "type": "Manifest",
-                  "label": {
-                    "en": [
-                      "Mookambika Wildlife Sanctuary – ESZ notification"
-                    ]
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        "selector": {
-          "type": "SvgSelector",
-          "value": "<svg width=\"2480\" height=\"3509\"><polygon points=\"0,0 0,3509 2480,3509 2480,0\" /></svg>"
-        }
-      },
-      "body": {
-        "type": "FeatureCollection",
-        "transformation": {
-          "type": "polynomial",
-          "options": {
-            "order": 1
-          }
-        },
-        "features": [
-          {
-            "type": "Feature",
-            "properties": {
-              "resourceCoords": [
-                692,
-                1176
-              ]
-            },
-            "geometry": {
-              "type": "Point",
-              "coordinates": [
-                74.66498479591047,
-                13.981685474362678
-              ]
-            }
-          },
-          {
-            "type": "Feature",
-            "properties": {
-              "resourceCoords": [
-                1173,
-                1605
-              ]
-            },
-            "geometry": {
-              "type": "Point",
-              "coordinates": [
-                74.81347856559057,
-                13.836196938741026
-              ]
-            }
-          },
-          {
-            "type": "Feature",
-            "properties": {
-              "resourceCoords": [
-                1796,
-                1552
-              ]
-            },
-            "geometry": {
-              "type": "Point",
-              "coordinates": [
-                75.00219950923025,
-                13.852593809299307
-              ]
-            }
-          },
-          {
-            "type": "Feature",
-            "properties": {
-              "resourceCoords": [
-                1004,
-                2025
-              ]
-            },
-            "geometry": {
-              "type": "Point",
-              "coordinates": [
-                74.7608321132254,
-                13.6934054461409
-              ]
-            }
-          }
-        ],
-        "_allmaps": {
-          "id": "https://annotations.allmaps.org/maps/a69db9bde740114a",
-          "version": "https://annotations.allmaps.org/maps/a69db9bde740114a@e743e72834111968",
-          "image": {
-            "id": "https://annotations.allmaps.org/images/6d73f99799b21c00",
-            "version": "https://annotations.allmaps.org/images/6d73f99799b21c00@b79bf4e014cffce1",
-            "canvases": [
-              {
-                "id": "https://annotations.allmaps.org/canvases/bb6fe56641a6c340",
-                "manifests": [
-                  {
-                    "id": "https://annotations.allmaps.org/manifests/4c3a275442f92a47"
-                  }
-                ]
-              }
-            ]
-          },
-          "scale": 0.028422,
-          "area": 10772866359.35
         }
       }
     },
@@ -1445,6 +1313,7 @@
               }
             ]
           },
+          "year": 2026,
           "scale": 0.028582,
           "area": 10653361788.15
         }
@@ -1570,6 +1439,7 @@
               }
             ]
           },
+          "year": 2023,
           "scale": 0.028785,
           "area": 10503801628.73
         }
@@ -1699,6 +1569,7 @@
               }
             ]
           },
+          "year": 2021,
           "scale": 0.030783,
           "area": 9182271869.19
         }
@@ -1824,6 +1695,7 @@
               }
             ]
           },
+          "year": 2020,
           "scale": 0.031994,
           "area": 8502405471.08
         }
@@ -1949,6 +1821,7 @@
               }
             ]
           },
+          "year": 2020,
           "scale": 0.032455,
           "area": 8262950035.86
         }
@@ -2074,6 +1947,7 @@
               }
             ]
           },
+          "year": 2020,
           "scale": 0.036467,
           "area": 6542867422.82
         }
@@ -2199,6 +2073,7 @@
               }
             ]
           },
+          "year": 2026,
           "scale": 0.036931,
           "area": 6381309927.1
         }
@@ -2324,6 +2199,7 @@
               }
             ]
           },
+          "year": 2017,
           "scale": 0.078379,
           "area": 5665806927.28
         }
@@ -2465,6 +2341,7 @@
               }
             ]
           },
+          "year": 2026,
           "scale": 0.040935,
           "area": 5194021117.74
         }
@@ -2642,6 +2519,7 @@
               }
             ]
           },
+          "year": 2019,
           "scale": 0.043277,
           "area": 4494300104.92
         }
@@ -2771,6 +2649,7 @@
               }
             ]
           },
+          "year": 2021,
           "scale": 0.045845,
           "area": 4139825254.87
         }
@@ -2912,6 +2791,7 @@
               }
             ]
           },
+          "year": 2026,
           "scale": 0.047448,
           "area": 3865944703.22
         }
@@ -3037,6 +2917,7 @@
               }
             ]
           },
+          "year": 2026,
           "scale": 0.050368,
           "area": 3430629947.49
         }
@@ -3162,6 +3043,7 @@
               }
             ]
           },
+          "year": 2020,
           "scale": 0.05412,
           "area": 2970624326.88
         }
@@ -3291,6 +3173,7 @@
               }
             ]
           },
+          "year": 2017,
           "scale": 0.055893,
           "area": 2694460908.49
         }
@@ -3416,6 +3299,7 @@
               }
             ]
           },
+          "year": 2020,
           "scale": 0.058048,
           "area": 2582192135.98
         }
@@ -3541,6 +3425,7 @@
               }
             ]
           },
+          "year": 2015,
           "scale": 0.06143,
           "area": 2306086687.51
         }
@@ -3666,6 +3551,7 @@
               }
             ]
           },
+          "year": 2017,
           "scale": 0.071771,
           "area": 1634144790.49
         }
@@ -3791,6 +3677,7 @@
               }
             ]
           },
+          "year": 2017,
           "scale": 0.106449,
           "area": 742849505.24
         }
@@ -3916,6 +3803,7 @@
               }
             ]
           },
+          "year": 2017,
           "scale": 0.124989,
           "area": 557110183.24
         }
@@ -4041,6 +3929,7 @@
               }
             ]
           },
+          "year": 2015,
           "scale": 0.162111,
           "area": 331137790.84
         }
@@ -4166,6 +4055,7 @@
               }
             ]
           },
+          "year": 2017,
           "scale": 0.310536,
           "area": 90242477.38
         }
@@ -4291,6 +4181,7 @@
               }
             ]
           },
+          "year": 2017,
           "scale": 1.251099,
           "area": 5377771.04
         }

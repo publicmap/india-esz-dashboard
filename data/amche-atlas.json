@@ -80,9 +80,97 @@
       }
     },
     {
+      "id": "relation/13617703",
+      "type": "osm",
+      "title": "Sundarbans National Park (boundary)",
+      "description": "Not yet notified &middot; West Bengal",
+      "tags": [
+        "West Bengal",
+        "Not yet notified"
+      ],
+      "initiallyChecked": false,
+      "attribution": "&copy; OpenStreetMap contributors (via Overpass API)",
+      "style": {
+        "line-color": "#898781",
+        "line-width": 2,
+        "fill-color": "#898781",
+        "fill-opacity": 0.15,
+        "text-field": [
+          "get",
+          "name"
+        ]
+      }
+    },
+    {
+      "id": "relation/15694340",
+      "type": "osm",
+      "title": "Bandhavgarh National Park (boundary)",
+      "description": "Final ESZ notified &middot; Madhya Pradesh",
+      "tags": [
+        "Madhya Pradesh",
+        "Final ESZ notified"
+      ],
+      "initiallyChecked": false,
+      "attribution": "&copy; OpenStreetMap contributors (via Overpass API)",
+      "style": {
+        "line-color": "#0ca30c",
+        "line-width": 2,
+        "fill-color": "#0ca30c",
+        "fill-opacity": 0.15,
+        "text-field": [
+          "get",
+          "name"
+        ]
+      }
+    },
+    {
+      "id": "relation/16831555",
+      "type": "osm",
+      "title": "Jim Corbett National Park (boundary)",
+      "description": "Not yet notified &middot; Uttarakhand",
+      "tags": [
+        "Uttarakhand",
+        "Not yet notified"
+      ],
+      "initiallyChecked": false,
+      "attribution": "&copy; OpenStreetMap contributors (via Overpass API)",
+      "style": {
+        "line-color": "#898781",
+        "line-width": 2,
+        "fill-color": "#898781",
+        "fill-opacity": 0.15,
+        "text-field": [
+          "get",
+          "name"
+        ]
+      }
+    },
+    {
+      "id": "relation/9474608",
+      "type": "osm",
+      "title": "Pilibhit Tiger Reserve (boundary)",
+      "description": "Draft ESZ notified &middot; Uttar Pradesh",
+      "tags": [
+        "Uttar Pradesh",
+        "Draft ESZ notified"
+      ],
+      "initiallyChecked": false,
+      "attribution": "&copy; OpenStreetMap contributors (via Overpass API)",
+      "style": {
+        "line-color": "#fab219",
+        "line-width": 2,
+        "fill-color": "#fab219",
+        "fill-opacity": 0.15,
+        "text-field": [
+          "get",
+          "name"
+        ]
+      }
+    },
+    {
       "id": "relation/15743640",
       "type": "osm",
-      "title": "Kevladev National Park (boundary)",
+      "title": "Keoladeo National Park (boundary)",
       "description": "Final ESZ notified &middot; Rajasthan",
       "tags": [
         "Rajasthan",
@@ -168,12 +256,12 @@
       }
     },
     {
-      "id": "relation/15876412",
+      "id": "relation/9282503",
       "type": "osm",
-      "title": "Gulmarg Wildlife Sanctuary (boundary)",
-      "description": "Final ESZ notified &middot; Jammu and Kashmir",
+      "title": "Mount Manipur National Park (boundary)",
+      "description": "Final ESZ notified &middot; Andaman and Nicobar Islands",
       "tags": [
-        "Jammu and Kashmir",
+        "Andaman and Nicobar Islands",
         "Final ESZ notified"
       ],
       "initiallyChecked": false,
@@ -190,12 +278,12 @@
       }
     },
     {
-      "id": "relation/9282503",
+      "id": "relation/15876412",
       "type": "osm",
-      "title": "Mount Manipur National Park (boundary)",
-      "description": "Final ESZ notified &middot; Andaman and Nicobar Islands",
+      "title": "Gulmarg Wildlife Sanctuary (boundary)",
+      "description": "Final ESZ notified &middot; Jammu and Kashmir",
       "tags": [
-        "Andaman and Nicobar Islands",
+        "Jammu and Kashmir",
         "Final ESZ notified"
       ],
       "initiallyChecked": false,
@@ -234,53 +322,31 @@
       }
     },
     {
-      "id": "relation/19289292",
-      "type": "osm",
-      "title": "Simlipal National Park (boundary)",
-      "description": "Draft ESZ notified &middot; Odisha",
-      "tags": [
-        "Odisha",
-        "Draft ESZ notified"
-      ],
-      "initiallyChecked": false,
-      "attribution": "&copy; OpenStreetMap contributors (via Overpass API)",
-      "style": {
-        "line-color": "#fab219",
-        "line-width": 2,
-        "fill-color": "#fab219",
-        "fill-opacity": 0.15,
-        "text-field": [
-          "get",
-          "name"
-        ]
-      }
-    },
-    {
-      "id": "relation/9474608",
-      "type": "osm",
-      "title": "Pilibhit Tiger Reserve (boundary)",
-      "description": "Draft ESZ notified &middot; Uttar Pradesh",
-      "tags": [
-        "Uttar Pradesh",
-        "Draft ESZ notified"
-      ],
-      "initiallyChecked": false,
-      "attribution": "&copy; OpenStreetMap contributors (via Overpass API)",
-      "style": {
-        "line-color": "#fab219",
-        "line-width": 2,
-        "fill-color": "#fab219",
-        "fill-opacity": 0.15,
-        "text-field": [
-          "get",
-          "name"
-        ]
-      }
-    },
-    {
       "id": "relation/9483703",
       "type": "osm",
       "title": "Kaziranga National Park (boundary)",
+      "description": "Not yet notified &middot; Assam",
+      "tags": [
+        "Assam",
+        "Not yet notified"
+      ],
+      "initiallyChecked": false,
+      "attribution": "&copy; OpenStreetMap contributors (via Overpass API)",
+      "style": {
+        "line-color": "#898781",
+        "line-width": 2,
+        "fill-color": "#898781",
+        "fill-opacity": 0.15,
+        "text-field": [
+          "get",
+          "name"
+        ]
+      }
+    },
+    {
+      "id": "relation/126713905",
+      "type": "osm",
+      "title": "Manas National Park (boundary)",
       "description": "Not yet notified &middot; Assam",
       "tags": [
         "Assam",
@@ -520,64 +586,20 @@
       }
     },
     {
-      "id": "relation/13617703",
+      "id": "relation/19289292",
       "type": "osm",
-      "title": "Sundarbans National Park (boundary)",
-      "description": "Not yet notified &middot; West Bengal",
+      "title": "Simlipal National Park (boundary)",
+      "description": "Draft ESZ notified &middot; Odisha",
       "tags": [
-        "West Bengal",
-        "Not yet notified"
+        "Odisha",
+        "Draft ESZ notified"
       ],
       "initiallyChecked": false,
       "attribution": "&copy; OpenStreetMap contributors (via Overpass API)",
       "style": {
-        "line-color": "#898781",
+        "line-color": "#fab219",
         "line-width": 2,
-        "fill-color": "#898781",
-        "fill-opacity": 0.15,
-        "text-field": [
-          "get",
-          "name"
-        ]
-      }
-    },
-    {
-      "id": "relation/15694340",
-      "type": "osm",
-      "title": "Bandhavgarh National Park (boundary)",
-      "description": "Final ESZ notified &middot; Madhya Pradesh",
-      "tags": [
-        "Madhya Pradesh",
-        "Final ESZ notified"
-      ],
-      "initiallyChecked": false,
-      "attribution": "&copy; OpenStreetMap contributors (via Overpass API)",
-      "style": {
-        "line-color": "#0ca30c",
-        "line-width": 2,
-        "fill-color": "#0ca30c",
-        "fill-opacity": 0.15,
-        "text-field": [
-          "get",
-          "name"
-        ]
-      }
-    },
-    {
-      "id": "relation/16831555",
-      "type": "osm",
-      "title": "Jim Corbett National Park (boundary)",
-      "description": "Not yet notified &middot; Uttarakhand",
-      "tags": [
-        "Uttarakhand",
-        "Not yet notified"
-      ],
-      "initiallyChecked": false,
-      "attribution": "&copy; OpenStreetMap contributors (via Overpass API)",
-      "style": {
-        "line-color": "#898781",
-        "line-width": 2,
-        "fill-color": "#898781",
+        "fill-color": "#fab219",
         "fill-opacity": 0.15,
         "text-field": [
           "get",

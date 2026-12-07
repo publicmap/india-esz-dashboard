@@ -7,7 +7,7 @@
   "type": "Manifest",
   "label": {
     "en": [
-      "Marine Sanctuary (Gulf of Kutch) – ESZ notification"
+      "Marine National Park, Gulf of Kutch – ESZ notification"
     ]
   },
   "summary": {
@@ -251,7 +251,7 @@
                       "type": "Canvas",
                       "label": {
                         "en": [
-                          "Marine Sanctuary (Gulf of Kutch) – Page 47 (page scan)"
+                          "Marine National Park, Gulf of Kutch – Page 47 (page scan)"
                         ]
                       },
                       "partOf": [
@@ -260,7 +260,7 @@
                           "type": "Manifest",
                           "label": {
                             "en": [
-                              "Marine Sanctuary (Gulf of Kutch) – ESZ notification"
+                              "Marine National Park, Gulf of Kutch – ESZ notification"
                             ]
                           }
                         }
@@ -348,6 +348,7 @@
                       }
                     ]
                   },
+                  "year": 2013,
                   "scale": 0.021407,
                   "area": 33601200657.16
                 }

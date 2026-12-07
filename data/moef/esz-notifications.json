@@ -6197,7 +6197,7 @@
     "maps": [],
     "notificationUploadDate": "04/04/2016",
     "orderNumber": "S.O. 353 (E)",
-    "wikidataId": "Q60398704",
+    "wikidataId": "Q2724481",
     "matchConfidence": "exact",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2012-02-29.025"
   },
@@ -6213,7 +6213,7 @@
     "maps": [],
     "notificationUploadDate": "04/04/2016",
     "orderNumber": "S.O. 353 (E)",
-    "wikidataId": "Q60398704",
+    "wikidataId": "Q2724481",
     "matchConfidence": "exact",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2012-02-29.025"
   },
@@ -6229,7 +6229,7 @@
     "maps": [],
     "notificationUploadDate": "06/09/2013",
     "orderNumber": "S.O. 2561",
-    "wikidataId": "Q60398704",
+    "wikidataId": "Q2724481",
     "matchConfidence": "exact",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2013-08-22.004"
   },
@@ -6245,7 +6245,7 @@
     "maps": [],
     "notificationUploadDate": "06/09/2013",
     "orderNumber": "S.O. 2561",
-    "wikidataId": "Q60398704",
+    "wikidataId": "Q2724481",
     "matchConfidence": "exact",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2013-08-22.004"
   },
@@ -16351,7 +16351,7 @@
     "notificationUploadDate": "02/11/2015",
     "orderNumber": "S.O. 2809",
     "wikidataId": "Q235878",
-    "matchConfidence": "fuzzy",
+    "matchConfidence": "exact",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2015-10-13.166269"
   },
   {
@@ -16367,7 +16367,7 @@
     "notificationUploadDate": "24/02/2020",
     "orderNumber": "S.O. 814(E)",
     "wikidataId": "Q235878",
-    "matchConfidence": "fuzzy",
+    "matchConfidence": "exact",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2020-02-21.216310"
   },
   {
@@ -16383,7 +16383,7 @@
     "notificationUploadDate": "29/11/2018",
     "orderNumber": "S.O. 5844(E)",
     "wikidataId": "Q235878",
-    "matchConfidence": "fuzzy",
+    "matchConfidence": "exact",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2018-11-28.193366"
   },
   {
@@ -16399,7 +16399,7 @@
     "notificationUploadDate": "26/07/2019",
     "orderNumber": "S.O. 2608(E)",
     "wikidataId": "Q235878",
-    "matchConfidence": "fuzzy",
+    "matchConfidence": "exact",
     "notificationArchiveLink": null
   },
   {
@@ -16414,8 +16414,8 @@
     "maps": [],
     "notificationUploadDate": "20/11/2019",
     "orderNumber": "S.O. 4150(E)",
-    "wikidataId": null,
-    "matchConfidence": "none",
+    "wikidataId": "Q235878",
+    "matchConfidence": "fuzzy",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2019-11-19.214075"
   },
   {
