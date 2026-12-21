@@ -888,6 +888,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -970,9 +984,13 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
                   "year": 2024,
                   "scale": 0.023748,
-                  "area": 15432894352.66
+                  "area": 15432894352.68
                 }
               }
             }

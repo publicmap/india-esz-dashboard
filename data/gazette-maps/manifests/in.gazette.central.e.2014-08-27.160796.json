@@ -266,6 +266,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -348,9 +362,13 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
                   "year": 2014,
                   "scale": 0.024037,
-                  "area": 15062155958.86
+                  "area": 15062155958.62
                 }
               }
             }

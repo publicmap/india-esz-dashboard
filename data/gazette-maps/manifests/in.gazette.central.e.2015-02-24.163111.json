@@ -448,6 +448,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -519,6 +533,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/46616b8ef3a4a3f2",
                     "version": "https://annotations.allmaps.org/images/46616b8ef3a4a3f2@fd70f8a03f124dce",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/46616b8ef3a4a3f2/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/46616b8ef3a4a3f2/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 361,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/46616b8ef3a4a3f2/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 722,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/06d89ecaf6a5ad1a",
@@ -530,9 +567,31 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        250,
+                        250,
+                        250
+                      ],
+                      "share": 0.862
+                    },
+                    {
+                      "rgb": [
+                        173,
+                        172,
+                        172
+                      ],
+                      "share": 0.095
+                    }
+                  ],
                   "year": 2015,
                   "scale": 0.06143,
-                  "area": 2306086687.51
+                  "area": 2306086687.59
                 }
               }
             }

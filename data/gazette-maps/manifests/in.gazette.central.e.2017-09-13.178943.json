@@ -266,6 +266,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -351,6 +365,10 @@
                         "manifests": []
                       }
                     ]
+                  },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
                   },
                   "year": 2017,
                   "scale": 0.019262,

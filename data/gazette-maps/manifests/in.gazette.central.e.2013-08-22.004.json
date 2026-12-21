@@ -7,7 +7,7 @@
   "type": "Manifest",
   "label": {
     "en": [
-      "Marine National Park, Gulf of Kutch – ESZ notification"
+      "Marine Sanctuary (Gulf of Kutch) – ESZ notification"
     ]
   },
   "summary": {
@@ -251,7 +251,7 @@
                       "type": "Canvas",
                       "label": {
                         "en": [
-                          "Marine National Park, Gulf of Kutch – Page 47 (page scan)"
+                          "Marine Sanctuary (Gulf of Kutch) – Page 47 (page scan)"
                         ]
                       },
                       "partOf": [
@@ -260,9 +260,23 @@
                           "type": "Manifest",
                           "label": {
                             "en": [
-                              "Marine National Park, Gulf of Kutch – ESZ notification"
+                              "Marine Sanctuary (Gulf of Kutch) – ESZ notification"
                             ]
                           }
+                        }
+                      ]
+                    }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
                         }
                       ]
                     }
@@ -337,6 +351,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/02030c727e616df5",
                     "version": "https://annotations.allmaps.org/images/02030c727e616df5@4f087c86839b51f7",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/02030c727e616df5/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/02030c727e616df5/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 361,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/02030c727e616df5/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 721,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/19c5f59fb6b4aea7",
@@ -348,9 +385,31 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        252,
+                        252,
+                        252
+                      ],
+                      "share": 0.875
+                    },
+                    {
+                      "rgb": [
+                        161,
+                        161,
+                        161
+                      ],
+                      "share": 0.058
+                    }
+                  ],
                   "year": 2013,
                   "scale": 0.021407,
-                  "area": 33601200657.16
+                  "area": 33601200656.91
                 }
               }
             }

@@ -272,6 +272,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -343,6 +357,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/0616ac1e5b70b08e",
                     "version": "https://annotations.allmaps.org/images/0616ac1e5b70b08e@2acf3a996910013a",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/0616ac1e5b70b08e/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/0616ac1e5b70b08e/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/0616ac1e5b70b08e/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/fead3a95deb679f1",
@@ -354,6 +391,28 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        253,
+                        253,
+                        253
+                      ],
+                      "share": 0.774
+                    },
+                    {
+                      "rgb": [
+                        173,
+                        180,
+                        172
+                      ],
+                      "share": 0.1
+                    }
+                  ],
                   "year": 2020,
                   "scale": 0.036467,
                   "area": 6542867422.82

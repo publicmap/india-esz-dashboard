@@ -256,6 +256,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -338,9 +352,13 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
                   "year": 2021,
                   "scale": 0.011679,
-                  "area": 63789529416.8
+                  "area": 63789529417.11
                 }
               }
             }
@@ -353,7 +371,7 @@
       "type": "Canvas",
       "label": {
         "en": [
-          "Marine National Park, Gulf of Kutch – ESZ notification – Page 47 (page scan)"
+          "Marine Sanctuary (Gulf of Kutch) – ESZ notification – Page 47 (page scan)"
         ]
       },
       "width": 3295,
@@ -543,7 +561,7 @@
                       "type": "Canvas",
                       "label": {
                         "en": [
-                          "Marine National Park, Gulf of Kutch – Page 47 (page scan)"
+                          "Marine Sanctuary (Gulf of Kutch) – Page 47 (page scan)"
                         ]
                       },
                       "partOf": [
@@ -552,9 +570,23 @@
                           "type": "Manifest",
                           "label": {
                             "en": [
-                              "Marine National Park, Gulf of Kutch – ESZ notification"
+                              "Marine Sanctuary (Gulf of Kutch) – ESZ notification"
                             ]
                           }
+                        }
+                      ]
+                    }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
                         }
                       ]
                     }
@@ -629,6 +661,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/02030c727e616df5",
                     "version": "https://annotations.allmaps.org/images/02030c727e616df5@4f087c86839b51f7",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/02030c727e616df5/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/02030c727e616df5/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 361,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/02030c727e616df5/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 721,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/19c5f59fb6b4aea7",
@@ -640,9 +695,31 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        252,
+                        252,
+                        252
+                      ],
+                      "share": 0.875
+                    },
+                    {
+                      "rgb": [
+                        161,
+                        161,
+                        161
+                      ],
+                      "share": 0.058
+                    }
+                  ],
                   "year": 2013,
                   "scale": 0.021407,
-                  "area": 33601200657.16
+                  "area": 33601200656.91
                 }
               }
             }
@@ -860,6 +937,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -947,6 +1038,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/22adb771c79c0260",
                     "version": "https://annotations.allmaps.org/images/22adb771c79c0260@fadc1e1f96fa929a",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/22adb771c79c0260/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/22adb771c79c0260/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/22adb771c79c0260/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/4e3d6c71e79ada3e",
@@ -962,6 +1076,28 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        249,
+                        249,
+                        249
+                      ],
+                      "share": 0.825
+                    },
+                    {
+                      "rgb": [
+                        166,
+                        165,
+                        165
+                      ],
+                      "share": 0.081
+                    }
+                  ],
                   "year": 2022,
                   "scale": 0.019271,
                   "area": 23428261934.14
@@ -1182,6 +1318,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -1267,6 +1417,10 @@
                         "manifests": []
                       }
                     ]
+                  },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
                   },
                   "year": 2017,
                   "scale": 0.019262,
@@ -1488,6 +1642,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -1569,6 +1737,10 @@
                         ]
                       }
                     ]
+                  },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
                   },
                   "year": 2017,
                   "scale": 0.021022,
@@ -1790,6 +1962,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -1872,9 +2058,13 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
                   "year": 2024,
                   "scale": 0.023748,
-                  "area": 15432894352.66
+                  "area": 15432894352.68
                 }
               }
             }
@@ -2092,6 +2282,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -2174,9 +2378,13 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
                   "year": 2014,
                   "scale": 0.024037,
-                  "area": 15062155958.86
+                  "area": 15062155958.62
                 }
               }
             }
@@ -2394,6 +2602,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -2481,6 +2703,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/402c507ea5ce2b64",
                     "version": "https://annotations.allmaps.org/images/402c507ea5ce2b64@47cfdbd1b7e8c90d",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/402c507ea5ce2b64/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/402c507ea5ce2b64/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/402c507ea5ce2b64/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/5c48a631f692f1c9",
@@ -2492,6 +2737,28 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        254,
+                        254,
+                        254
+                      ],
+                      "share": 0.726
+                    },
+                    {
+                      "rgb": [
+                        121,
+                        152,
+                        126
+                      ],
+                      "share": 0.134
+                    }
+                  ],
                   "year": 2017,
                   "scale": 0.026805,
                   "area": 12113059410.34
@@ -2712,6 +2979,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -2799,6 +3080,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/0a7a6d75860ad771",
                     "version": "https://annotations.allmaps.org/images/0a7a6d75860ad771@699ec2aa896e646d",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/0a7a6d75860ad771/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/0a7a6d75860ad771/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/0a7a6d75860ad771/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/0453aab9dd2c2297",
@@ -2810,9 +3114,31 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        252,
+                        252,
+                        252
+                      ],
+                      "share": 0.651
+                    },
+                    {
+                      "rgb": [
+                        179,
+                        188,
+                        177
+                      ],
+                      "share": 0.188
+                    }
+                  ],
                   "year": 2020,
                   "scale": 0.026896,
-                  "area": 12027507731.77
+                  "area": 12027507731.88
                 }
               }
             }
@@ -3030,6 +3356,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -3101,6 +3441,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/09fa5a849158fb55",
                     "version": "https://annotations.allmaps.org/images/09fa5a849158fb55@fc0dc6b3fdf73890",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/09fa5a849158fb55/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/09fa5a849158fb55/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/09fa5a849158fb55/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/441b217f0403f607",
@@ -3112,6 +3475,28 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        253,
+                        253,
+                        253
+                      ],
+                      "share": 0.824
+                    },
+                    {
+                      "rgb": [
+                        160,
+                        196,
+                        229
+                      ],
+                      "share": 0.027
+                    }
+                  ],
                   "year": 2026,
                   "scale": 0.028582,
                   "area": 10653361788.15
@@ -3332,6 +3717,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -3403,6 +3802,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/2f1e4c612160cb3b",
                     "version": "https://annotations.allmaps.org/images/2f1e4c612160cb3b@733ce123bc403d81",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/2f1e4c612160cb3b/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/2f1e4c612160cb3b/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/2f1e4c612160cb3b/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/6609f72e4c317e72",
@@ -3414,9 +3836,31 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        253,
+                        254,
+                        252
+                      ],
+                      "share": 0.556
+                    },
+                    {
+                      "rgb": [
+                        177,
+                        235,
+                        142
+                      ],
+                      "share": 0.1
+                    }
+                  ],
                   "year": 2023,
                   "scale": 0.028785,
-                  "area": 10503801628.73
+                  "area": 10503801628.75
                 }
               }
             }
@@ -3634,6 +4078,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -3705,6 +4163,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/2969bcc698d2db8d",
                     "version": "https://annotations.allmaps.org/images/2969bcc698d2db8d@9734e9909b4e1fd2",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/2969bcc698d2db8d/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/2969bcc698d2db8d/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/2969bcc698d2db8d/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/239a4759a34da6a3",
@@ -3720,6 +4201,28 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        252,
+                        252,
+                        249
+                      ],
+                      "share": 0.786
+                    },
+                    {
+                      "rgb": [
+                        174,
+                        173,
+                        173
+                      ],
+                      "share": 0.053
+                    }
+                  ],
                   "year": 2021,
                   "scale": 0.030783,
                   "area": 9182271869.19
@@ -3940,6 +4443,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -4022,9 +4539,13 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
                   "year": 2020,
                   "scale": 0.031994,
-                  "area": 8502405471.08
+                  "area": 8502405471.01
                 }
               }
             }
@@ -4242,6 +4763,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -4324,9 +4859,13 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
                   "year": 2020,
                   "scale": 0.032455,
-                  "area": 8262950035.86
+                  "area": 8262950035.93
                 }
               }
             }
@@ -4544,6 +5083,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -4615,6 +5168,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/0616ac1e5b70b08e",
                     "version": "https://annotations.allmaps.org/images/0616ac1e5b70b08e@2acf3a996910013a",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/0616ac1e5b70b08e/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/0616ac1e5b70b08e/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/0616ac1e5b70b08e/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/fead3a95deb679f1",
@@ -4626,6 +5202,28 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        253,
+                        253,
+                        253
+                      ],
+                      "share": 0.774
+                    },
+                    {
+                      "rgb": [
+                        173,
+                        180,
+                        172
+                      ],
+                      "share": 0.1
+                    }
+                  ],
                   "year": 2020,
                   "scale": 0.036467,
                   "area": 6542867422.82
@@ -4846,6 +5444,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -4927,6 +5539,10 @@
                         ]
                       }
                     ]
+                  },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
                   },
                   "year": 2026,
                   "scale": 0.036931,
@@ -5148,6 +5764,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -5229,6 +5859,10 @@
                         ]
                       }
                     ]
+                  },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
                   },
                   "year": 2017,
                   "scale": 0.078379,
@@ -5450,6 +6084,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -5537,6 +6185,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/28af9d6732532d46",
                     "version": "https://annotations.allmaps.org/images/28af9d6732532d46@05090cd66ef6867e",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/28af9d6732532d46/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/28af9d6732532d46/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/28af9d6732532d46/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/077552fb477f15c4",
@@ -5548,6 +6219,28 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        248,
+                        249,
+                        248
+                      ],
+                      "share": 0.793
+                    },
+                    {
+                      "rgb": [
+                        188,
+                        189,
+                        187
+                      ],
+                      "share": 0.069
+                    }
+                  ],
                   "year": 2026,
                   "scale": 0.040935,
                   "area": 5194021117.74
@@ -5768,6 +6461,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -5901,6 +6608,14 @@
                         "manifests": []
                       }
                     ]
+                  },
+                  "analysis": {
+                    "errors": [
+                      "constructingtriangulatedwarpedmapfailed",
+                      "constructingwarpedmapfailed",
+                      "gcpincompletegeo"
+                    ],
+                    "warnings": []
                   },
                   "year": 2019,
                   "scale": 0.043277,
@@ -6122,6 +6837,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -6207,6 +6936,14 @@
                         "manifests": []
                       }
                     ]
+                  },
+                  "analysis": {
+                    "errors": [
+                      "constructingtriangulatedwarpedmapfailed",
+                      "constructingwarpedmapfailed",
+                      "gcpincompleteresource"
+                    ],
+                    "warnings": []
                   },
                   "year": 2021,
                   "scale": 0.045845,
@@ -6428,6 +7165,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -6526,9 +7277,13 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
                   "year": 2026,
                   "scale": 0.047448,
-                  "area": 3865944703.22
+                  "area": 3865944703.28
                 }
               }
             }
@@ -6746,6 +7501,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -6827,6 +7596,10 @@
                         ]
                       }
                     ]
+                  },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
                   },
                   "year": 2026,
                   "scale": 0.050368,
@@ -7048,6 +7821,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -7129,6 +7916,10 @@
                         ]
                       }
                     ]
+                  },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
                   },
                   "year": 2020,
                   "scale": 0.05412,
@@ -7350,6 +8141,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -7421,6 +8226,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/114d15a193b52d3e",
                     "version": "https://annotations.allmaps.org/images/114d15a193b52d3e@62cf88c534ccc5cb",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/114d15a193b52d3e/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 198,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/114d15a193b52d3e/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 395,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/114d15a193b52d3e/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 790,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/264d4249d050928d",
@@ -7436,9 +8264,31 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        252,
+                        252,
+                        252
+                      ],
+                      "share": 0.743
+                    },
+                    {
+                      "rgb": [
+                        177,
+                        177,
+                        176
+                      ],
+                      "share": 0.052
+                    }
+                  ],
                   "year": 2017,
                   "scale": 0.055893,
-                  "area": 2694460908.49
+                  "area": 2694460908.56
                 }
               }
             }
@@ -7656,6 +8506,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -7727,6 +8591,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/17ab3e6bb503e818",
                     "version": "https://annotations.allmaps.org/images/17ab3e6bb503e818@7563d91c03719998",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/17ab3e6bb503e818/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/17ab3e6bb503e818/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/17ab3e6bb503e818/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/b6dc122fd65af58c",
@@ -7738,6 +8625,30 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": [
+                      "twoomegadistortiontoohigh"
+                    ]
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        251,
+                        251,
+                        250
+                      ],
+                      "share": 0.686
+                    },
+                    {
+                      "rgb": [
+                        186,
+                        185,
+                        178
+                      ],
+                      "share": 0.068
+                    }
+                  ],
                   "year": 2020,
                   "scale": 0.058048,
                   "area": 2582192135.98
@@ -7958,6 +8869,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -8029,6 +8954,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/46616b8ef3a4a3f2",
                     "version": "https://annotations.allmaps.org/images/46616b8ef3a4a3f2@fd70f8a03f124dce",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/46616b8ef3a4a3f2/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/46616b8ef3a4a3f2/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 361,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/46616b8ef3a4a3f2/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 722,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/06d89ecaf6a5ad1a",
@@ -8040,9 +8988,31 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        250,
+                        250,
+                        250
+                      ],
+                      "share": 0.862
+                    },
+                    {
+                      "rgb": [
+                        173,
+                        172,
+                        172
+                      ],
+                      "share": 0.095
+                    }
+                  ],
                   "year": 2015,
                   "scale": 0.06143,
-                  "area": 2306086687.51
+                  "area": 2306086687.59
                 }
               }
             }
@@ -8260,6 +9230,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -8331,6 +9315,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/455cc14a94f7617a",
                     "version": "https://annotations.allmaps.org/images/455cc14a94f7617a@72acdeb551289cb3",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/455cc14a94f7617a/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 198,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/455cc14a94f7617a/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 395,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/455cc14a94f7617a/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 790,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/443c55646d2f7b77",
@@ -8342,6 +9349,28 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        251,
+                        251,
+                        251
+                      ],
+                      "share": 0.835
+                    },
+                    {
+                      "rgb": [
+                        183,
+                        183,
+                        183
+                      ],
+                      "share": 0.064
+                    }
+                  ],
                   "year": 2017,
                   "scale": 0.071771,
                   "area": 1634144790.49
@@ -8562,6 +9591,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -8633,6 +9676,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/53ce1da8ee782e22",
                     "version": "https://annotations.allmaps.org/images/53ce1da8ee782e22@0706817c5c00bb6c",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/53ce1da8ee782e22/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 198,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/53ce1da8ee782e22/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 395,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/53ce1da8ee782e22/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 790,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/7da989a4aa66e3db",
@@ -8644,6 +9710,28 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        250,
+                        250,
+                        248
+                      ],
+                      "share": 0.852
+                    },
+                    {
+                      "rgb": [
+                        207,
+                        213,
+                        219
+                      ],
+                      "share": 0.038
+                    }
+                  ],
                   "year": 2017,
                   "scale": 0.106449,
                   "area": 742849505.24
@@ -8864,6 +9952,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -8946,9 +10048,13 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
                   "year": 2017,
                   "scale": 0.124989,
-                  "area": 557110183.24
+                  "area": 557110183.25
                 }
               }
             }
@@ -9166,6 +10272,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -9237,6 +10357,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/183ed24c54157393",
                     "version": "https://annotations.allmaps.org/images/183ed24c54157393@1b29cf9f994acf45",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/183ed24c54157393/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/183ed24c54157393/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 361,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/183ed24c54157393/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 722,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/49a4ab0c1bf76925",
@@ -9248,9 +10391,31 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        246,
+                        243,
+                        248
+                      ],
+                      "share": 0.884
+                    },
+                    {
+                      "rgb": [
+                        192,
+                        185,
+                        196
+                      ],
+                      "share": 0.08
+                    }
+                  ],
                   "year": 2015,
                   "scale": 0.162111,
-                  "area": 331137790.84
+                  "area": 331137790.82
                 }
               }
             }
@@ -9468,6 +10633,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -9550,9 +10729,13 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
                   "year": 2017,
                   "scale": 0.310536,
-                  "area": 90242477.38
+                  "area": 90242477.39
                 }
               }
             }
@@ -9770,6 +10953,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -9841,6 +11038,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/42b568b28a1d7f17",
                     "version": "https://annotations.allmaps.org/images/42b568b28a1d7f17@be3f94deee9c3d62",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/42b568b28a1d7f17/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 198,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/42b568b28a1d7f17/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 395,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/42b568b28a1d7f17/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 790,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/e654be205629af90",
@@ -9852,6 +11072,28 @@
                       }
                     ]
                   },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        251,
+                        251,
+                        251
+                      ],
+                      "share": 0.902
+                    },
+                    {
+                      "rgb": [
+                        176,
+                        175,
+                        175
+                      ],
+                      "share": 0.038
+                    }
+                  ],
                   "year": 2017,
                   "scale": 1.251099,
                   "area": 5377771.04

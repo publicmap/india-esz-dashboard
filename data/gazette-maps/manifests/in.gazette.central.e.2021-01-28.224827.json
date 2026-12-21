@@ -272,6 +272,20 @@
                         }
                       ]
                     }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
                   ]
                 },
                 "selector": {
@@ -357,6 +371,14 @@
                         "manifests": []
                       }
                     ]
+                  },
+                  "analysis": {
+                    "errors": [
+                      "constructingtriangulatedwarpedmapfailed",
+                      "constructingwarpedmapfailed",
+                      "gcpincompleteresource"
+                    ],
+                    "warnings": []
                   },
                   "year": 2021,
                   "scale": 0.045845,

@@ -5018,6 +5018,22 @@
     "notificationArchiveLink": null
   },
   {
+    "moefSNo": 29,
+    "state": "Assam",
+    "protectedAreaName": "Deepar Beel",
+    "protectedAreaType": "Wildlife Sanctuary",
+    "notificationStatus": "Final",
+    "notificationDate": "2026-11-26",
+    "notificationSummary": "29.S.O. No. 6409(E) [26.11.2026] Deepar Beel Final Notitfication Deepar Beel,(1563 KB). Assam.",
+    "notificationPdfLink": "https://moef.gov.in/uploads/pdf-uploads/pdf_6b1b821d12ddd0.66793761.pdf",
+    "maps": [],
+    "notificationUploadDate": "26/11/2026",
+    "orderNumber": "S.O. No. 6409(E)",
+    "wikidataId": "Q136289030",
+    "matchConfidence": "exact",
+    "notificationArchiveLink": null
+  },
+  {
     "moefSNo": 18,
     "state": "Assam",
     "protectedAreaName": "Borail Wildlife Sanctuary",
@@ -6197,7 +6213,7 @@
     "maps": [],
     "notificationUploadDate": "04/04/2016",
     "orderNumber": "S.O. 353 (E)",
-    "wikidataId": "Q2724481",
+    "wikidataId": "Q60398704",
     "matchConfidence": "exact",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2012-02-29.025"
   },
@@ -6213,7 +6229,7 @@
     "maps": [],
     "notificationUploadDate": "04/04/2016",
     "orderNumber": "S.O. 353 (E)",
-    "wikidataId": "Q2724481",
+    "wikidataId": "Q60398704",
     "matchConfidence": "exact",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2012-02-29.025"
   },
@@ -6229,7 +6245,7 @@
     "maps": [],
     "notificationUploadDate": "06/09/2013",
     "orderNumber": "S.O. 2561",
-    "wikidataId": "Q2724481",
+    "wikidataId": "Q60398704",
     "matchConfidence": "exact",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2013-08-22.004"
   },
@@ -6245,7 +6261,7 @@
     "maps": [],
     "notificationUploadDate": "06/09/2013",
     "orderNumber": "S.O. 2561",
-    "wikidataId": "Q2724481",
+    "wikidataId": "Q60398704",
     "matchConfidence": "exact",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2013-08-22.004"
   },
@@ -6485,7 +6501,7 @@
     "maps": [],
     "notificationUploadDate": null,
     "orderNumber": "S.O. 3202",
-    "wikidataId": "Q7786671",
+    "wikidataId": "Q7786672",
     "matchConfidence": "exact",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2013-10-18.156750"
   },
@@ -6501,7 +6517,7 @@
     "maps": [],
     "notificationUploadDate": null,
     "orderNumber": "S.O. 421",
-    "wikidataId": "Q7786671",
+    "wikidataId": "Q7786672",
     "matchConfidence": "exact",
     "notificationArchiveLink": null
   },
@@ -16755,6 +16771,22 @@
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2020-12-30.224208"
   },
   {
+    "moefSNo": null,
+    "state": "Rajasthan",
+    "protectedAreaName": "Ramgarh Vishdhari Tiger Reserve",
+    "protectedAreaType": "Tiger Reserve",
+    "notificationStatus": "Final",
+    "notificationDate": "2026-12-04",
+    "notificationSummary": "S.O. No. 6585 (E) [04.12.2026] Final of Eco-sensitive Zone around Ramgarh Vishdhari Tiger Reserve Ramgarh Vishdhari Tiger Reserve (2046 KB), Rajasthan",
+    "notificationPdfLink": "https://moef.gov.in/uploads/pdf-uploads/pdf_6b1b82453c1e58.65884786.pdf",
+    "maps": [],
+    "notificationUploadDate": "4/12/2026",
+    "orderNumber": "S.O. No. 6585 (E)",
+    "wikidataId": "Q121754153",
+    "matchConfidence": "exact",
+    "notificationArchiveLink": null
+  },
+  {
     "moefSNo": 33,
     "state": "Rajasthan",
     "protectedAreaName": "Sariska Tiger Reserve",
@@ -19475,13 +19507,13 @@
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2018-04-24.185004"
   },
   {
-    "moefSNo": 338,
+    "moefSNo": null,
     "state": "Uttar Pradesh",
     "protectedAreaName": "Soor Sarovar bird Sanctuary",
     "protectedAreaType": "Bird Sanctuary",
     "notificationStatus": "Final",
     "notificationDate": "2019-10-10",
-    "notificationSummary": "338. S.O. 3649(E) [10.10.2019] Final Notification declaring Eco Sensitive Zone around Soor Sarovar bird Sanctuary(7.96 MB), Uttar Pradesh.",
+    "notificationSummary": "S.O. 3649(E) [10.10.2019] Final Notification declaring Eco Sensitive Zone around Soor Sarovar bird Sanctuary(7.96 MB), Uttar Pradesh.",
     "notificationPdfLink": "https://moef.gov.in/uploads/2018/12/soor-sarovar.pdf",
     "maps": [],
     "notificationUploadDate": "16/10/2019",
@@ -19507,13 +19539,13 @@
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2019-06-04.205165"
   },
   {
-    "moefSNo": 339,
+    "moefSNo": null,
     "state": "Uttar Pradesh",
     "protectedAreaName": "Mahavir Swami Sanctuary",
     "protectedAreaType": "Wildlife Sanctuary",
     "notificationStatus": "Final",
     "notificationDate": "2020-10-27",
-    "notificationSummary": "339. S.O.3878(E) [ 27.10.2020] Final Notification declaring Eco Sensitive Zone around Mahavir Swami Sanctuary, Uttar Pradesh.(1.96 MB),Uttar Pradesh.",
+    "notificationSummary": "S.O.3878(E) [ 27.10.2020] Final Notification declaring Eco Sensitive Zone around Mahavir Swami Sanctuary, Uttar Pradesh.(1.96 MB),Uttar Pradesh.",
     "notificationPdfLink": "https://moef.gov.in/uploads/2019/02/mahavir-swami.pdf",
     "maps": [],
     "notificationUploadDate": "02/11/2020",
@@ -19569,6 +19601,22 @@
     "wikidataId": "Q253455",
     "matchConfidence": "exact",
     "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2026-02-16.270233"
+  },
+  {
+    "moefSNo": null,
+    "state": "Uttar Pradesh",
+    "protectedAreaName": "Dudhwa Tiger Reserve",
+    "protectedAreaType": "Tiger Reserve",
+    "notificationStatus": "Final",
+    "notificationDate": "2026-11-19",
+    "notificationSummary": "S.O. No. 6300 (E) [19.11.2026] Final of Eco-sensitive Zone around Dudhwa Tiger Reserve Dudhwa Tiger Reserve(1967 KB),Uttar Pradesh.",
+    "notificationPdfLink": "https://moef.gov.in/uploads/pdf-uploads/pdf_6b1b81954d3a99.38747550.pdf",
+    "maps": [],
+    "notificationUploadDate": "19/11/2026",
+    "orderNumber": "S.O. No. 6300 (E)",
+    "wikidataId": "Q253455",
+    "matchConfidence": "exact",
+    "notificationArchiveLink": "https://archive.org/details/in.gazette.central.e.2026-11-19.278099"
   },
   {
     "moefSNo": 26,
