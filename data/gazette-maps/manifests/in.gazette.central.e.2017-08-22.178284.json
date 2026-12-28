@@ -1,0 +1,421 @@
+{
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-22.178284.json",
+  "type": "Manifest",
+  "label": {
+    "en": [
+      "Cauvery Wildlife Sanctuary – ESZ notification"
+    ]
+  },
+  "summary": {
+    "en": [
+      "1 map image(s), 1 georeferenced with Allmaps."
+    ]
+  },
+  "metadata": [
+    {
+      "label": {
+        "en": [
+          "Gazette"
+        ]
+      },
+      "value": {
+        "en": [
+          "<a href=\"https://egazette.servantsofknowledge.in/details/in.gazette.central.e.2017-08-22.178284/\">in.gazette.central.e.2017-08-22.178284</a>"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "Published"
+        ]
+      },
+      "value": {
+        "en": [
+          "2017-08-22"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "Order number"
+        ]
+      },
+      "value": {
+        "en": [
+          "S.O. 2733"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "Status"
+        ]
+      },
+      "value": {
+        "en": [
+          "Final"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "State"
+        ]
+      },
+      "value": {
+        "en": [
+          "Karnataka"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "MoEFCC PDF"
+        ]
+      },
+      "value": {
+        "en": [
+          "<a href=\"https://moef.gov.in/uploads/2017/06/Cauvery%20Wildlife%20Sanctuary%20Karnataka%20Final.pdf\">https://moef.gov.in/uploads/2017/06/Cauvery%20Wildlife%20Sanctuary%20Karnataka%20Final.pdf</a>"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "Archive.org"
+        ]
+      },
+      "value": {
+        "en": [
+          "<a href=\"https://archive.org/details/in.gazette.central.e.2017-08-22.178284\">https://archive.org/details/in.gazette.central.e.2017-08-22.178284</a>"
+        ]
+      }
+    }
+  ],
+  "requiredStatement": {
+    "label": {
+      "en": [
+        "Attribution"
+      ]
+    },
+    "value": {
+      "en": [
+        "Gazette of India (MoEFCC). Images via <a href=\"https://egazette.servantsofknowledge.in/\">Servants of Knowledge</a> and <a href=\"https://archive.org\">archive.org</a>; georeferencing via <a href=\"https://allmaps.org\">Allmaps</a>."
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://egazette.servantsofknowledge.in/details/in.gazette.central.e.2017-08-22.178284/",
+      "type": "Text",
+      "label": {
+        "en": [
+          "Gazette text (Servants of Knowledge)"
+        ]
+      },
+      "format": "text/html"
+    }
+  ],
+  "seeAlso": [
+    {
+      "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2017-08-22.178284/manifest.json",
+      "type": "Manifest",
+      "format": "application/ld+json",
+      "profile": "https://iiif.io/api/presentation/3/context.json"
+    }
+  ],
+  "partOf": [
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/collection.json",
+      "type": "Collection"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-22.178284/archive-33-0/canvas",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "Page 34 (page scan)"
+        ]
+      },
+      "width": 2480,
+      "height": 3509,
+      "metadata": [
+        {
+          "label": {
+            "en": [
+              "Page"
+            ]
+          },
+          "value": {
+            "en": [
+              "34"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Image source"
+            ]
+          },
+          "value": {
+            "en": [
+              "Page scan (archive.org)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Georeferenced"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://annotations.allmaps.org/maps/cd7fd51993ebce12\">Allmaps</a>"
+            ]
+          }
+        }
+      ],
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-08-22.178284%2F178284_jp2.zip%2F178284_jp2%2F178284_0033.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "partOf": [
+        {
+          "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2017-08-22.178284/manifest.json",
+          "type": "Manifest"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-22.178284/archive-33-0/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-22.178284/archive-33-0/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "format": "image/jpeg",
+                "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-08-22.178284%2F178284_jp2.zip%2F178284_jp2%2F178284_0033.jp2/full/max/0/default.jpg",
+                "service": [
+                  {
+                    "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-08-22.178284%2F178284_jp2.zip%2F178284_jp2%2F178284_0033.jp2",
+                    "profile": "level2",
+                    "type": "ImageService3"
+                  }
+                ],
+                "type": "Image"
+              },
+              "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-22.178284/archive-33-0/canvas"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-22.178284/archive-33-0/georeferencing",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://annotations.allmaps.org/maps/cd7fd51993ebce12",
+              "type": "Annotation",
+              "created": "2026-12-21T17:37:04.061Z",
+              "modified": "2026-12-21T17:37:04.061Z",
+              "motivation": "georeferencing",
+              "target": {
+                "type": "SpecificResource",
+                "source": {
+                  "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-08-22.178284%2F178284_jp2.zip%2F178284_jp2%2F178284_0033.jp2",
+                  "type": "ImageService3",
+                  "height": 3509,
+                  "width": 2480,
+                  "partOf": [
+                    {
+                      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-22.178284/archive-33-0/canvas",
+                      "type": "Canvas",
+                      "label": {
+                        "en": [
+                          "Cauvery Wildlife Sanctuary – Page 34 (page scan)"
+                        ]
+                      },
+                      "partOf": [
+                        {
+                          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-22.178284.json",
+                          "type": "Manifest",
+                          "label": {
+                            "en": [
+                              "Cauvery Wildlife Sanctuary – ESZ notification"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "selector": {
+                  "type": "SvgSelector",
+                  "value": "<svg width=\"2480\" height=\"3509\"><polygon points=\"0,0 0,3509 2480,3509 2480,0\" /></svg>"
+                }
+              },
+              "body": {
+                "type": "FeatureCollection",
+                "transformation": {
+                  "type": "polynomial",
+                  "options": {
+                    "order": 1
+                  }
+                },
+                "features": [
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1876,
+                        2424
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        77.67549152012737,
+                        11.951998835284328
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1601,
+                        1520
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        77.55401538604639,
+                        12.330446139527737
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        737,
+                        1636
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        77.1784630381485,
+                        12.282889633422926
+                      ]
+                    }
+                  }
+                ],
+                "_allmaps": {
+                  "id": "https://annotations.allmaps.org/maps/cd7fd51993ebce12",
+                  "version": "https://annotations.allmaps.org/maps/cd7fd51993ebce12@317698d682b06aa9",
+                  "image": {
+                    "id": "https://annotations.allmaps.org/images/f5581918fc1cfcf0",
+                    "version": "https://annotations.allmaps.org/images/f5581918fc1cfcf0@bcf2615be82f6eaf",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/f5581918fc1cfcf0/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/f5581918fc1cfcf0/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 361,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/f5581918fc1cfcf0/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 722,
+                        "height": 1024
+                      }
+                    ],
+                    "canvases": [
+                      {
+                        "id": "https://annotations.allmaps.org/canvases/b11e41e3b1015f67",
+                        "manifests": [
+                          {
+                            "id": "https://annotations.allmaps.org/manifests/40df7c4c054d488d"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        250,
+                        248,
+                        245
+                      ],
+                      "share": 0.834
+                    },
+                    {
+                      "rgb": [
+                        192,
+                        189,
+                        181
+                      ],
+                      "share": 0.073
+                    }
+                  ],
+                  "year": 2017,
+                  "scale": 0.021373,
+                  "area": 19050685606.58
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

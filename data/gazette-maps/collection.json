@@ -9,7 +9,7 @@
   },
   "summary": {
     "en": [
-      "Map images from 348 Gazette of India Eco-Sensitive Zone notifications, with Allmaps georeferencing where available (32 of 1219 maps)."
+      "Map images from 350 Gazette of India Eco-Sensitive Zone notifications, with Allmaps georeferencing where available (37 of 1224 maps)."
     ]
   },
   "requiredStatement": {
@@ -236,7 +236,7 @@
       },
       "summary": {
         "en": [
-          "6 map image(s), 0 georeferenced with Allmaps."
+          "7 map image(s), 1 georeferenced with Allmaps."
         ]
       },
       "thumbnail": [
@@ -1630,6 +1630,27 @@
           "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-09-30/manifest/222254/images/Image83/full/max/0/default.png",
           "type": "Image",
           "format": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-09-22.221903.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Kanyakumari Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 1 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-09-22.221903%2F221903_jpg.zip%2F221903_jpg%2F221903_0045.jpg/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
         }
       ]
     },
@@ -3839,6 +3860,27 @@
       ]
     },
     {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-22.178284.json",
+      "type": "Manifest",
+      "label": {
+        "en": [
+          "Cauvery Wildlife Sanctuary – ESZ notification"
+        ]
+      },
+      "summary": {
+        "en": [
+          "1 map image(s), 1 georeferenced with Allmaps."
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2017-08-22.178284%2F178284_jp2.zip%2F178284_jp2%2F178284_0033.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ]
+    },
+    {
       "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2017-08-09.178021.json",
       "type": "Manifest",
       "label": {
@@ -3953,7 +3995,7 @@
       },
       "summary": {
         "en": [
-          "2 map image(s), 0 georeferenced with Allmaps."
+          "3 map image(s), 1 georeferenced with Allmaps."
         ]
       },
       "thumbnail": [
@@ -4940,7 +4982,7 @@
       },
       "summary": {
         "en": [
-          "2 map image(s), 0 georeferenced with Allmaps."
+          "3 map image(s), 1 georeferenced with Allmaps."
         ]
       },
       "thumbnail": [
@@ -7329,7 +7371,7 @@
       "type": "Manifest",
       "label": {
         "en": [
-          "Marine Sanctuary (Gulf of Kutch) – ESZ notification"
+          "Marine National Park, Gulf of Kutch – ESZ notification"
         ]
       },
       "summary": {

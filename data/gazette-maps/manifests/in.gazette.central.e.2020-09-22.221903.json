@@ -1,0 +1,443 @@
+{
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-09-22.221903.json",
+  "type": "Manifest",
+  "label": {
+    "en": [
+      "Kanyakumari Wildlife Sanctuary – ESZ notification"
+    ]
+  },
+  "summary": {
+    "en": [
+      "1 map image(s), 1 georeferenced with Allmaps."
+    ]
+  },
+  "metadata": [
+    {
+      "label": {
+        "en": [
+          "Gazette"
+        ]
+      },
+      "value": {
+        "en": [
+          "<a href=\"https://egazette.servantsofknowledge.in/details/in.gazette.central.e.2020-09-22.221903/\">in.gazette.central.e.2020-09-22.221903</a>"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "Published"
+        ]
+      },
+      "value": {
+        "en": [
+          "2020-09-22"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "Order number"
+        ]
+      },
+      "value": {
+        "en": [
+          "S.O. 3236(E)"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "Status"
+        ]
+      },
+      "value": {
+        "en": [
+          "Final"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "State"
+        ]
+      },
+      "value": {
+        "en": [
+          "Tamil Nadu"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "MoEFCC PDF"
+        ]
+      },
+      "value": {
+        "en": [
+          "<a href=\"https://moef.gov.in/uploads/2020/09/kanyakumari.pdf\">https://moef.gov.in/uploads/2020/09/kanyakumari.pdf</a>"
+        ]
+      }
+    },
+    {
+      "label": {
+        "en": [
+          "Archive.org"
+        ]
+      },
+      "value": {
+        "en": [
+          "<a href=\"https://archive.org/details/in.gazette.central.e.2020-09-22.221903\">https://archive.org/details/in.gazette.central.e.2020-09-22.221903</a>"
+        ]
+      }
+    }
+  ],
+  "requiredStatement": {
+    "label": {
+      "en": [
+        "Attribution"
+      ]
+    },
+    "value": {
+      "en": [
+        "Gazette of India (MoEFCC). Images via <a href=\"https://egazette.servantsofknowledge.in/\">Servants of Knowledge</a> and <a href=\"https://archive.org\">archive.org</a>; georeferencing via <a href=\"https://allmaps.org\">Allmaps</a>."
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://egazette.servantsofknowledge.in/details/in.gazette.central.e.2020-09-22.221903/",
+      "type": "Text",
+      "label": {
+        "en": [
+          "Gazette text (Servants of Knowledge)"
+        ]
+      },
+      "format": "text/html"
+    }
+  ],
+  "seeAlso": [
+    {
+      "id": "https://gazettes.servantsofknowledge.in/gzdl/html/central_extraordinary/2020-09-22/manifest/221903/manifest.json",
+      "type": "Manifest",
+      "format": "application/ld+json",
+      "profile": "https://iiif.io/api/presentation/3/context.json"
+    },
+    {
+      "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2020-09-22.221903/manifest.json",
+      "type": "Manifest",
+      "format": "application/ld+json",
+      "profile": "https://iiif.io/api/presentation/3/context.json"
+    }
+  ],
+  "partOf": [
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/collection.json",
+      "type": "Collection"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-09-22.221903/archive-45-0/canvas",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "Page 46 (page scan)"
+        ]
+      },
+      "width": 2481,
+      "height": 3507,
+      "metadata": [
+        {
+          "label": {
+            "en": [
+              "Page"
+            ]
+          },
+          "value": {
+            "en": [
+              "46"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Image source"
+            ]
+          },
+          "value": {
+            "en": [
+              "Page scan (archive.org)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Georeferenced"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://annotations.allmaps.org/maps/477b6c47f65ade51\">Allmaps</a>"
+            ]
+          }
+        }
+      ],
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-09-22.221903%2F221903_jpg.zip%2F221903_jpg%2F221903_0045.jpg/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "partOf": [
+        {
+          "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2020-09-22.221903/manifest.json",
+          "type": "Manifest"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-09-22.221903/archive-45-0/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-09-22.221903/archive-45-0/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "format": "image/jpeg",
+                "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-09-22.221903%2F221903_jpg.zip%2F221903_jpg%2F221903_0045.jpg/full/max/0/default.jpg",
+                "service": [
+                  {
+                    "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-09-22.221903%2F221903_jpg.zip%2F221903_jpg%2F221903_0045.jpg",
+                    "profile": "level2",
+                    "type": "ImageService3"
+                  }
+                ],
+                "type": "Image"
+              },
+              "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-09-22.221903/archive-45-0/canvas"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-09-22.221903/archive-45-0/georeferencing",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://annotations.allmaps.org/maps/477b6c47f65ade51",
+              "type": "Annotation",
+              "created": "2026-12-21T17:51:12.160Z",
+              "modified": "2026-12-21T17:51:12.160Z",
+              "motivation": "georeferencing",
+              "target": {
+                "type": "SpecificResource",
+                "source": {
+                  "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2020-09-22.221903%2F221903_jpg.zip%2F221903_jpg%2F221903_0045.jpg",
+                  "type": "ImageService3",
+                  "height": 3507,
+                  "width": 2481,
+                  "partOf": [
+                    {
+                      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-09-22.221903/archive-45-0/canvas",
+                      "type": "Canvas",
+                      "label": {
+                        "en": [
+                          "Kanyakumari Wildlife Sanctuary – Page 46 (page scan)"
+                        ]
+                      },
+                      "partOf": [
+                        {
+                          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2020-09-22.221903.json",
+                          "type": "Manifest",
+                          "label": {
+                            "en": [
+                              "Kanyakumari Wildlife Sanctuary – ESZ notification"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "selector": {
+                  "type": "SvgSelector",
+                  "value": "<svg width=\"2481\" height=\"3507\"><polygon points=\"0,0 0,3507 2481,3507 2481,0\" /></svg>"
+                }
+              },
+              "body": {
+                "type": "FeatureCollection",
+                "transformation": {
+                  "type": "polynomial",
+                  "options": {
+                    "order": 1
+                  }
+                },
+                "features": [
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1326,
+                        2051
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        77.5240289582415,
+                        8.158647977875717
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1053,
+                        1665
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        77.39195329777135,
+                        8.27909753973104
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        829,
+                        813
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        77.28361535332903,
+                        8.546689514164981
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        662,
+                        953
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        77.20272289542447,
+                        8.501412990070094
+                      ]
+                    }
+                  }
+                ],
+                "_allmaps": {
+                  "id": "https://annotations.allmaps.org/maps/477b6c47f65ade51",
+                  "version": "https://annotations.allmaps.org/maps/477b6c47f65ade51@65aff816d790a23f",
+                  "image": {
+                    "id": "https://annotations.allmaps.org/images/2eacaaf5f56380a1",
+                    "version": "https://annotations.allmaps.org/images/2eacaaf5f56380a1@3ff8d11b86477a20",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/2eacaaf5f56380a1/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/2eacaaf5f56380a1/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/2eacaaf5f56380a1/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
+                    "canvases": [
+                      {
+                        "id": "https://annotations.allmaps.org/canvases/e6b08c3df0fbd71e",
+                        "manifests": [
+                          {
+                            "id": "https://annotations.allmaps.org/manifests/c27d8f445a09000c"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        254,
+                        254,
+                        254
+                      ],
+                      "share": 0.929
+                    },
+                    {
+                      "rgb": [
+                        164,
+                        251,
+                        117
+                      ],
+                      "share": 0.021
+                    }
+                  ],
+                  "year": 2020,
+                  "scale": 0.023164,
+                  "area": 16215184691.53
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

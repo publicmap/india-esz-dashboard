@@ -12,7 +12,7 @@
   },
   "summary": {
     "en": [
-      "2 map image(s), 0 georeferenced with Allmaps."
+      "3 map image(s), 1 georeferenced with Allmaps."
     ]
   },
   "metadata": [
@@ -317,6 +317,283 @@
                 "format": "image/png"
               },
               "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-08-05.171237/sok-28-1/canvas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-08-05.171237/archive-27-2/canvas",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "Page 28 (page scan)"
+        ]
+      },
+      "width": 2480,
+      "height": 3509,
+      "metadata": [
+        {
+          "label": {
+            "en": [
+              "Page"
+            ]
+          },
+          "value": {
+            "en": [
+              "28"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Image source"
+            ]
+          },
+          "value": {
+            "en": [
+              "Page scan (archive.org)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Georeferenced"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://annotations.allmaps.org/maps/36bd818283b4b33b\">Allmaps</a>"
+            ]
+          }
+        }
+      ],
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2016-08-05.171237%2F171237_jp2.zip%2F171237_jp2%2F171237_0027.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "partOf": [
+        {
+          "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2016-08-05.171237/manifest.json",
+          "type": "Manifest"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-08-05.171237/archive-27-2/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-08-05.171237/archive-27-2/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "format": "image/jpeg",
+                "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2016-08-05.171237%2F171237_jp2.zip%2F171237_jp2%2F171237_0027.jp2/full/max/0/default.jpg",
+                "service": [
+                  {
+                    "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2016-08-05.171237%2F171237_jp2.zip%2F171237_jp2%2F171237_0027.jp2",
+                    "profile": "level2",
+                    "type": "ImageService3"
+                  }
+                ],
+                "type": "Image"
+              },
+              "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-08-05.171237/archive-27-2/canvas"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-08-05.171237/archive-27-2/georeferencing",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://annotations.allmaps.org/maps/36bd818283b4b33b",
+              "type": "Annotation",
+              "created": "2026-12-21T17:13:04.761Z",
+              "modified": "2026-12-21T17:13:04.761Z",
+              "motivation": "georeferencing",
+              "target": {
+                "type": "SpecificResource",
+                "source": {
+                  "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2016-08-05.171237%2F171237_jp2.zip%2F171237_jp2%2F171237_0027.jp2",
+                  "type": "ImageService3",
+                  "height": 3509,
+                  "width": 2480,
+                  "partOf": [
+                    {
+                      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-08-05.171237/archive-27-2/canvas",
+                      "type": "Canvas",
+                      "label": {
+                        "en": [
+                          "Bhadra Wildlife Sanctuary – Page 28 (page scan)"
+                        ]
+                      },
+                      "partOf": [
+                        {
+                          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2016-08-05.171237.json",
+                          "type": "Manifest",
+                          "label": {
+                            "en": [
+                              "Bhadra Wildlife Sanctuary – ESZ notification"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "selector": {
+                  "type": "SvgSelector",
+                  "value": "<svg width=\"2480\" height=\"3509\"><polygon points=\"0,0 0,3509 2480,3509 2480,0\" /></svg>"
+                }
+              },
+              "body": {
+                "type": "FeatureCollection",
+                "transformation": {
+                  "type": "polynomial",
+                  "options": {
+                    "order": 1
+                  }
+                },
+                "features": [
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        782,
+                        1063
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        75.5276852275413,
+                        13.739828885258502
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1729,
+                        1857
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        75.78176093143819,
+                        13.534392176956784
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        604,
+                        2465
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        75.48160999149903,
+                        13.375324834067257
+                      ]
+                    }
+                  }
+                ],
+                "_allmaps": {
+                  "id": "https://annotations.allmaps.org/maps/36bd818283b4b33b",
+                  "version": "https://annotations.allmaps.org/maps/36bd818283b4b33b@ddb02923a12990a9",
+                  "image": {
+                    "id": "https://annotations.allmaps.org/images/810ee5d8ce068460",
+                    "version": "https://annotations.allmaps.org/images/810ee5d8ce068460@8ae97eb4419a75f5",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/810ee5d8ce068460/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/810ee5d8ce068460/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 361,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/810ee5d8ce068460/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 722,
+                        "height": 1024
+                      }
+                    ],
+                    "canvases": [
+                      {
+                        "id": "https://annotations.allmaps.org/canvases/8d69dae2bd096a18",
+                        "manifests": [
+                          {
+                            "id": "https://annotations.allmaps.org/manifests/2dd6c62e61c2c3ba"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        252,
+                        253,
+                        252
+                      ],
+                      "share": 0.887
+                    },
+                    {
+                      "rgb": [
+                        188,
+                        186,
+                        187
+                      ],
+                      "share": 0.034
+                    }
+                  ],
+                  "year": 2016,
+                  "scale": 0.034667,
+                  "area": 7241108130.17
+                }
+              }
             }
           ]
         }

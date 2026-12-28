@@ -351,6 +351,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/c22e3341f01e9f1f",
                     "version": "https://annotations.allmaps.org/images/c22e3341f01e9f1f@9e755f7fabde2ef7",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/c22e3341f01e9f1f/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/c22e3341f01e9f1f/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 363,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/c22e3341f01e9f1f/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 725,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/e0e8d2c514520bb1",
@@ -366,6 +389,24 @@
                     "errors": [],
                     "warnings": []
                   },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        252,
+                        252,
+                        252
+                      ],
+                      "share": 0.859
+                    },
+                    {
+                      "rgb": [
+                        175,
+                        175,
+                        175
+                      ],
+                      "share": 0.053
+                    }
+                  ],
                   "year": 2017,
                   "scale": 0.078379,
                   "area": 5665806927.28

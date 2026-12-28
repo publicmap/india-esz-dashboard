@@ -351,6 +351,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/f0cb645963552495",
                     "version": "https://annotations.allmaps.org/images/f0cb645963552495@e902ed3692f1e6dd",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/f0cb645963552495/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/f0cb645963552495/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/f0cb645963552495/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/749cb3ca72386a0a",

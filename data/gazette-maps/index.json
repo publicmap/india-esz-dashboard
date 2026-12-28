@@ -1570,8 +1570,8 @@
   ]
  },
  "in.gazette.central.e.2016-08-05.171237": {
-  "maps": 2,
-  "georeferenced": 0,
+  "maps": 3,
+  "georeferenced": 1,
   "mapPages": [
    10,
    28
@@ -2143,8 +2143,8 @@
   ]
  },
  "in.gazette.central.e.2017-06-28.177091": {
-  "maps": 2,
-  "georeferenced": 0,
+  "maps": 3,
+  "georeferenced": 1,
   "mapPages": [
    11,
    23
@@ -2261,9 +2261,11 @@
   "mapPages": []
  },
  "in.gazette.central.e.2017-08-22.178284": {
-  "maps": 0,
-  "georeferenced": 0,
-  "mapPages": []
+  "maps": 1,
+  "georeferenced": 1,
+  "mapPages": [
+   34
+  ]
  },
  "in.gazette.central.e.2017-08-22.178310": {
   "maps": 0,
@@ -4411,9 +4413,11 @@
   "mapPages": []
  },
  "in.gazette.central.e.2020-09-22.221903": {
-  "maps": 0,
-  "georeferenced": 0,
-  "mapPages": []
+  "maps": 1,
+  "georeferenced": 1,
+  "mapPages": [
+   46
+  ]
  },
  "in.gazette.central.e.2020-09-22.221907": {
   "maps": 0,
@@ -5652,8 +5656,8 @@
   ]
  },
  "in.gazette.central.e.2026-04-02.271600": {
-  "maps": 6,
-  "georeferenced": 0,
+  "maps": 7,
+  "georeferenced": 1,
   "mapPages": [
    11,
    12,

@@ -373,6 +373,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/7ece3c91d4cd4a20",
                     "version": "https://annotations.allmaps.org/images/7ece3c91d4cd4a20@7c3e97de4f1d0fb3",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/7ece3c91d4cd4a20/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/7ece3c91d4cd4a20/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/7ece3c91d4cd4a20/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/ec8534617b142e79",
@@ -388,6 +411,24 @@
                     "errors": [],
                     "warnings": []
                   },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        254,
+                        254,
+                        254
+                      ],
+                      "share": 0.655
+                    },
+                    {
+                      "rgb": [
+                        37,
+                        57,
+                        38
+                      ],
+                      "share": 0.163
+                    }
+                  ],
                   "year": 2026,
                   "scale": 0.047448,
                   "area": 3865944703.28

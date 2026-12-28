@@ -12,7 +12,7 @@
   },
   "summary": {
     "en": [
-      "6 map image(s), 0 georeferenced with Allmaps."
+      "7 map image(s), 1 georeferenced with Allmaps."
     ]
   },
   "metadata": [
@@ -669,6 +669,283 @@
                 "format": "image/png"
               },
               "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-04-02.271600/sok-177-5/canvas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-04-02.271600/archive-175-6/canvas",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "Page 176 (page scan)"
+        ]
+      },
+      "width": 2481,
+      "height": 3508,
+      "metadata": [
+        {
+          "label": {
+            "en": [
+              "Page"
+            ]
+          },
+          "value": {
+            "en": [
+              "176"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Image source"
+            ]
+          },
+          "value": {
+            "en": [
+              "Page scan (archive.org)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "en": [
+              "Georeferenced"
+            ]
+          },
+          "value": {
+            "en": [
+              "<a href=\"https://annotations.allmaps.org/maps/a596a3589654ad2c\">Allmaps</a>"
+            ]
+          }
+        }
+      ],
+      "thumbnail": [
+        {
+          "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2026-04-02.271600%2F271600_jp2.zip%2F271600_jp2%2F271600_0175.jp2/full/400,/0/default.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "partOf": [
+        {
+          "id": "https://iiif.archive.org/iiif/in.gazette.central.e.2026-04-02.271600/manifest.json",
+          "type": "Manifest"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-04-02.271600/archive-175-6/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-04-02.271600/archive-175-6/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "format": "image/jpeg",
+                "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2026-04-02.271600%2F271600_jp2.zip%2F271600_jp2%2F271600_0175.jp2/full/max/0/default.jpg",
+                "service": [
+                  {
+                    "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2026-04-02.271600%2F271600_jp2.zip%2F271600_jp2%2F271600_0175.jp2",
+                    "profile": "level2",
+                    "type": "ImageService3"
+                  }
+                ],
+                "type": "Image"
+              },
+              "target": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-04-02.271600/archive-175-6/canvas"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-04-02.271600/archive-175-6/georeferencing",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://annotations.allmaps.org/maps/a596a3589654ad2c",
+              "type": "Annotation",
+              "created": "2026-12-21T17:27:53.615Z",
+              "modified": "2026-12-21T17:27:53.615Z",
+              "motivation": "georeferencing",
+              "target": {
+                "type": "SpecificResource",
+                "source": {
+                  "id": "https://iiif.archive.org/image/iiif/3/in.gazette.central.e.2026-04-02.271600%2F271600_jp2.zip%2F271600_jp2%2F271600_0175.jp2",
+                  "type": "ImageService3",
+                  "height": 3508,
+                  "width": 2481,
+                  "partOf": [
+                    {
+                      "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-04-02.271600/archive-175-6/canvas",
+                      "type": "Canvas",
+                      "label": {
+                        "en": [
+                          "Kali Tiger Reserve – Page 176 (page scan)"
+                        ]
+                      },
+                      "partOf": [
+                        {
+                          "id": "https://publicmap.github.io/india-esz-dashboard/data/gazette-maps/manifests/in.gazette.central.e.2026-04-02.271600.json",
+                          "type": "Manifest",
+                          "label": {
+                            "en": [
+                              "Kali Tiger Reserve – ESZ notification"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "provider": [
+                    {
+                      "label": {
+                        "none": [
+                          "Internet Archive"
+                        ]
+                      },
+                      "homepage": [
+                        {
+                          "id": "https://archive.org/"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "selector": {
+                  "type": "SvgSelector",
+                  "value": "<svg width=\"2481\" height=\"3508\"><polygon points=\"0,0 0,3508 2481,3508 2481,0\" /></svg>"
+                }
+              },
+              "body": {
+                "type": "FeatureCollection",
+                "transformation": {
+                  "type": "polynomial",
+                  "options": {
+                    "order": 1
+                  }
+                },
+                "features": [
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        535,
+                        694
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        74.27855720954688,
+                        15.523064268908726
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        1916,
+                        2183
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        74.72834265634421,
+                        15.00561408635859
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Feature",
+                    "properties": {
+                      "resourceCoords": [
+                        446,
+                        2315
+                      ]
+                    },
+                    "geometry": {
+                      "type": "Point",
+                      "coordinates": [
+                        74.25431259856674,
+                        14.959130763707577
+                      ]
+                    }
+                  }
+                ],
+                "_allmaps": {
+                  "id": "https://annotations.allmaps.org/maps/a596a3589654ad2c",
+                  "version": "https://annotations.allmaps.org/maps/a596a3589654ad2c@c91c7ea642646c48",
+                  "image": {
+                    "id": "https://annotations.allmaps.org/images/56b4ed3ec60c7910",
+                    "version": "https://annotations.allmaps.org/images/56b4ed3ec60c7910@6a4f3f60216a707f",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/56b4ed3ec60c7910/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/56b4ed3ec60c7910/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/56b4ed3ec60c7910/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
+                    "canvases": [
+                      {
+                        "id": "https://annotations.allmaps.org/canvases/d3869f04bbb52bef",
+                        "manifests": [
+                          {
+                            "id": "https://annotations.allmaps.org/manifests/f62d7d9d63c60490"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "analysis": {
+                    "errors": [],
+                    "warnings": []
+                  },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        253,
+                        253,
+                        252
+                      ],
+                      "share": 0.635
+                    },
+                    {
+                      "rgb": [
+                        212,
+                        201,
+                        173
+                      ],
+                      "share": 0.118
+                    }
+                  ],
+                  "year": 2026,
+                  "scale": 0.027363,
+                  "area": 11624008876.46
+                }
+              }
             }
           ]
         }

@@ -357,6 +357,29 @@
                   "image": {
                     "id": "https://annotations.allmaps.org/images/983271c772119b11",
                     "version": "https://annotations.allmaps.org/images/983271c772119b11@401c30c4e4ae1e66",
+                    "thumbnail": [
+                      {
+                        "id": "https://thumbnails.allmaps.org/983271c772119b11/256.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 181,
+                        "height": 256
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/983271c772119b11/512.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 362,
+                        "height": 512
+                      },
+                      {
+                        "id": "https://thumbnails.allmaps.org/983271c772119b11/1024.webp",
+                        "type": "Image",
+                        "format": "image/webp",
+                        "width": 724,
+                        "height": 1024
+                      }
+                    ],
                     "canvases": [
                       {
                         "id": "https://annotations.allmaps.org/canvases/c14d9620ac7e76ad",
@@ -380,6 +403,24 @@
                     ],
                     "warnings": []
                   },
+                  "prominentColors": [
+                    {
+                      "rgb": [
+                        249,
+                        250,
+                        248
+                      ],
+                      "share": 0.665
+                    },
+                    {
+                      "rgb": [
+                        198,
+                        217,
+                        182
+                      ],
+                      "share": 0.112
+                    }
+                  ],
                   "year": 2021,
                   "scale": 0.045845,
                   "area": 4139825254.87

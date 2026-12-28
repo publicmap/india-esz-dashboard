@@ -4,20 +4,20 @@
       "id": "conflated",
       "label": "Conflated",
       "url": null,
-      "lastUpdated": "2026-12-21T09:57:50.973Z",
-      "contentHash": "0354870c3fc85d61d84b162ab89d7e598987a4fc26b82df4cd76a168a16661a0",
+      "lastUpdated": "2026-12-28T10:43:10.120Z",
+      "contentHash": "c35fc6aadb3f91c6b33f46ba02ffe411440f8e3ffc6cb5711c416f78f54e8926",
       "counts": {
         "total": 764,
         "tigerReserve": 62,
-        "nationalPark": 95,
-        "wildlifeSanctuary": 607,
+        "nationalPark": 94,
+        "wildlifeSanctuary": 608,
         "breakdown": [
           {
             "id": "moefcc",
             "label": "MoEFCC",
             "url": "https://moef.gov.in/esz-notifications",
-            "lastUpdated": "2026-12-21T10:05:49.761Z",
-            "contentHash": "c290687f52c3614a0b029b2b85d4c95364952d20b02fe5d41539c3575a27f854",
+            "lastUpdated": "2026-12-28T10:45:46.224Z",
+            "contentHash": "d770d90b032934ab408c6d62c6e9877ec8a38ca2f3ecadbbaad37717fe412b3c",
             "counts": {
               "total": 576,
               "tigerReserve": 44,
@@ -29,20 +29,20 @@
             "id": "wikidata",
             "label": "Wikidata",
             "url": "https://www.wikidata.org/wiki/Q473972",
-            "lastUpdated": "2026-12-21T10:05:49.761Z",
-            "contentHash": "1044d8728c9937a283601028877a6ab4a6e201145c1426e18cc94fed5ae38317",
+            "lastUpdated": "2026-12-28T10:45:46.223Z",
+            "contentHash": "52e45fd32d8d88fea646403149aa993635b854f9befbd531f178ab210a16ffd4",
             "counts": {
               "total": 728,
               "tigerReserve": 62,
-              "nationalPark": 89,
-              "wildlifeSanctuary": 577
+              "nationalPark": 88,
+              "wildlifeSanctuary": 578
             }
           },
           {
             "id": "wikipedia",
             "label": "Wikipedia",
             "url": "https://en.wikipedia.org/wiki/List_of_national_parks_of_India",
-            "lastUpdated": "2026-12-21T10:05:49.763Z",
+            "lastUpdated": "2026-12-28T10:45:46.225Z",
             "contentHash": "eb1f5c8429f1478c2307c26796c7dfadeb746b79042cce2ee644b0c3325cdb78",
             "counts": {
               "total": 745,
@@ -55,7 +55,7 @@
             "id": "openstreetmap",
             "label": "OpenStreetMap",
             "url": "https://github.com/publicmap/india-esz-dashboard/blob/main/data/osm/india-protected_areas.overpass.ql.txt",
-            "lastUpdated": "2026-12-21T10:05:49.780Z",
+            "lastUpdated": "2026-12-28T10:45:46.243Z",
             "contentHash": "acb9a6dd62f00d3f71ade56c7a71bc9437e8aa17b0a852369c5380e5219a3c60",
             "counts": {
               "total": 660,
@@ -71,8 +71,8 @@
       "id": "final-esz",
       "label": "Final ESZ",
       "url": null,
-      "lastUpdated": "2026-12-21T09:57:50.973Z",
-      "contentHash": "d683b9bbf9bba8df2d57d944c65830071c5bba4d659cc4505ed68468f49cdf82",
+      "lastUpdated": "2026-12-28T10:43:10.121Z",
+      "contentHash": "42fc518d43df2e1a60ceb3c5d495c035ca5da7fcedb42de860f4a8af00f9d2df",
       "counts": {
         "total": 454,
         "tigerReserve": 29,
@@ -97,13 +97,13 @@
       "id": "no-notification",
       "label": "No notification",
       "url": null,
-      "lastUpdated": "2026-12-21T09:57:50.973Z",
-      "contentHash": "045cdc0594aad52b96fe07badba53b0d30b28a972e4669f47f08574dd98d4180",
+      "lastUpdated": "2026-12-28T10:43:10.121Z",
+      "contentHash": "49da6ed694ddbbeff969a683a5b7d2066ff1b24eedea83b2c85682f08c803b0a",
       "counts": {
         "total": 191,
         "tigerReserve": 18,
-        "nationalPark": 24,
-        "wildlifeSanctuary": 149
+        "nationalPark": 23,
+        "wildlifeSanctuary": 150
       }
     }
   ]
